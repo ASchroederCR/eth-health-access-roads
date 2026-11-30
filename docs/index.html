@@ -168,7 +168,7 @@ section { display: flex; flex-direction: column; gap: 6px; }
 .reg-head { display: grid; grid-template-columns: 1fr 92px 42px; gap: 10px; font-size: 11.5px; color: var(--muted); padding: 0 4px 2px; }
 /* legend on map */
 .legend { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); top: 12px; background: var(--panel); color: var(--ink);
-  border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; max-width: calc(100% - 24px); }
+  border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; max-width: min(330px, calc(100% - 24px)); }   /* long titles (conflict layers) wrap instead of widening the box */
 .legend .ramp { display: flex; }
 .legend .ramp i { width: 26px; height: 8px; display: block; }
 .legend .ticks { display: flex; font-family: var(--f-data); font-size: 10.5px; color: var(--muted); }
@@ -291,6 +291,17 @@ section { display: flex; flex-direction: column; gap: 6px; }
           <input type="range" id="cf-range" min="0" max="1" step="1" value="1" aria-label="Month">
           <div class="cf-mon" id="cf-mon"></div>
         </div>
+        <label class="sw-row" for="opt-vw" hidden><span>Conflict forecast (VIEWS)<small>Predicted deaths in state-based conflict per 0.5° cell, next 36 months. Click a cell for its chart</small></span><input type="checkbox" class="toggle" id="opt-vw"></label>
+        <div class="cf-ctl" id="vw-ctl" hidden>
+          <div class="seg" role="radiogroup" aria-label="Conflict forecast measure" id="vwseg">
+            <button type="button" role="radio" aria-checked="true" data-m="fm">Deaths</button>
+            <button type="button" role="radio" aria-checked="false" data-m="fp">Chance</button>
+            <button type="button" role="radio" aria-checked="false" data-m="ch">Change</button>
+          </div>
+          <div class="cf-spark" id="vw-spark"></div>
+          <input type="range" id="vw-range" min="0" max="1" step="1" value="1" aria-label="Forecast month">
+          <div class="cf-mon" id="vw-mon"></div>
+        </div>
         <label class="sw-row" for="opt-rain"><span>Forecast rain<small id="rainsub">15-day total, mm</small></span><input type="checkbox" class="toggle" id="opt-rain" checked></label>
         <div class="seg" role="radiogroup" aria-label="Rain shown as" id="rainseg">
           <button type="button" role="radio" aria-checked="true" data-m="mm">mm</button>
@@ -357,6 +368,8 @@ section { display: flex; flex-direction: column; gap: 6px; }
       <div id="leg-int3" style="font-size:11px;color:var(--muted);max-width:260px"></div>
       <div id="leg-cf" hidden></div>
       <div class="dots" id="leg-cf2" hidden></div>
+      <div id="leg-vw" hidden></div>
+      <div class="dots" id="leg-vw2" hidden></div>
       <div id="leg-hf">Added minutes to the nearest hospital</div>
       <div class="dots" id="leg-hf2"><span><i style="background:var(--d0)"></i>&lt;5</span><span><i style="background:var(--d1)"></i>5–15</span><span><i style="background:var(--d2)"></i>15–30</span><span><i style="background:var(--d3)"></i>30–60</span><span><i style="background:var(--d4)"></i>60+</span><span id="leg-hcdest" hidden><i style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--ink)"></i>health centre</span><span><i style="background:transparent;border-radius:0;box-shadow:inset 0 0 0 2px var(--hosp)"></i>hospital</span></div>
     </div>
@@ -2265,7 +2278,7 @@ function decode(d) {
   return feats;
 }
 // data files keep fixed names, so tag each request with this build's version: browsers then never mix a new page with old data
-const DATA_VERSION = "202611300914-d18662";
+const DATA_VERSION = "202611301445-d18662";
 const dv = u => `${u}?v=${DATA_VERSION}`;
 const getJSON = u => fetch(dv(u), { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
@@ -2334,6 +2347,7 @@ function applyTheme() {
   if (has("slip")) map.setPaintProperty("slip", "line-color", css("--slip"));
   if (has("flood")) map.setPaintProperty("flood", "line-color", css("--flood"));
   if (has("cf-fill")) { map.setPaintProperty("cf-line", "line-color", css("--adm")); cfPaint(); }
+  if (has("vw-fill")) { map.setPaintProperty("vw-line", "line-color", css("--rule")); vwPaint(); }
   if (has("prio-fill")) { map.setPaintProperty("prio-fill", "fill-color", css("--pri")); map.setPaintProperty("prio-line", "line-color", css("--pri")); }
   if (has("xings")) xingImages();
   if (has("net-hull")) map.setPaintProperty("net-hull", "line-color", css("--net"));
@@ -2358,7 +2372,7 @@ function init() {
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110 }), "bottom-right");
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution:
-    'Roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, surface model HeiGIT · Elevation Google GEM-15 · Rain Google WeatherNext 3 · Regions and woredas OCHA COD-AB 2025 · Political violence <a href="https://acleddata.com" target="_blank" rel="noopener">ACLED</a>' }), "bottom-right");
+    'Roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, surface model HeiGIT · Elevation Google GEM-15 · Rain Google WeatherNext 3 · Regions and woredas OCHA COD-AB 2025 · Political violence <a href="https://acleddata.com" target="_blank" rel="noopener">ACLED</a> · Conflict forecast <a href="https://viewsforecasting.org" target="_blank" rel="noopener">VIEWS</a>' }), "bottom-right");
 
   // the container can still be unsized when the map starts (e.g. a linked stylesheet still loading): re-measure and re-fit
   new ResizeObserver(() => map.resize()).observe(document.getElementById("map"));
@@ -2819,6 +2833,7 @@ function legendItems() {
   if (on("opt-flood")) L.push({ line: css("--flood"), w: 3, l: "Flood-prone stretch, heavy rain forecast" }, { tri: css("--fl1"), l: "Crossing: 2-year flood or flash flood likely" }, { tri: css("--fl2"), l: "Crossing: 5-year flood likely" }, { tri: css("--fl3"), l: "Crossing: 20-year flood likely" });
   if (on("opt-cf") && CF.d) { const c = cfCuts(); L.push({ h: `Political violence (ACLED), ${CF.m === "ev" ? "events" : "fatalities"}: ${cfLabel()}` },
     { ramp: CF_RAMP, ticks: c.map(String) }, { box: css("--chip"), l: "Not covered by the HDX file (Central and South Ethiopia, some new zones)" }); }
+  if (on("opt-vw") && VW.d && VW.legend) L.push({ h: `Conflict forecast (VIEWS): ${vwWhat()}, ${vwLabel()}` }, { ramp: VW.legend.ramp, ticks: VW.legend.ticks });
   if (on("opt-prio")) L.push({ line: css("--pri"), w: 2.5, l: "Priority woreda" });
   if (on("opt-ctx")) L.push({ line: css("--ctx"), w: 2, l: map.getZoom() >= LOCAL_Z ? "Road network (main; local roads fainter)" : "Main road network" });
   if (on("opt-int")) L.push({ h: `Intense rain possible · ${W}` }, { box: css("--int1"), l: "≈ 10 mm in an hour (as observed)" }, { box: css("--int2"), l: "≈ 20 mm in an hour (as observed)" });
@@ -3018,7 +3033,8 @@ async function exportPNG() {
       (state.rain === "pn" && document.getElementById("opt-rain").checked ? " · Normal: CHIRPS v3 1991–2020 (UCSB CHC); forecast put into CHIRPS terms by the regional PARDIG ÷ CHIRPS ratio" : "");
     const foot2 = `Speed factors and thresholds are illustrative. Exported ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC.`;
     const foot1p = foot1 + (document.getElementById("opt-prio").checked && PRIO ? ` · Priority woredas: ${PRIO.src}` : "")
-      + (document.getElementById("opt-cf").checked && CF.d ? ` · Political violence: Armed Conflict Location & Event Data (ACLED), www.acleddata.com, aggregated by HDX, data to ${CF.d.asof}` : "");
+      + (document.getElementById("opt-cf").checked && CF.d ? ` · Political violence: Armed Conflict Location & Event Data (ACLED), www.acleddata.com, aggregated by HDX, data to ${CF.d.asof}` : "")
+      + (document.getElementById("opt-vw").checked && VW.d ? ` · Conflict forecast: VIEWS (Uppsala University and PRIO), run ${VW.d.run}; observed deaths UCDP GED` : "");
     const footLines = wrap(meas, foot1p, mx + mc.width + legendW - 2 * pad).concat([foot2]);
     const footH = S(14) + footLines.length * S(14) + S(8);
     const cardW = S(340);
@@ -3198,6 +3214,114 @@ function cfZoneHTML(pr) {
     <div class="netnote" style="margin:0 0 4px"><b>${sel}</b>${cfAll() ? "" : ` · ${fmt(te)} events, ${fmt(tf)} fatalities since January`}</div>
     <div class="rchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Political violence events per month in this zone">${g}</svg>
     <div class="cap">Events per month, 2026 (hover for fatalities). ACLED aggregated counts via HDX, data to ${esc(CF.d.asof || "")}.</div></div>`;
+}
+// ---- conflict forecast by PRIO-GRID cell (VIEWS, 44_) ----
+const VW = { d: null, m: "fm", k: null };          // k: forecast month index, or nf = next 12 months
+const VW_DIV = ["#2f5f8a", "#7aa3c7", "#c5d7e8", "#e9a6b5", "#d8708a", "#85193c"];
+const VW_CUTS = { fm: [[1, 5, 25, 100, 250], [1, 10, 50, 200, 500]], fp: [[10, 25, 50, 75, 90], [10, 25, 50, 75, 90]] };
+let VW_GJ = null;
+const vwMonth = (t, long) => { const [y, m] = VW.d.ob0.split("-").map(Number), d = new Date(Date.UTC(y, m - 1 + t, 1));   // t: 0 = first observed month
+  return d.toLocaleDateString("en-GB", { month: long ? "long" : "short", year: long ? "numeric" : "2-digit", timeZone: "UTC" }); };
+const vwF = k => VW.d.no + k;                       // timeline index of forecast month k
+const vwAll = () => VW.m === "ch" || VW.k >= VW.d.nf;
+const vwSum = (a, i, j) => a.slice(i, j).reduce((x, v) => x + v, 0);
+const vwNext = c => vwSum(c[6], 0, 12), vwPast = c => vwSum(c[5], c[5].length - 12, c[5].length);
+const vwVal = c => VW.m === "ch" ? vwNext(c) - vwPast(c) : VW.m === "fp" ? (vwAll() ? Math.max(...c[7].slice(0, 12)) : c[7][VW.k]) : (vwAll() ? vwNext(c) : c[6][VW.k]);
+const vwPer = () => `${vwMonth(vwF(0), true)} – ${vwMonth(vwF(11), true)}`;
+const vwLabel = () => VW.m === "ch" ? `next 12 months (${vwPer()}) against the last 12 observed`
+  : vwAll() ? `next 12 months (${vwPer()})` : vwMonth(vwF(VW.k), true);
+const vwWhat = () => VW.m === "fp" ? (vwAll() ? "highest monthly chance of ≥ 1 conflict death" : "chance of ≥ 1 conflict death")
+  : VW.m === "ch" ? "change in conflict deaths, predicted minus observed" : "predicted conflict deaths";
+async function vwLoad() {
+  if (!VW.d) { VW.d = await getJSON("data/views.json").catch(() => null); if (VW.d) VW.k = VW.d.nf; }
+  if (!VW_GJ && VW.d) VW_GJ = await getJSON("data/views.geojson").catch(() => null);
+  return VW.d && VW_GJ;
+}
+function vwPaint() {
+  if (!map || !map.getSource("vw") || !VW.d) return;
+  VW_GJ.features.forEach(f => { f.properties.v = vwVal(VW.d.c[f.properties.i]); });
+  map.getSource("vw").setData(VW_GJ);
+  let col, ramp, ticks;
+  if (VW.m === "ch") {
+    col = ["step", ["get", "v"], VW_DIV[0], -50, VW_DIV[1], -10, VW_DIV[2], -1, "rgba(0,0,0,0)", 1, VW_DIV[3], 10, VW_DIV[4], 50, VW_DIV[5]];
+    ramp = VW_DIV; ticks = ["≤ −50", "−50", "−10", "+1", "+10", "+50"];
+  } else {
+    const c = VW_CUTS[VW.m][vwAll() ? 1 : 0];
+    col = ["step", ["get", "v"], "rgba(0,0,0,0)", c[0], CF_RAMP[0], c[1], CF_RAMP[1], c[2], CF_RAMP[2], c[3], CF_RAMP[3], c[4], CF_RAMP[4]];
+    ramp = CF_RAMP; ticks = c.map(v => VW.m === "fp" ? v + "%" : fmt(v));
+  }
+  map.setPaintProperty("vw-fill", "fill-color", col);
+  VW.legend = { ramp, ticks };
+  // national series: observed then forecast; the selected months highlighted
+  const d = VW.d, no = d.no, nf = d.nf, T = no + nf;
+  const ob = Array.from({ length: no }, (_, t) => d.c.reduce((x, c) => x + c[5][t], 0));
+  const fc = Array.from({ length: nf }, (_, k) => d.c.reduce((x, c) => x + c[6][k], 0));
+  const all = ob.concat(fc), W = 300, H = 62, pB = 12, bw = W / T, vmax = Math.max(1, ...all);
+  const hl = t => t >= no ? (vwAll() ? t - no < 12 : t - no === VW.k) : VW.m === "ch" && t >= no - 12;
+  const n12 = vwSum(fc, 0, 12), p12 = vwSum(ob, no - 12, no), pct = p12 ? Math.round(100 * (n12 - p12) / p12) : null;
+  let g = `<line x1="${no * bw}" x2="${no * bw}" y1="0" y2="${H - pB}" stroke="var(--ink2)" stroke-width=".7" stroke-dasharray="2 2"/>
+    <text x="${no * bw - 3}" y="8" text-anchor="end" font-size="8.5" fill="var(--muted)">observed</text><text x="${no * bw + 3}" y="8" font-size="8.5" fill="var(--muted)">VIEWS forecast</text>`;
+  all.forEach((v, t) => { const h = (H - pB - 12) * Math.sqrt(v / vmax), f = t >= no;
+    g += `<rect ${f ? `data-k="${t - no}"` : ""} x="${t * bw + 0.4}" y="${H - pB - h}" width="${Math.max(0.6, bw - 0.8)}" height="${Math.max(h, 0.5)}" rx="1"
+      fill="${hl(t) ? (f ? "#b8405f" : "var(--ink2)") : f ? "#e9a6b5" : "var(--rule)"}"${f ? "" : ' style="cursor:default"'}><title>${vwMonth(t, true)}: ${fmt(Math.round(v))} ${f ? "predicted" : "observed"} deaths</title></rect>`;
+    if (vwMonth(t).startsWith("Jan")) g += `<text x="${t * bw}" y="${H - 2}" font-size="8.5" fill="var(--muted)">${vwMonth(t, true).slice(-4)}</text>`; });
+  document.getElementById("vw-spark").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Conflict deaths per month in Ethiopia, observed and predicted">${g}</svg>`;
+  const sel = VW.m === "fp" ? "" : VW.m === "ch" || vwAll() ? ` · ${fmt(Math.round(n12))} predicted deaths in Ethiopia vs ${fmt(p12)} observed in the last 12 months${pct == null ? "" : ` (${pct >= 0 ? "+" : ""}${pct}%)`}`
+    : ` · ${fmt(Math.round(fc[VW.k]))} predicted deaths in Ethiopia`;
+  document.getElementById("vw-mon").innerHTML = `${vwLabel().replace(/^next/, "Next")}<small>${sel}</small>`;
+  document.getElementById("vw-range").disabled = VW.m === "ch";
+  document.getElementById("leg-vw").textContent = `Conflict forecast (VIEWS): ${vwWhat()}, ${vwLabel()}`;
+  const legT = VW.m === "ch" ? ["≤ −50", "−50 to −10", "−10 to −1", "+1 to +10", "+10 to +50", "≥ +50"] : ticks.map((t, i) => i < 4 ? t : t + "+");
+  document.getElementById("leg-vw2").innerHTML = ramp.map((c, i) => `<span><i style="background:${c};border-radius:2px"></i>${legT[i]}</span>`).join("");
+}
+async function vwToggle() {
+  const on = document.getElementById("opt-vw").checked;
+  ["vw-ctl", "leg-vw", "leg-vw2"].forEach(id => document.getElementById(id).hidden = !on);
+  if (on && !(await vwLoad())) { toast("The conflict forecast didn't load"); return; }
+  if (on && map && !map.getSource("vw")) {
+    map.addSource("vw", { type: "geojson", data: VW_GJ });
+    const below = ["cf-fill", "prio-fill", "local", "ctx", "roads"].find(id => map.getLayer(id));
+    map.addLayer({ id: "vw-fill", type: "fill", source: "vw", paint: { "fill-color": "rgba(0,0,0,0)", "fill-opacity": 0.66 } }, below);
+    map.addLayer({ id: "vw-line", type: "line", source: "vw", minzoom: 6, paint: { "line-color": css("--rule"), "line-width": 0.4, "line-opacity": 0.7 } }, below);
+    const r = document.getElementById("vw-range"); r.max = VW.d.nf; r.value = VW.k;
+  }
+  if (map && map.getLayer("vw-fill")) ["vw-fill", "vw-line"].forEach(id => map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
+  if (on) vwPaint();
+}
+document.getElementById("opt-vw").addEventListener("change", vwToggle);
+document.getElementById("vw-range").addEventListener("input", e => { VW.k = +e.target.value; vwPaint(); });
+document.getElementById("vw-spark").addEventListener("click", e => { const k = e.target.closest("rect")?.dataset.k; if (k == null || VW.m === "ch") return;
+  VW.k = VW.k === +k ? VW.d.nf : +k; document.getElementById("vw-range").value = VW.k; vwPaint(); });
+document.querySelectorAll("#vwseg button").forEach(b => b.addEventListener("click", () => {
+  VW.m = b.dataset.m; document.querySelectorAll("#vwseg button").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false")); vwPaint(); }));
+// the row shows only where the data is published
+vwLoad().then(ok => { if (ok) document.getElementById("opt-vw").closest(".sw-row").hidden = false; });
+function vwCellHTML(pr) {
+  const c = VW.d.c[pr.i], no = VW.d.no, nf = VW.d.nf, T = no + nf, all = c[5].concat(c[6]);
+  const n12 = vwNext(c), p12 = vwPast(c), y2 = vwSum(c[6], 12, 24), y3 = vwSum(c[6], 24, 36), dlt = n12 - p12;
+  const W = 300, H = 118, pL = 26, pB = 26, pT = 8, bw = (W - pL) / T, vmax = Math.max(4, ...all);
+  const y = v => pT + (H - pT - pB) * (1 - Math.sqrt(v / vmax));
+  let g = "";
+  const grid = [1, 10, 100, 1000].filter(v => v * 1.6 < vmax).concat([Math.round(vmax)]);
+  grid.forEach(v => { g += `<line x1="${pL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width=".5"/><text x="${pL - 3}" y="${y(v) + 3}" text-anchor="end" font-size="8.5" fill="var(--muted)">${fmt(v)}</text>`; });
+  g += `<line x1="${pL + no * bw}" x2="${pL + no * bw}" y1="${pT}" y2="${H - pB}" stroke="var(--ink2)" stroke-width=".7" stroke-dasharray="2 2"/>`;
+  all.forEach((v, t) => { const f = t >= no, on = f ? (vwAll() ? t - no < 12 : t - no === VW.k) : t >= no - 12;
+    g += `<rect x="${pL + t * bw + 0.3}" y="${y(v)}" width="${Math.max(0.6, bw - 0.6)}" height="${Math.max(0, y(0) - y(v))}" rx="1" fill="${f ? (on ? "#b8405f" : "#e9a6b5") : "var(--ink2)"}" opacity="${f || on ? 1 : 0.45}"><title>${vwMonth(t, true)}: ${f ? `${fmt(v)} predicted deaths, ${c[7][t - no]}% chance of ≥ 1` : `${fmt(v)} observed deaths (UCDP)`}</title></rect>`;
+    if (f) g += `<rect x="${pL + t * bw + 0.3}" y="${H - pB + 3}" width="${Math.max(0.6, bw - 0.6)}" height="5" fill="#b8405f" opacity="${(0.08 + 0.92 * c[7][t - no] / 100).toFixed(2)}"><title>${vwMonth(t, true)}: ${c[7][t - no]}% chance of ≥ 1 conflict death</title></rect>`;
+    if (vwMonth(t).startsWith("Jan")) g += `<text x="${pL + t * bw}" y="${H - 4}" font-size="8.5" fill="var(--muted)">${vwMonth(t, true).slice(-4)}</text>`; });
+  g += `<text x="${pL + no * bw - 3}" y="${pT + 7}" text-anchor="end" font-size="8.5" fill="var(--muted)">observed</text><text x="${pL + no * bw + 3}" y="${pT + 7}" font-size="8.5" fill="var(--muted)">forecast</text>`;
+  const hi = c[7].slice(0, 12).filter(v => v >= 50).length;
+  const ch = !p12 ? (dlt >= 1 ? " (none observed)" : "") : n12 > 4 * p12 ? ` (about ${Math.round(n12 / p12)}× the last 12 months)` : ` (${dlt >= 0 ? "+" : ""}${Math.round(100 * dlt / p12)}%)`;
+  return `<div class="pp-h">${esc(c[3])}, ${esc(c[4])}</div><div class="pp-sub">0.5° grid cell around ${c[2].toFixed(2)}° N, ${c[1].toFixed(2)}° E · conflict forecast (VIEWS)</div>
+    <div class="pp-grid">
+      <span class="k">Next 12 months</span><span class="v"><b>${fmt(Math.round(n12))}</b> predicted deaths (${vwPer()})</span><span class="s"></span>
+      <span class="k">Last 12 months</span><span class="v">${fmt(p12)} observed (UCDP)</span><span class="s"></span>
+      <span class="k">Change</span><span class="v">${dlt >= 0 ? "+" : "−"}${fmt(Math.abs(Math.round(dlt)))}${ch}</span><span class="s"></span>
+      <span class="k">Chance</span><span class="v">${c[7][0]}% of ≥ 1 death in ${vwMonth(no, true)}; ≥ 50% in ${hi} of the next 12 months</span><span class="s"></span>
+      <span class="k">Later</span><span class="v">${fmt(Math.round(y2))} predicted in year 2, ${fmt(Math.round(y3))} in year 3</span><span class="s"></span>
+    </div>
+    <div class="rchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Conflict deaths per month in this cell, observed and predicted">${g}</svg>
+    <div class="cap">Deaths per month in state-based conflict (grey observed, UCDP; rose predicted, VIEWS), square-root scale. The strip under the forecast shades each month's chance of at least one death. Single-month forecasts swing a lot: read the 12-month totals. Run ${esc(VW.d.run)}.</div></div>`;
 }
 // ---- priority woredas (42_): layer, popup and report ----
 let PRIO = null;
@@ -3473,7 +3597,9 @@ function wirePopup() {
     const pq = map.getLayer("prio-fill") && map.getLayoutProperty("prio-fill", "visibility") !== "none" ? map.queryRenderedFeatures(e.point, { layers: ["prio-fill"] })[0] : null;
     if (pq) return { prio: pq.properties.k };
     const cq = map.getLayer("cf-fill") && map.getLayoutProperty("cf-fill", "visibility") !== "none" ? map.queryRenderedFeatures(e.point, { layers: ["cf-fill"] })[0] : null;
-    return cq ? { html: cfZoneHTML(cq.properties) } : null;
+    if (cq) return { html: cfZoneHTML(cq.properties) };
+    const vq = map.getLayer("vw-fill") && map.getLayoutProperty("vw-fill", "visibility") !== "none" ? map.queryRenderedFeatures(e.point, { layers: ["vw-fill"] })[0] : null;
+    return vq ? { html: vwCellHTML(vq.properties) } : null;
   };
   openFacility = (name, x, y) => {
     const f = map.querySourceFeatures("hf", { filter: ["==", ["get", "n"], name] })[0];
