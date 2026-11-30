@@ -1,0 +1,14 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Mizan Teppi university Teaching Hospital,Bench Sheko,Mizan Aman town,South West Ethiopia,04 Dec 09:00–12:00; 06 Dec 10:00–12:00; 07 Dec 10:00–12:00,04 Dec 10:00–11:00,04 Dec 10:00,7.4,133.4,38.1,118.0,66.0
+Gazer Primary Hospital,South Omo,South Ari,SNNP,05 Dec 09:00–10:00; 06 Dec 09:00–11:00; 07 Dec 09:00–11:00,,06 Dec 10:00,4.9,164.7,11.6,40.0,31.0
+Hargele General Hospital,Afder,Hargele,Somali,03 Dec 02:00–03:00; 03 Dec 07:00–10:00,,03 Dec 08:00,5.7,114.5,0.0,148.0,132.0
+Laska Primary HospItal,Basketo,Basketo SP Woreda,SNNP,05 Dec 09:00–12:00,,05 Dec 11:00,5.8,117.1,15.4,55.0,33.0
+Kamba Primary Hospital,Gamo,Kemba,SNNP,04 Dec 11:00–12:00; 05 Dec 10:00–11:00,,04 Dec 11:00,4.5,143.3,10.1,42.0,26.0
+Woterarasa Primary Hospital,Sidama,Malga,Sidama,04 Dec 11:00–12:00; 05 Dec 11:00–12:00,,04 Dec 11:00,4.6,37.9,104.8,58.0,8.0
+Jinka General Hospital,South Omo,Jinka town,SNNP,05 Dec 09:00–10:00,,05 Dec 09:00,4.5,106.8,10.3,112.0,9.0
+Laha Primary Hospital,Gofa,Melekoza,SNNP,05 Dec 11:00–12:00,,05 Dec 11:00,4.7,83.0,10.7,45.0,23.0
+Bule Primary Hospital,Gedeo,Bule,SNNP,04 Dec 11:00–12:00,,04 Dec 11:00,4.9,80.0,29.5,52.0,10.0
+Yusuf Abdulahi Garbo Primary Hospital,Nogob,Garbo,Somali,03 Dec 12:00–13:00,,03 Dec 12:00,4.3,74.4,0.0,13.0,9.0
+Raaso Primary Hospital,Afder,Raso,Somali,04 Dec 20:00–21:00,,04 Dec 20:00,4.2,69.3,0.0,85.0,66.0
+Hula Primary Hospital,Sidama,Hulla,Sidama,04 Dec 11:00–12:00,,04 Dec 11:00,4.6,54.1,25.9,50.0,0.0
+Aleta Wondo General Hospital,Sidama,Aleta Wondo town,Sidama,04 Dec 11:00–12:00,,04 Dec 11:00,4.6,52.8,27.6,34.0,3.0

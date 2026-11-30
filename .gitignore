@@ -12,3 +12,6 @@ desktop.ini
 # private inputs: never publish
 tables/priority_*
 docs/data/priority*
+
+# local map exports: kept off GitHub
+maps/

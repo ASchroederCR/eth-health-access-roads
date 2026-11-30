@@ -1,0 +1,90 @@
+admin1Name,admin2Name,admin3Name,health_posts,posts_30min_plus,median_added_min
+South West Ethiopia,Mirab Omo,Maji,21,13,33.6
+Somali,Afder,Hargele,38,11,10.2
+Somali,Afder,Charati,26,10,17.35
+Somali,Jarar,Gashamo,40,9,24.5
+Somali,Afder,Dolobay,28,7,8.850000000000001
+Somali,Nogob,Elwayne,7,7,43.3
+Oromia,East Bale,Seweyna,34,6,10.25
+Gambela,Majang,Mengesh,15,6,28.5
+Gambela,Agnewak,Dima (GM),10,6,32.25
+Somali,Afder,West Imi,17,6,24.8
+South West Ethiopia,Kefa,Tullo,25,5,5.7
+Oromia,Arsi,Seru,16,5,16.25
+Oromia,West Arsi,Nenesebo,21,4,11.9
+Somali,Nogob,Sagag,8,4,26.25
+South West Ethiopia,Dawuro,Tocha,29,4,7.9
+Somali,Liban,Filtu,24,4,21.35
+Somali,Nogob,Hararey,4,4,210.5
+Amhara,East Gojam,Senan,17,4,13.6
+South West Ethiopia,Sheka,Masha,16,4,12.5
+SNNP,Gofa,Melekoza,29,4,16.4
+Oromia,East Bale,Dawe Ketchen,13,4,12.7
+Oromia,Bale,Harena Buluk,18,3,10.7
+Amhara,East Gojam,Bibugn,17,3,6.1
+Oromia,East Bale,Lege Hida,26,3,8.35
+Oromia,East Bale,Gololcha Bale,26,3,5.25
+Oromia,West Hararge,Hawi Gudina,25,3,2.6
+South West Ethiopia,Bench Sheko,Gurafereda,27,3,3.4
+Somali,Doolo,Warder,22,3,0.15
+Somali,Liban,Dolo Ado,21,3,13.0
+South West Ethiopia,Kefa,Decha,45,3,15.8
+SNNP,Amaro,Amaro,47,3,2.1
+Oromia,West Arsi,Adaba,25,3,0.0
+South West Ethiopia,Dawuro,Disa,16,2,1.5
+Somali,Korahe,Marsin,16,2,5.6
+Somali,Afder,Barey,21,2,11.4
+Amhara,West Gojam,Quarit,28,2,6.35
+Amhara,East Gojam,Hulet Ej Enese,47,2,1.35
+Oromia,Buno Bedele,Dedesa,34,2,6.05
+Gambela,Majang,Godere,14,2,10.75
+Oromia,Guji,Girja /Harenfema,14,2,10.75
+Somali,Liban,Goro Baqaqsa,26,2,7.3
+South West Ethiopia,Sheka,Anderacha,25,2,5.6
+South West Ethiopia,Kefa,Saylem,26,2,10.65
+South West Ethiopia,Kefa,Cheta,15,2,13.6
+South West Ethiopia,Kefa,Bita,24,2,3.55
+South West Ethiopia,Bench Sheko,Shay Bench,17,2,14.3
+Oromia,Ilu Aba Bora,Didu,16,2,5.25
+Oromia,Ilu Aba Bora,Hurumu,8,2,5.6
+South West Ethiopia,Mirab Omo,Gori Gesha,13,2,13.2
+Oromia,Ilu Aba Bora,Becho (Ilu Aba Bora),16,2,9.75
+SNNP,Gamo,Kemba,12,2,8.25
+SNNP,Gamo,Daramalo,23,2,14.1
+Amhara,East Gojam,Guzamn,26,1,0.05
+Amhara,South Gondar,Lay Gayint,32,1,5.0
+Amhara,South Gondar,Semada,28,1,9.1
+Amhara,South Wello,Mekdela,28,1,1.9
+Amhara,West Gojam,Dega Damot,33,1,4.4
+Oromia,East Bale,Rayitu,17,1,7.3
+Oromia,Buno Bedele,Borecha,31,1,8.9
+Oromia,Bale,Meda Welabu,22,1,3.5999999999999996
+Oromia,Borena,Arero,10,1,3.65
+Gambela,Agnewak,Abobo,15,1,8.0
+Somali,Afder,Elkare /Serer,20,1,6.25
+SNNP,South Omo,Boko Dawula,11,1,5.8
+SNNP,South Omo,North Ari,25,1,3.6
+Oromia,Jimma,Setema,19,1,5.4
+Oromia,Jimma,Gera,32,1,7.0
+Oromia,Jimma,Chora (Jimma),18,1,2.9000000000000004
+Oromia,Ilu Aba Bora,Sale Nono,7,1,27.6
+Oromia,West Arsi,Dodola,22,1,0.8
+Oromia,Kelem Wellega,Anfilo,19,1,8.9
+Oromia,Jimma,Sigmo,22,1,2.4
+SNNP,Basketo,Basketo SP Woreda,19,1,5.2
+Oromia,Ilu Aba Bora,Halu /Huka,13,1,12.9
+SNNP,South Omo,South Ari,17,1,8.7
+Sidama,Sidama,Daella,5,1,14.6
+SNNP,Gedeo,Rape,14,1,9.1
+SNNP,Gofa,Uba Debre Tsehay,22,1,0.0
+SNNP,South Omo,Bena Tsemay,29,1,0.0
+Somali,Korahe,Goglo,1,1,40.5
+Somali,Korahe,Kebridehar,21,1,2.2
+Somali,Liban,Bokolmayo,10,1,12.55
+Somali,Korahe,El-Ogaden,2,1,23.05
+Somali,Doolo,Galadi,13,1,13.2
+Somali,Doolo,Bokh,14,1,7.0
+Somali,Doolo,Galhamur,5,1,2.4
+South West Ethiopia,Bench Sheko,Sheko,24,1,12.649999999999999
+Somali,Shabelle,East Imi,1,1,51.6
+South West Ethiopia,Kefa,Goba (SP),15,1,4.7

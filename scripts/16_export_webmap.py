@@ -59,7 +59,9 @@ def dump(path, gdf, props):
     return len(feats), os.path.getsize(path) / 1e6
 
 
-if __name__ == "__main__":
+# The run lives in main() so its objects are freed when it returns. Left as module globals, they were freed during
+# interpreter shutdown, where one of them errored after stderr was gone ("Error in sys.excepthook" in the daily log).
+def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--init"); a = ap.parse_args()
     spec3 = importlib.util.spec_from_file_location("wn3", os.path.join(ROOT, "scripts", "21_weathernext3_forecast.py"))
     wn3 = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(wn3)
@@ -100,7 +102,6 @@ if __name__ == "__main__":
         print(f"{t}: {n} segments, {mb:.1f} MB")
 
     # --- context: main roads, all tiers -------------------------------------------------
-    import importlib.util
     spec = importlib.util.spec_from_file_location("rr", os.path.join(ROOT, "scripts", "14_roads_rain_risk.py"))
     rr = importlib.util.module_from_spec(spec); spec.loader.exec_module(rr)
     allr, _ = rr.drop_seismic(rr.load_roads())
@@ -437,7 +438,7 @@ if __name__ == "__main__":
                     "flood_x": int(tab[f"flood_xings_w{w_}"].sum()) if f"flood_xings_w{w_}" in tab.columns else None,
                     "intense_share": round(float(np.mean(WH["I"][w_ - 1][z["mask"]] >= 1)), 3)})
     # --- hospital network population profiles (40_ woredas + WorldPop) -------------------------------
-    # footprint = hull around a hospital and the facilities linked to it, + ~2 km; woredas it overlaps (share of each
+    # footprint = rectangle on the mean centre of a hospital and its linked facilities (±2 SD), + ~2 km; woredas it overlaps (share of each
     # woreda's area inside), and the flood flags inside it per window. Woreda outlines go to a separate file, loaded on demand.
     WGP = os.path.join(ROOT, "data", "raw", "boundaries", "eth_woredas.parquet")
     if os.path.exists(WGP):
@@ -463,7 +464,14 @@ if __name__ == "__main__":
             for hid_, grp in mem.groupby(mem[col_].astype(int)):
                 if hid_ not in H_.index: continue
                 pts_ = np.vstack([[H_.loc[hid_, "Longitude"], H_.loc[hid_, "Latitude"]], grp[["Longitude", "Latitude"]].to_numpy()])
-                hull = shapely.convex_hull(shapely.multipoints(pts_)).buffer(0.02)
+                # footprint: rectangle on the mean centre of the hospital + linked facilities, half-widths 2 standard
+                # deviations east-west and north-south, plus a ~2 km margin; any side a facility lies beyond moves out to
+                # that facility + the margin, so every linked facility is inside
+                ctr = pts_.mean(axis=0); sd = pts_.std(axis=0)
+                mg_ = np.array([0.02 / np.cos(np.radians(ctr[1])), 0.02])
+                lo_ = np.minimum(ctr - 2 * sd - mg_, pts_.min(axis=0) - mg_); hi_ = np.maximum(ctr + 2 * sd + mg_, pts_.max(axis=0) + mg_)
+                hull = shapely.box(lo_[0], lo_[1], hi_[0], hi_[1])
+                n_in = int(shapely.contains_xy(hull, grp.Longitude.values, grp.Latitude.values).sum())
                 ii = wtree.query(hull, predicate="intersects")
                 fr_ = shapely.area(shapely.intersection(WD.geometry.values[ii], hull)) / warea[ii]
                 keep = fr_ >= 0.005
@@ -480,7 +488,8 @@ if __name__ == "__main__":
                     inx = shapely.contains(hull, FXc.geometry.values)
                     fx = [int((inx & FXc[f"w{w_}"].values.astype(bool)).sum()) for w_ in (1, 2, 3)]
                 ring = np.rint(shapely.get_coordinates(shapely.simplify(hull, 0.004).exterior) * 1e4).astype(int).ravel().tolist()
-                nk[str(int(hid_))] = {"r": ring, "wd": wd_, "fk": fk, "fx": fx, "n": int(len(grp))}
+                nk[str(int(hid_))] = {"r": ring, "wd": wd_, "fk": fk, "fx": fx, "n": int(len(grp)), "ni": n_in,
+                                      "c": [round(float(ctr[0]), 4), round(float(ctr[1]), 4)]}
             nets[key_] = nk
         if pending:
             uniq = dict(pending)
@@ -536,3 +545,7 @@ if __name__ == "__main__":
     if _th: summ["int_th"] = _th                    # forecast wettest-hour thresholds (mm) per window, for the page's labels
     json.dump(summ, open(os.path.join(OUT, "summary.json"), "w"), indent=1)
     print(json.dumps({k: summ[k] for k in ["init", "tiers", "slide_km", "raised_km"]}))
+
+
+if __name__ == "__main__":
+    main()

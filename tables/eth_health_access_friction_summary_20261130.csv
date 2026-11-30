@@ -2,13 +2,13 @@ measure,road_model,friction_model
 health centres compared,3616.0,3616.0
 "median normal minutes, health centre to its hospital",39.5,17.2
 health centres over 2 h to their hospital (normal),338.0,124.0
-health centres 30+ min longer under the forecast,322.0,131.0
-health centres 60+ min longer under the forecast,171.0,24.0
-health posts 30+ min longer to their health centre,235.0,126.0
+health centres 30+ min longer under the forecast,329.0,136.0
+health centres 60+ min longer under the forecast,178.0,28.0
+health posts 30+ min longer to their health centre,237.0,114.0
 "median added minutes, health centres with any added time",10.1,4.8
 "log-time correlation, health centre normal times",0.93,
-"rank correlation, health centre added minutes",0.94,
-top-25 health centres in common,16,
+"rank correlation, health centre added minutes",0.95,
+top-25 health centres in common,14,
 health centres assigned the same nearest hospital,83%,
 "rank correlation, hospitals by linked facilities 30+",0.69,
 top-10 hospitals in common,7,
