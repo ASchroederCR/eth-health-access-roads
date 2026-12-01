@@ -1,0 +1,13 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Gazer Primary Hospital,South Omo,South Ari,SNNP,04 Dec 07:00–11:00; 05 Dec 08:00–11:00,,04 Dec 09:00,5.6,189.5,8.9,40.0,31.0
+Mizan Teppi university Teaching Hospital,Bench Sheko,Mizan Aman town,South West Ethiopia,04 Dec 10:00–12:00; 05 Dec 10:00–12:00; 06 Dec 09:00–11:00,,05 Dec 11:00,5.3,130.2,64.3,118.0,66.0
+Kamba Primary Hospital,Gamo,Kemba,SNNP,04 Dec 12:00–13:00; 05 Dec 09:00–12:00,,05 Dec 10:00,4.6,164.5,17.5,42.0,37.0
+Jinka General Hospital,South Omo,Jinka town,SNNP,04 Dec 08:00–09:00; 04 Dec 10:00–11:00; 05 Dec 10:00–11:00,,04 Dec 08:00,4.6,121.3,7.7,112.0,10.0
+Dollo Ado Primary Hospital,Liban,Dolo Ado,Somali,02 Dec 22:00–01:00,,02 Dec 23:00,6.0,112.5,0.0,62.0,52.0
+Yirgachefe Primary Hospital,Gedeo,Yirgachefe town,SNNP,04 Dec 09:00–12:00,,04 Dec 10:00,5.0,112.2,17.0,100.0,32.0
+Maji Primary Hospital,Mirab Omo,Maji,South West Ethiopia,04 Dec 10:00–11:00; 06 Dec 09:00–10:00,,06 Dec 09:00,4.8,162.3,4.2,34.0,20.0
+Odda Primary Hospital,Kefa,Tullo,South West Ethiopia,05 Dec 09:00–11:00,,05 Dec 09:00,4.5,60.2,25.0,129.0,104.0
+Hargele General Hospital,Afder,Hargele,Somali,03 Dec 09:00–10:00,,03 Dec 09:00,4.9,120.0,0.0,148.0,136.0
+Laska Primary HospItal,Basketo,Basketo SP Woreda,SNNP,05 Dec 11:00–12:00,,05 Dec 11:00,4.2,105.3,12.1,55.0,32.0
+Laha Primary Hospital,Gofa,Melekoza,SNNP,05 Dec 11:00–12:00,,05 Dec 11:00,4.6,74.6,20.9,45.0,23.0
+Kabri Dahar General Hospital,Korahe,Kebridehar town,Somali,03 Dec 10:00–11:00,,03 Dec 10:00,4.7,63.1,0.0,178.0,108.0
