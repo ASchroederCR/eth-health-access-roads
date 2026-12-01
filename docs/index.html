@@ -121,6 +121,8 @@ section { display: flex; flex-direction: column; gap: 6px; }
 .rpt table.hm td.c { width: 30px; height: 16px; border-radius: 3px; } .rpt table.hm th.d { font-size: 10.5px; text-align: center; min-width: 30px; }
 .rpt table.hm td.w { font-size: 12px; padding-right: 8px; white-space: nowrap; }
 .rpt .notes { color: var(--muted); font-size: 12px; margin-top: 14px; } .rpt .notes p { margin: 0 0 5px; }
+.ov-link { display: block; margin: -4px 2px 12px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.ov-link:hover { color: inherit; }
 .cf-ctl { margin: 0 2px 10px; display: flex; flex-direction: column; gap: 6px; }
 .cf-ctl[hidden] { display: none; }
 .cf-ctl .cf-mon { font-size: 13px; font-weight: 500; } .cf-ctl .cf-mon small { color: var(--muted); font-weight: 400; }
@@ -302,6 +304,7 @@ section { display: flex; flex-direction: column; gap: 6px; }
           <input type="range" id="vw-range" min="0" max="1" step="1" value="1" aria-label="Forecast month">
           <div class="cf-mon" id="vw-mon"></div>
         </div>
+        <a class="ov-link" id="vw-ov" hidden href="https://raw.githubusercontent.com/ASchroederCR/eth-health-access-roads/main/charts/ETH_rain_access_conflict_overlap.png" target="_blank" rel="noopener">Where heavy rain, reduced access and forecast conflict overlap (image, today's run) ↗</a>
         <label class="sw-row" for="opt-rain"><span>Forecast rain<small id="rainsub">15-day total, mm</small></span><input type="checkbox" class="toggle" id="opt-rain" checked></label>
         <div class="seg" role="radiogroup" aria-label="Rain shown as" id="rainseg">
           <button type="button" role="radio" aria-checked="true" data-m="mm">mm</button>
@@ -2278,7 +2281,7 @@ function decode(d) {
   return feats;
 }
 // data files keep fixed names, so tag each request with this build's version: browsers then never mix a new page with old data
-const DATA_VERSION = "202612011148-637c9e";
+const DATA_VERSION = "202612011247-637c9e";
 const dv = u => `${u}?v=${DATA_VERSION}`;
 const getJSON = u => fetch(dv(u), { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
@@ -3295,7 +3298,7 @@ document.getElementById("vw-spark").addEventListener("click", e => { const k = e
 document.querySelectorAll("#vwseg button").forEach(b => b.addEventListener("click", () => {
   VW.m = b.dataset.m; document.querySelectorAll("#vwseg button").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false")); vwPaint(); }));
 // the row shows only where the data is published
-vwLoad().then(ok => { if (ok) document.getElementById("opt-vw").closest(".sw-row").hidden = false; });
+vwLoad().then(ok => { if (ok) { document.getElementById("opt-vw").closest(".sw-row").hidden = false; document.getElementById("vw-ov").hidden = false; } });
 function vwCellHTML(pr) {
   const c = VW.d.c[pr.i], no = VW.d.no, nf = VW.d.nf, T = no + nf, all = c[5].concat(c[6]);
   const n12 = vwNext(c), p12 = vwPast(c), y2 = vwSum(c[6], 12, 24), y3 = vwSum(c[6], 24, 36), dlt = n12 - p12;
