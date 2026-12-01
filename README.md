@@ -16,6 +16,7 @@ The current outputs are for the **19 Nov 2026 00Z** WeatherNext 3 run, covering 
 ![Health facility access](charts/ETH_health_access_map.png)
 ![Most affected facilities](charts/ETH_health_access_top.png)
 ![Forecast rain at hospitals in the wettest zones](charts/ETH_hospital_rain_forecast.png)
+![Where heavy rain, reduced health access and forecast conflict overlap](charts/ETH_rain_access_conflict_overlap.png)
 
 ## Headline results (19 Nov 2026 run)
 
