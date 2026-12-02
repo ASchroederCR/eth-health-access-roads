@@ -1,0 +1,16 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Hargele General Hospital,Afder,Hargele,Somali,02 Dec 21:00–01:00; 03 Dec 02:00–03:00; 03 Dec 08:00–11:00,02 Dec 23:00–00:00; 03 Dec 09:00–10:00,03 Dec 09:00,7.5,133.8,0.0,148.0,136.0
+Kamba Primary Hospital,Gamo,Kemba,SNNP,04 Dec 09:00–12:00; 05 Dec 09:00–11:00,,04 Dec 10:00,6.0,129.4,17.0,42.0,26.0
+Mizan Teppi university Teaching Hospital,Bench Sheko,Mizan Aman town,South West Ethiopia,04 Dec 10:00–12:00; 05 Dec 10:00–12:00,,04 Dec 10:00,5.4,108.1,57.9,118.0,66.0
+Gazer Primary Hospital,South Omo,South Ari,SNNP,04 Dec 10:00–11:00; 05 Dec 08:00–10:00,,05 Dec 09:00,5.1,140.4,6.0,40.0,31.0
+Yirgachefe Primary Hospital,Gedeo,Yirgachefe town,SNNP,04 Dec 12:00–13:00; 05 Dec 09:00–10:00; 05 Dec 11:00–12:00,,05 Dec 09:00,6.0,110.6,16.0,100.0,32.0
+Jinka General Hospital,South Omo,Jinka town,SNNP,04 Dec 10:00–11:00; 05 Dec 09:00–10:00,,04 Dec 10:00,5.3,98.7,5.3,112.0,1.0
+Kabri Dahar General Hospital,Korahe,Kebridehar town,Somali,03 Dec 09:00–11:00,,03 Dec 09:00,5.8,78.1,0.0,178.0,117.0
+Raaso Primary Hospital,Afder,Raso,Somali,03 Dec 01:00–03:00,,03 Dec 02:00,5.4,77.2,0.0,85.0,69.0
+Woterarasa Primary Hospital,Sidama,Malga,Sidama,04 Dec 11:00–12:00; 05 Dec 11:00–12:00,,04 Dec 11:00,5.2,47.1,116.2,58.0,15.0
+Dollo Ado Primary Hospital,Liban,Dolo Ado,Somali,03 Dec 02:00–03:00,,03 Dec 02:00,4.6,96.4,0.0,62.0,52.0
+Bule Primary Hospital,Gedeo,Bule,SNNP,04 Dec 10:00–11:00,,04 Dec 10:00,4.8,85.4,16.9,52.0,18.0
+Yusuf Abdulahi Garbo Primary Hospital,Nogob,Garbo,Somali,03 Dec 12:00–13:00,,03 Dec 12:00,4.9,83.2,0.0,13.0,10.0
+Kelle Primary Hospital,Amaro,Amaro,SNNP,05 Dec 11:00–12:00,,05 Dec 11:00,4.8,59.3,0.0,48.0,9.0
+Laha Primary Hospital,Gofa,Melekoza,SNNP,05 Dec 10:00–11:00,,05 Dec 10:00,4.2,58.5,20.7,45.0,14.0
+Negele Borena General Hospital,Guji,Negele town,Oromia,03 Dec 09:00–10:00,,03 Dec 09:00,5.0,41.6,0.0,54.0,1.0
