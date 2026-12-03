@@ -35,6 +35,8 @@ The hardest-hit areas are the south-west highlands (Buno Bedele, Kefa, Sheka, Be
 
 ## Method
 
+![How the travel model works](charts/ETH_travel_model_method.png)
+
 ### Rain: accumulation and intensity, by forecast window
 Rain is judged two ways, each for days 1–3, 4–7 and 8–15 (`charts/ETH_roads_rain_risk_windows.png`):
 - **Accumulation** drives the slowdown tier. It is the wettest 10-day running total in the window, counting rain PARDIG observed before the forecast plus the bias-corrected forecast. Low ≥ 25 mm, moderate ≥ 50 mm, high ≥ 100 mm.
@@ -77,11 +79,11 @@ The web map can show rain as **% of normal** (switch under *Forecast rain*). It 
 **PARDIG vs CHIRPS for the short rains** (`32_pardig_vs_chirps_short_rains.py`, `charts/ETH_pardig_chirps_short_rains.png`). The forecast is corrected to PARDIG, not CHIRPS. Over Oct–Dec 2023–2025 the two agree on total rain (PARDIG 0.92× CHIRPS) and on 10-day totals ≥ 50 mm (0.95×), the accumulation classes that set the slowdown tier. They differ on heavy days: PARDIG has 0.80× CHIRPS's days ≥ 20 mm overall, 0.54× in Somali, and 1.37× in Amhara and Tigray. Correcting to CHIRPS would add heavy-rain days in the south-east and remove some in the north; the slowdown tiers would change little.
 
 ### Road slowdown tier
-Each road segment's tier, per window, is **accumulation (0–3) + surface (0–2) + steepness (0–2) − 1**, kept between 0 and 3. A road can be at most one tier above its rain score, and a road with no forecast rain is always Normal.
+Each road segment's tier, per window, is **accumulation (0–3) + surface (0–2) + steepness (0–2) − 1**, kept between 0 and 3. A road can be at most one tier above its accumulation score, and a road with no forecast rain is always Normal.
 
 | Factor | Levels |
 |---|---|
-| Rain (bias-corrected) | **high:** a day ≥ 20 mm, or the wettest 3 days ≥ 40 mm<br>**moderate:** a day ≥ 10 mm, or 3 days ≥ 20 mm<br>**low:** 15 days ≥ 10 mm |
+| Rain accumulation (bias-corrected) | the wettest 10-day running total in the window, observed rain before the run plus the forecast:<br>**high (3):** ≥ 100 mm<br>**moderate (2):** ≥ 50 mm<br>**low (1):** ≥ 25 mm |
 | Surface | paved 0, unpaved 1, plus 1 if OSM tags the condition as bad / very bad / horrible / impassable. Surface is mapped for about 20% of road length; the rest is inferred from road class. |
 | Steepness | Based on the Ethiopian Roads Authority terrain classes:<br>**mountainous:** ground slope ≥ 14° or road grade ≥ 5%<br>**escarpment:** ground slope ≥ 26.6° or road grade ≥ 10% |
 
@@ -169,6 +171,7 @@ scripts/
   43_acled_zones.py            ACLED political violence by zone and month since Jan 2026 (via HDX), for the web map
   44_views_forecast.py         VIEWS conflict forecast by 0.5° grid cell, next 36 months, with observed UCDP deaths, for the web map
   45_overlap_map.py            daily image of where heavy forecast rain, reduced health access and the VIEWS forecast overlap
+  46_travel_model_graphic.py   one graphic of the travel model: inputs, road slowdown tier, trip timing
 webmap/index.src.html  web map source (MapLibre GL)
 charts/               PNG outputs
 tables/               CSV outputs (per region, per facility, top lists, woredas)
