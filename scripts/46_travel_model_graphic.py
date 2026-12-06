@@ -181,8 +181,8 @@ txt(ox + 2, ry + 4.4, "Shortest paths (Dijkstra) on the road graph, for 5 speed 
 
 # ---------------------------------------------------------------- footer
 txt(4, 7.4, "Checked against other routers: OSRM normal times rank the trips the same way (rank correlation 0.98; ours run ~1.3× slower, mostly unpaved roads). "
-            "GraphHopper with the same tiers gives the same added-time ranking (0.99). The Malaria Atlas Project friction surface picks the same most-affected "
-            "health centres (0.96). Thresholds and speed factors are illustrative, not calibrated against observed travel times. Flood and slip flags are reported separately "
+            "GraphHopper with the same tiers gives the same added-time ranking (0.99). The Malaria Atlas Project travel model (Dec 2026 build) ranks "
+            "health centres' added time the same way (0.95).Thresholds and speed factors are illustrative, not calibrated against observed travel times. Flood and slip flags are reported separately "
             "and don't change travel times.", 8.6, MUTED, width=205, ls=1.4)
 
 out = os.path.join(ROOT, "charts", "ETH_travel_model_method.png")

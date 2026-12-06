@@ -1,36 +1,38 @@
 """
-19_travel_surface_compare.py -- how different would the accessibility results be with the Malaria Atlas Project
-motorized travel-time surface instead of (or alongside) our road + slope model?
+19_travel_surface_compare.py -- how different would the accessibility results be with the Malaria Atlas Project travel
+model instead of (or alongside) our road + slope model?
 
-Inputs
-  data/travel-surfaces/202001_Global_Motorized_Travel_Time_to_Healthcare_ETH.tiff
-      MAP 2020 (Weiss et al. 2020, Nature Medicine) motorized travel time to the nearest healthcare facility, minutes,
-      ~1 km. NOTE: the supplied clip only has values for north-west Ethiopia (~34.3-37.5 E, 10.1-14.5 N).
-      It is a finished travel-time result, not a friction (speed) surface, so it can be compared with our model
-      cell by cell but cannot be re-routed to our hospitals.
+Inputs (MAP_DIR, default ../Travel Friction/Malaria Atlas Project/ethiopia_test next to this project)
+  output/travel_times_minutes_to_closest_health_facility.tif
+      MAP transport-framework 1.16.0, Ethiopia build of 3 Dec 2026: minutes to the nearest health facility on a
+      3 arc-second (~93 m) grid, from OSM roads at GraphHopper car speeds plus walking on MAP's friction surface
+      (ESA WorldCover speeds adjusted for elevation and slope). Its destinations are the Ethiopian register's facilities
+      of every type, clinics included (24,440 of 30,951 snapped to a road). Read here at ~1 km (every 12th cell).
+      It is a finished travel-time result, so it is compared cell by cell; 20_ re-routes our trips on MAP's network.
   data/processed/roads/eth_roads_scored_<init>.parquet   our scored roads (14_), same speeds as 17_health_access.py
   data/health_facilities/ethiopian-health-facilities.csv approved Hospitals, Health Centers, Health Posts
   data/raw/exposure/worldpop_2020_1km/eth_ppp_2020_1km_Aggregated.tif   population weights
 
 Method
-  For every MAP cell with a value, our travel time to the nearest facility (any of the three types) =
+  For every ~1 km MAP cell with a value, our travel time to the nearest facility (any of the three types) =
     min( walk straight to the nearest facility at 5 km/h,
          walk to the nearest road vertex at 5 km/h + road-network time to the nearest facility )
   under normal speeds (ours_normal) and forecast speeds (ours_forecast), multi-source Dijkstra from all facilities.
   MAP has no rain. "MAP + forecast" applies our per-cell forecast/normal ratio to MAP's baseline, i.e. what MAP's
   times would become if each place slowed by the same factor our model gives it.
-  Differences between ours and MAP mix three things: off-road travel (MAP uses land-cover speeds, we walk at 5 km/h),
-  the road network and speeds (MAP: OSM + Google roads 2019-20; ours: current OSM with class speeds), and the
-  facility list (MAP's global compilation vs the Ethiopian register).
+  Differences between ours and MAP mix three things: off-road travel (MAP walks at land-cover and slope speeds, about
+  2 km/h on most ground; we walk at 5 km/h), road speeds (GraphHopper car speeds vs our class and surface speeds), and
+  the facility list (MAP includes clinics).
 
 Outputs
   charts/ETH_travel_surface_compare_map.png     MAP vs our normal times, their difference, forecast added time on each
   charts/ETH_travel_surface_compare_stats.png   cell scatter, population beyond 30/60/120 min under four versions
-  data/processed/tables/eth_travel_surface_compare_<init>.csv   summary by zone
+  data/processed/tables/eth_travel_surface_compare_<init>.csv   summary by region
 
     python scripts\\19_travel_surface_compare.py [--init 2026-11-17]
 """
-import argparse, glob, importlib.util, os
+import argparse, glob, importlib.util, os, warnings
+warnings.filterwarnings("ignore", "Setting the shape")
 import numpy as np, pandas as pd, geopandas as gpd, rasterio, shapely
 from scipy import sparse
 from scipy.sparse.csgraph import dijkstra
@@ -43,7 +45,9 @@ spec = importlib.util.spec_from_file_location("ha", os.path.join(ROOT, "scripts"
 ha = importlib.util.module_from_spec(spec); spec.loader.exec_module(ha)
 wn = ha.wn
 INK, INK2, MUTED, SURF = wn.INK, wn.INK2, wn.MUTED, wn.SURF
-MAPF = os.path.join(ROOT, "data", "travel-surfaces", "202001_Global_Motorized_Travel_Time_to_Healthcare_ETH.tiff")
+MAP_DIR = os.environ.get("MAP_DIR", os.path.join(os.path.dirname(ROOT), "Travel Friction", "Malaria Atlas Project", "ethiopia_test"))
+MAPF = os.path.join(MAP_DIR, "output", "travel_times_minutes_to_closest_health_facility.tif")
+STEP = 12                                                         # read MAP every 12th cell: ~1.1 km
 POPF = os.path.join(ROOT, "data", "raw", "exposure", "worldpop_2020_1km", "eth_ppp_2020_1km_Aggregated.tif")
 TT_LV = [0, 15, 30, 60, 120, 240, 1e9]; TT_LAB = ["<15", "15–30", "30–60", "1–2 h", "2–4 h", "4 h+"]
 TT_COL = ["#f4f1e6", "#d5e4ef", "#9ec5f4", "#5c93d6", "#2c5f9e", "#163a63"]
@@ -78,21 +82,27 @@ if __name__ == "__main__":
 
     # --- MAP surface: valid cells ------------------------------------------------------
     with rasterio.open(MAPF) as d:
-        M = d.read(1).astype("float32"); tr = d.transform
-    valid = M >= 0
+        M = d.read(1, out_shape=(d.height // STEP, d.width // STEP)).astype("float32")
+        tr = d.transform * d.transform.scale(d.width / M.shape[1], d.height / M.shape[0])
+    valid = np.isfinite(M) & (M >= 0)
     rr, cc = np.nonzero(valid)
     cx = tr.c + (cc + 0.5) * tr.a; cy = tr.f + (rr + 0.5) * tr.e
     x0, x1, y0, y1 = cx.min(), cx.max(), cy.min(), cy.max()
     print(f"MAP cells with values: {valid.sum():,}  ({x0:.2f}-{x1:.2f} E, {y0:.2f}-{y1:.2f} N)")
     with rasterio.open(POPF) as d:
         P = d.read(1).astype("float32"); ptr = d.transform
-    pc = np.clip(((cx - ptr.c) / ptr.a).astype(int), 0, P.shape[1] - 1)
-    pr = np.clip(((cy - ptr.f) / ptr.e).astype(int), 0, P.shape[0] - 1)
-    pop = np.where(P[pr, pc] > 0, P[pr, pc], 0)
+    # sum WorldPop's 1 km cells into the MAP cell holding each one's centre (grids differ: 1/120 vs ~1/100 deg)
+    prr, pcc = np.nonzero(np.isfinite(P) & (P > 0))
+    px = ptr.c + (pcc + 0.5) * ptr.a; py = ptr.f + (prr + 0.5) * ptr.e
+    mc_ = ((px - tr.c) / tr.a).astype(int); mr_ = ((py - tr.f) / tr.e).astype(int)
+    okp = (mc_ >= 0) & (mc_ < M.shape[1]) & (mr_ >= 0) & (mr_ < M.shape[0])
+    PM = np.zeros(M.shape, "float64"); np.add.at(PM, (mr_[okp], mc_[okp]), P[prr[okp], pcc[okp]])
+    pop = PM[rr, cc]
+    print(f"population on MAP cells: {pop.sum() / 1e6:.1f} M of {P[prr, pcc].sum() / 1e6:.1f} M")
 
     # --- our network, normal + forecast --------------------------------------------------
     g = gpd.read_parquet(f)
-    pad = 1.0                                                           # route over a margin around the clip
+    pad = 1.0                                                           # route over a margin around the MAP extent
     g = g.cx[x0 - pad:x1 + pad, y0 - pad:y1 + pad].reset_index(drop=True)
     nodes, a, b, seg, km = ha.build_graph(g)
     v0 = ha.base_speed(g.highway, g.surface_class, g["rough"] if "rough" in g.columns else None); sf = g.speed_factor.values
@@ -125,7 +135,7 @@ if __name__ == "__main__":
         o = np.argsort(v); cw = np.cumsum(w[o]); return float(v[o][np.searchsorted(cw, q * cw[-1])])
     W = pop; tot = W.sum()
     rows = []
-    for name, v in [("MAP 2020 (no rain)", m0), ("Ours, normal speeds", o0), ("Ours, forecast speeds", o1),
+    for name, v in [("MAP model (no rain)", m0), ("Ours, normal speeds", o0), ("Ours, forecast speeds", o1),
                     ("MAP + our forecast slowdown", m1)]:
         rows.append({"version": name, "pop_median_min": round(wq(v, W, 0.5), 1), "pop_p90_min": round(wq(v, W, 0.9), 1),
                      **{f"pop_share_over_{t}min": round(float(W[v > t].sum() / tot), 3) for t in (30, 60, 120)},
@@ -134,7 +144,7 @@ if __name__ == "__main__":
     r_ = np.corrcoef(np.log1p(o0), np.log1p(m0))[0, 1]
     diff = o0 - m0
     print(f"cells: log-time correlation ours vs MAP {r_:.2f}; median ours-MAP {np.median(diff):+.1f} min; "
-          f"pop-weighted median {wq(diff, W, 0.5):+.1f} min; population in clip {tot / 1e6:.2f} M")
+          f"pop-weighted median {wq(diff, W, 0.5):+.1f} min; population {tot / 1e6:.2f} M")
     add_o = o1 - o0; add_m = m1 - m0
     print(f"pop-weighted mean added minutes: ours {np.average(add_o, weights=W):.1f}, MAP-based {np.average(add_m, weights=W):.1f}; "
           f"people with 30+ added: ours {W[add_o >= 30].sum() / 1e3:,.0f}k, MAP-based {W[add_m >= 30].sum() / 1e3:,.0f}k")
@@ -160,8 +170,8 @@ if __name__ == "__main__":
     ext = [tr.c + cmin * tr.a, tr.c + (cmax + 1) * tr.a, tr.f + (rmax + 1) * tr.e, tr.f + rmin * tr.e]
     def grid(v):
         A = np.full((rmax - rmin + 1, cmax - cmin + 1), np.nan, "float32"); A[rr - rmin, cc - cmin] = v; return A
-    fig, axs = plt.subplots(2, 2, figsize=(12.5, 13), gridspec_kw={"wspace": 0.04, "hspace": 0.14})
-    panels = [(axs[0, 0], grid(m0), TT_LV, TT_COL, "MAP 2020 motorized travel time to nearest facility"),
+    fig, axs = plt.subplots(2, 2, figsize=(15, 13.6), gridspec_kw={"wspace": 0.04, "hspace": 0.26})
+    panels = [(axs[0, 0], grid(m0), TT_LV, TT_COL, "MAP travel model: time to the nearest facility"),
               (axs[0, 1], grid(o0), TT_LV, TT_COL, "Our road model, normal speeds"),
               (axs[1, 0], grid(diff), DIF_LV, DIF_COL, "Difference: ours − MAP (normal conditions)"),
               (axs[1, 1], grid(add_m), ADD_LV, ADD_COL, "Forecast added time, applied to the MAP baseline")]
@@ -175,16 +185,16 @@ if __name__ == "__main__":
         ax.set_title(ttl, loc="left", fontsize=10.5, color=INK, pad=4)
     from matplotlib.patches import Patch
     def leg(ax, col, lab, title):
-        ax.legend(handles=[Patch(color=c, label=l) for c, l in zip(col, lab)], loc="lower left", fontsize=8, title=title,
-                  title_fontsize=8.5, frameon=True, facecolor=SURF, edgecolor="none", ncol=2)
+        ax.legend(handles=[Patch(color=c, label=l) for c, l in zip(col, lab)], loc="upper left", bbox_to_anchor=(0, 0.0), fontsize=8.5, title=title, alignment="left",
+                  title_fontsize=8.5, frameon=False, ncol=4 if len(col) > 6 else 3)
     leg(axs[0, 0], TT_COL, TT_LAB, "minutes"); leg(axs[0, 1], TT_COL, TT_LAB, "minutes")
     leg(axs[1, 0], DIF_COL, DIF_LAB, "ours vs MAP"); leg(axs[1, 1], ADD_COL, ADD_LAB, "added by forecast")
     fig.suptitle("How a published travel-time surface compares with our road + slope model", x=0.125, ha="left",
-                 fontsize=13.5, fontweight="bold", color=INK, y=0.965)
-    fig.text(0.125, 0.937, f"North-west Ethiopia (extent of the supplied MAP clip) · time to the nearest health post, centre or hospital · "
+                 fontsize=13.5, fontweight="bold", color=INK, y=0.975)
+    fig.text(0.125, 0.944, f"Ethiopia, ~1 km cells · time to the nearest facility (ours: health post, centre or hospital; MAP: any facility, clinics included) · "
              f"forecast: WeatherNext 3 run {pd.Timestamp(tag):%d %b %Y}", fontsize=9.5, color=INK2)
-    fig.text(0.125, 0.085, "MAP: Malaria Atlas Project 2020 motorized travel time to healthcare (Weiss et al. 2020), ~1 km; it uses land-cover off-road "
-             "speeds, OSM + Google roads and its own facility list.\nOurs: OSM roads (HeiGIT surfaces) with class speeds, 5 km/h walking off-road, approved facilities "
+    fig.text(0.125, 0.045, "MAP: Malaria Atlas Project transport-framework 1.16.0 (Ethiopia build, Dec 2026): OSM roads at GraphHopper car speeds, walking off-road "
+             "on its ~100 m friction surface (land cover, elevation, slope), every facility in the register incl. clinics.\nOurs: OSM roads (HeiGIT surfaces) with class speeds, 5 km/h walking off-road, approved facilities "
              "from the Ethiopian register. Bottom right: MAP times x our forecast/normal ratio for each cell.", fontsize=8, color=MUTED, va="top")
     wn.save(fig, os.path.join(wn.OUT, "ETH_travel_surface_compare_map.png"))
 
@@ -196,7 +206,7 @@ if __name__ == "__main__":
                    mincnt=1, linewidths=0)
     s1.plot([lo, hi], [lo, hi], color=INK2, lw=1, ls="--"); s1.text(700, 350, "1:1", color=INK2, fontsize=9, ha="right")
     s1.set_xlim(lo, hi); s1.set_ylim(lo, hi)
-    s1.set_xlabel("MAP 2020 travel time, min (log)"); s1.set_ylabel("our road model, normal speeds, min (log)")
+    s1.set_xlabel("MAP travel model, min (log)"); s1.set_ylabel("our road model, normal speeds, min (log)")
     wn.title(s1, "Cell by cell, normal conditions", f"~1 km cells shaded by population · log-time r = {r_:.2f}")
     vers = S.version.tolist(); xs_ = np.arange(3); wd = 0.2
     cols = ["#8e9590", "#5c93d6", "#c95a1c", "#e7a76a"]
@@ -207,7 +217,7 @@ if __name__ == "__main__":
             s2.text(x_, v_ + 0.6, f"{v_:.0f}", ha="center", fontsize=8, color=INK2)
     s2.set_xticks(xs_, ["over 30 min", "over 1 hour", "over 2 hours"]); s2.set_ylabel("share of population, %")
     s2.grid(axis="x", visible=False); s2.legend(loc="upper right", frameon=False, fontsize=8.5)
-    wn.title(s2, "People beyond a travel-time threshold", f"{tot / 1e6:.1f} M people in the clip (WorldPop 2020)")
-    wn.foot(fig, "Ours = OSM road network (HeiGIT surfaces) with class speeds and 5 km/h walking to the road; MAP = Malaria Atlas Project 2020 motorized surface. "
+    wn.title(s2, "People beyond a travel-time threshold", f"{tot / 1e6:.1f} M people (WorldPop 2020)")
+    wn.foot(fig, "Ours = OSM road network (HeiGIT surfaces) with class speeds and 5 km/h walking to the road; MAP = Malaria Atlas Project travel model (transport-framework 1.16.0, Dec 2026 build). "
                  "'MAP + our forecast slowdown' multiplies MAP times by our forecast/normal ratio per cell.")
     wn.save(fig, os.path.join(wn.OUT, "ETH_travel_surface_compare_stats.png"))

@@ -1,15 +1,15 @@
 measure,road_model,friction_model
-health centres compared,3616.0,3616.0
-"median normal minutes, health centre to its hospital",39.5,17.2
-health centres over 2 h to their hospital (normal),338.0,124.0
-health centres 30+ min longer under the forecast,146.0,29.0
-health centres 60+ min longer under the forecast,50.0,7.0
-health posts 30+ min longer to their health centre,84.0,54.0
-"median added minutes, health centres with any added time",7.7,3.8
-"log-time correlation, health centre normal times",0.93,
-"rank correlation, health centre added minutes",0.92,
-top-25 health centres in common,15,
-health centres assigned the same nearest hospital,83%,
-"rank correlation, hospitals by linked facilities 30+",0.56,
+health centres compared,3603.0,3603.0
+"median normal minutes, health centre to its hospital",39.4,40.5
+health centres over 2 h to their hospital (normal),333.0,370.0
+health centres 30+ min longer under the forecast,146.0,91.0
+health centres 60+ min longer under the forecast,50.0,24.0
+health posts 30+ min longer to their health centre,81.0,32.0
+"median added minutes, health centres with any added time",7.7,6.0
+"log-time correlation, health centre normal times",0.89,
+"rank correlation, health centre added minutes",0.95,
+top-25 health centres in common,17,
+health centres assigned the same nearest hospital,90%,
+"rank correlation, hospitals by linked facilities 30+",0.74,
 top-10 hospitals in common,6,
-facility-list check NW clip: median minutes our facilities on MAP friction vs MAP published,63.1,64.3
+MAP road edges matched to a scored road,93%,

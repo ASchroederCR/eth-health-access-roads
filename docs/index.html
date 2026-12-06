@@ -254,7 +254,7 @@ section { display: flex; flex-direction: column; gap: 6px; }
       <h2 id="h-hf">Health facility access</h2>
       <div class="seg" role="radiogroup" aria-label="Travel model">
         <button type="button" role="radio" aria-checked="true" id="model-road">Road + slope model</button>
-        <button type="button" role="radio" aria-checked="false" id="model-fric">MAP friction surface</button>
+        <button type="button" role="radio" aria-checked="false" id="model-fric">MAP travel model</button>
       </div>
       <p class="note" id="modelnote"></p>
       <div class="subh">Map colours show added minutes on one trip</div>
@@ -311,7 +311,7 @@ section { display: flex; flex-direction: column; gap: 6px; }
           <button type="button" role="radio" aria-checked="false" data-m="pn">% of normal</button>
         </div>
         <p class="note" id="pnnote" hidden></p>
-        <label class="sw-row" for="opt-fric"><span>MAP travel speed (friction surface)<small>Malaria Atlas Project 2019, motorized</small></span><input type="checkbox" class="toggle" id="opt-fric"></label>
+        <label class="sw-row" for="opt-fric"><span>MAP travel time to the nearest facility<small>Malaria Atlas Project travel model, Dec 2026 · any facility, clinics included</small></span><input type="checkbox" class="toggle" id="opt-fric"></label>
         <label class="sw-row" for="opt-hs"><span>Hillshade (GEM-15)</span><input type="checkbox" class="toggle" id="opt-hs" checked></label>
       </div>
     </section>
@@ -329,7 +329,7 @@ section { display: flex; flex-direction: column; gap: 6px; }
       <p class="note">Rain is judged two ways, each for days 1–3, 4–7 and 8–15. Accumulation drives the slowdown tiers: the wettest 10-day running total in the window, counting rain PARDIG observed before the forecast plus WeatherNext 3's bias-corrected forecast (low ≥ 25 mm, moderate ≥ 50 mm, high ≥ 100 mm). Intense rain marks where a downpour is possible: the wettest hour of WeatherNext 3's hourly 90th percentile, with thresholds set so it flags as often as PARDIG observed ≥ 10 mm (or ≥ 20 mm) in an hour in early November 2026. The forecast's hourly rain runs lower than observed, so those thresholds are only about 3–7 mm in the forecast's wettest hour; a hospital's chart can peak well under 10 mm in an hour where intense rain is flagged. "All 15 days" shows the worst window. Health-facility travel times follow the selected window: each window is routed with its own road tiers, and "All 15 days" uses each road's worst tier. Forecast skill falls after about day 7, so days 8–15 are lower confidence.</p>
       <p class="note">Slip / rock-fall exposure needs intense rain or high accumulation on ground ≥ 26.6° that NASA rates moderately or more landslide-prone, or very high susceptibility on ground ≥ 14°. Rain amounts shown use a year-round monthly bias correction; hazard classes use a stronger correction that caught the most observed hazard in tests.</p>
       <p class="note">Health access: two trips are timed separately. Every health centre and health post is timed to its nearest hospital; health posts are also timed to their nearest health centre. The map colours one trip at a time (choose under Health facility access). Each trip is the shortest road travel time at normal speeds by road class (trunk 70 … track 15 km/h, unpaved × 0.7, track grade 5 or sand / mud a further × 0.6), then to that same facility with each road slowed by its tier. A hospital's linked facilities are the health centres and posts for which it is the nearest hospital by road; this is a road-network grouping, not a population catchment or the official referral pathway. Facilities are approved hospitals, health centres and health posts from the Ethiopian health facility register.</p>
-      <p class="note">Travel model: the road + slope model routes over the mapped road network with class speeds and walking to the road. The MAP friction surface (Malaria Atlas Project 2019 motorized, ~1 km) routes cell to cell using MAP's road, land-cover and off-road speeds, with cells crossed by a scored road slowed by the same tier factors. Both use the same facilities and the same nearest-hospital rule. MAP's journeys come out about 3–4 times shorter, so the two models usually agree on which facilities are worst hit but not on how many minutes are added.</p>
+      <p class="note">Travel model: the road + slope model routes over the mapped road network with class speeds and walking to the road. The MAP travel model (Malaria Atlas Project transport-framework, Ethiopia build of Dec 2026) drives MAP's OSM road network at GraphHopper car speeds and walks off-road on MAP's ~100 m friction surface (land cover, elevation, slope), with roads slowed by the same tier factors. Both use the same facilities and the same nearest-hospital rule. Normal trips come out about as long under both; MAP usually ranks the same facilities as worst hit but adds fewer minutes.</p>
       <p class="note">Flood exposure (first-guess thresholds, not yet checked against observed road floods; not used in travel times): a ~110 m piece of road is low-lying if it is no more than 3 m above the nearest drainage with a river draining 100 km² or more within 1 km (MERIT Hydro), or on ground that satellites saw under water at least 10% of the time (JRC, 1984–2021) and no more than 5 m above drainage; it is flagged when the window's 10-day running rain reaches 50 mm or very intense rain is possible. River crossings come from OpenStreetMap waterways and, where OSM maps none, MERIT Hydro channels draining 50 km² or more. On rivers GloFAS resolves (about 250 km² and up), a crossing is shown when at least 30% of the GloFAS 51-member river-flow forecast exceeds the 2-, 5- or 20-year flood on any day of the window, which counts rain falling anywhere upstream: fords, crossings with no bridge mapped and culverts from the 2-year level; bridges, including those assumed on trunk, primary and secondary roads, only at the 20-year level. On smaller streams only fords and unbridged crossings are shown, and only where very intense rain is possible and the 10-day rain reaches 100 mm (flash floods).</p>
       <p class="note">Slip / rock-fall exposure is judged on each ~110 m piece of road: moderate or high forecast rain over that piece, and either ground ≥ 26.6° where NASA's global landslide susceptibility map rates it moderate or higher, or very high susceptibility on ground ≥ 14°. Only the exposed stretches are drawn and counted.</p>
       <p class="note">Surface is mapped (OSM tag or Mapillary image model) for about a fifth of road length; the rest is inferred from road class. The road network is the current OpenStreetMap extract (Geofabrik); roads tagged under construction, no access or impassable are left out. Road grades come from a ~110 m elevation grid and run high where roads cut across hillsides.</p>
@@ -363,8 +363,8 @@ section { display: flex; flex-direction: column; gap: 6px; }
       <div class="slip" id="leg-flood"><i style="border-top:2.5px solid var(--flood)"></i>flood-prone stretch </div>
       <div class="dots" id="leg-river"><span style="color:var(--muted)">river forecast:</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--fl2)"></i>no flood signal</span><span><i style="background:var(--fl1)"></i>2-yr</span><span><i style="background:var(--fl2)"></i>5-yr</span><span><i style="background:var(--fl3)"></i>20-yr flood likely</span></div>
       <div class="dots" id="leg-flood2"><span style="color:var(--muted)">crossing flood risk:</span><span><i style="background:var(--fl1);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>2-yr / flash</span><span><i style="background:var(--fl2);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>5-yr</span><span><i style="background:var(--fl3);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>20-yr</span></div>
-      <div id="leg-fric" hidden>MAP travel speed, km/h</div>
-      <div class="dots" id="leg-fric2" hidden><span><i style="background:#a8320f;border-radius:2px"></i>&lt;3</span><span><i style="background:#e0701f;border-radius:2px"></i>3–10</span><span><i style="background:#f2b33d;border-radius:2px"></i>10–30</span><span><i style="background:#c9c8c2;border-radius:2px"></i>30+</span></div>
+      <div id="leg-fric" hidden>MAP travel time to the nearest facility</div>
+      <div class="dots" id="leg-fric2" hidden><span><i style="background:#f2f0f7;border-radius:2px"></i>&lt; 15 min</span><span><i style="background:#dadaeb;border-radius:2px"></i>15–30</span><span><i style="background:#bcbddc;border-radius:2px"></i>30–60</span><span><i style="background:#9e9ac8;border-radius:2px"></i>1–2 h</span><span><i style="background:#756bb1;border-radius:2px"></i>2–4 h</span><span><i style="background:#54278f;border-radius:2px"></i>4 h+</span></div>
       <div id="leg-fric3" hidden></div>
       <div id="leg-int">Intense rain possible</div>
       <div class="dots" id="leg-int2"><span><i style="background:var(--int1);border-radius:2px"></i>≈ 10 mm/h</span><span><i style="background:var(--int2);border-radius:2px"></i>≈ 20 mm/h</span></div>
@@ -1313,695 +1313,695 @@ const SUMMARY = {
    }
   ],
   "fr": {
-   "hc_n": 3639,
-   "hc_30": 29,
-   "hc_60": 7,
-   "hp_n": 15538,
-   "hp_30": 54,
-   "hp_h30": 218,
+   "hc_n": 3611,
+   "hc_30": 91,
+   "hc_60": 24,
+   "hp_n": 15349,
+   "hp_30": 32,
+   "hp_h30": 507,
    "top_hc": [
     {
-     "n": "Shekibedo health center",
-     "a2": "Sheka",
-     "h0": 846,
-     "h1": 1079,
-     "x": 35.2689202,
-     "y": 7.6808947
+     "n": "Kumba Health Center",
+     "a2": "Kefa",
+     "h0": 195,
+     "h1": 310,
+     "x": 36.2284998,
+     "y": 6.769212
     },
     {
      "n": "Qeja health center",
      "a2": "Sheka",
-     "h0": 90,
-     "h1": 170,
+     "h0": 130,
+     "h1": 242,
      "x": 35.4584893,
      "y": 7.8079981
     },
     {
      "n": "Degele health center",
      "a2": "Sheka",
-     "h0": 93,
-     "h1": 170,
+     "h0": 133,
+     "h1": 242,
      "x": 35.3919973,
      "y": 7.8068033
     },
     {
-     "n": "Chago health center",
-     "a2": "Sheka",
-     "h0": 84,
-     "h1": 157,
-     "x": 35.5409373,
-     "y": 7.7102785
+     "n": "Adisberihan Health Center",
+     "a2": "Kefa",
+     "h0": 133,
+     "h1": 241,
+     "x": 35.6148449,
+     "y": 7.54647
     },
     {
      "n": "Masha Health Center",
      "a2": "Sheka",
-     "h0": 81,
-     "h1": 155,
+     "h0": 108,
+     "h1": 211,
      "x": 35.4781858,
      "y": 7.7431169
     },
     {
-     "n": "Kumba Health Center",
-     "a2": "Kefa",
-     "h0": 87,
-     "h1": 152,
-     "x": 36.2284998,
-     "y": 6.769212
+     "n": "Chago health center",
+     "a2": "Sheka",
+     "h0": 110,
+     "h1": 213,
+     "x": 35.5409373,
+     "y": 7.7102785
+    },
+    {
+     "n": "Shekibedo health center",
+     "a2": "Sheka",
+     "h0": 96,
+     "h1": 188,
+     "x": 35.2689202,
+     "y": 7.6808947
     },
     {
      "n": "Yina Health Center",
      "a2": "Sheka",
-     "h0": 66,
-     "h1": 126,
+     "h0": 89,
+     "h1": 174,
      "x": 35.5040003,
      "y": 7.6308363
     },
     {
-     "n": "lagahida Health center",
-     "a2": "East Bale",
-     "h0": 150,
-     "h1": 202,
-     "x": 41.777391,
-     "y": 7.387747
+     "n": "Bareda Health Center",
+     "a2": "Mirab Omo",
+     "h0": 161,
+     "h1": 240,
+     "x": 35.50259541,
+     "y": 6.62399161
     },
     {
      "n": "Shash Health Center",
      "a2": "Kefa",
-     "h0": 71,
-     "h1": 120,
+     "h0": 549,
+     "h1": 627,
      "x": 36.2110018,
      "y": 6.8982827
-    },
-    {
-     "n": "Yine Meda Health Center",
-     "a2": "Kefa",
-     "h0": 71,
-     "h1": 120,
-     "x": 35.7316804,
-     "y": 7.7673719
     }
    ],
    "top_h": [
     {
-     "n": "Teppi General Hospital",
-     "a2": "Sheka",
-     "cf": 112,
-     "c30": 56,
-     "x": 35.426415,
-     "y": 7.1966211
-    },
-    {
-     "n": "Setema Primary Hospital",
-     "a2": "Jimma",
-     "cf": 105,
-     "c30": 41,
-     "x": 36.2035673,
-     "y": 7.9820519
-    },
-    {
      "n": "Odda Primary Hospital",
      "a2": "Kefa",
-     "cf": 178,
-     "c30": 31,
+     "cf": 156,
+     "c30": 124,
      "x": 36.4718748,
      "y": 7.1198403
     },
     {
+     "n": "Setema Primary Hospital",
+     "a2": "Jimma",
+     "cf": 135,
+     "c30": 74,
+     "x": 36.2035673,
+     "y": 7.9820519
+    },
+    {
      "n": "Mizan Teppi university Teaching Hospital",
      "a2": "Bench Sheko",
-     "cf": 98,
-     "c30": 23,
+     "cf": 120,
+     "c30": 66,
      "x": 35.5486578,
      "y": 6.9519356
     },
     {
-     "n": "Maji Primary Hospital",
-     "a2": "Mirab Omo",
-     "cf": 60,
-     "c30": 22,
-     "x": 35.5888443,
-     "y": 6.1748015
-    },
-    {
-     "n": "Bachuma primary Hospital",
-     "a2": "Mirab Omo",
-     "cf": 66,
-     "c30": 9,
-     "x": 35.9026526,
-     "y": 6.8246609
-    },
-    {
-     "n": "Agaro General Hospital",
-     "a2": "Jimma",
-     "cf": 92,
-     "c30": 9,
-     "x": 36.5884213,
-     "y": 7.8526573
+     "n": "Teppi General Hospital",
+     "a2": "Sheka",
+     "cf": 115,
+     "c30": 63,
+     "x": 35.426415,
+     "y": 7.1966211
     },
     {
      "n": "Gololcha Primary Hospital",
      "a2": "East Bale",
-     "cf": 75,
-     "c30": 9,
+     "cf": 70,
+     "c30": 29,
      "x": 40.5099325,
      "y": 7.3831701
     },
     {
-     "n": "Darimu Primary Hospital",
-     "a2": "Ilu Aba Bora",
-     "cf": 247,
-     "c30": 8,
-     "x": 35.5074709,
-     "y": 8.585586
+     "n": "Ginnir General Hospital",
+     "a2": "East Bale",
+     "cf": 164,
+     "c30": 28,
+     "x": 40.7165307,
+     "y": 7.1310457
     },
     {
-     "n": "Wacha Primary Hosiptal",
-     "a2": "Kefa",
-     "cf": 108,
-     "c30": 6,
-     "x": 35.7979102,
-     "y": 7.1454717
+     "n": "Maji Primary Hospital",
+     "a2": "Mirab Omo",
+     "cf": 34,
+     "c30": 21,
+     "x": 35.5888443,
+     "y": 6.1748015
+    },
+    {
+     "n": "Adet Primary Hospital",
+     "a2": "West Gojam",
+     "cf": 120,
+     "c30": 21,
+     "x": 37.4818119,
+     "y": 11.246865
+    },
+    {
+     "n": "Gazer Primary Hospital",
+     "a2": "South Omo",
+     "cf": 35,
+     "c30": 19,
+     "x": 36.580442,
+     "y": 5.894268
+    },
+    {
+     "n": "Bachuma primary Hospital",
+     "a2": "Mirab Omo",
+     "cf": 65,
+     "c30": 19,
+     "x": 35.9026526,
+     "y": 6.8246609
     }
    ],
-   "hc_median_normal": 17.3,
+   "hc_median_normal": 40.5,
    "road_hc_median_normal": 39.5,
    "win": [
     {
-     "hc_30": 29,
-     "hc_60": 7,
-     "hp_30": 54,
-     "hp_h30": 213,
+     "hc_30": 88,
+     "hc_60": 23,
+     "hp_30": 29,
+     "hp_h30": 495,
      "top_hc": [
       {
-       "n": "Shekibedo health center",
-       "a2": "Sheka",
-       "h0": 846,
-       "h1": 1079,
-       "x": 35.2689202,
-       "y": 7.6808947
+       "n": "Kumba Health Center",
+       "a2": "Kefa",
+       "h0": 195,
+       "h1": 310,
+       "x": 36.2284998,
+       "y": 6.769212
       },
       {
        "n": "Qeja health center",
        "a2": "Sheka",
-       "h0": 90,
-       "h1": 170,
+       "h0": 130,
+       "h1": 242,
        "x": 35.4584893,
        "y": 7.8079981
       },
       {
        "n": "Degele health center",
        "a2": "Sheka",
-       "h0": 93,
-       "h1": 170,
+       "h0": 133,
+       "h1": 242,
        "x": 35.3919973,
        "y": 7.8068033
       },
       {
-       "n": "Chago health center",
-       "a2": "Sheka",
-       "h0": 84,
-       "h1": 157,
-       "x": 35.5409373,
-       "y": 7.7102785
+       "n": "Adisberihan Health Center",
+       "a2": "Kefa",
+       "h0": 133,
+       "h1": 241,
+       "x": 35.6148449,
+       "y": 7.54647
       },
       {
        "n": "Masha Health Center",
        "a2": "Sheka",
-       "h0": 81,
-       "h1": 155,
+       "h0": 108,
+       "h1": 211,
        "x": 35.4781858,
        "y": 7.7431169
       },
       {
-       "n": "Kumba Health Center",
-       "a2": "Kefa",
-       "h0": 87,
-       "h1": 152,
-       "x": 36.2284998,
-       "y": 6.769212
+       "n": "Chago health center",
+       "a2": "Sheka",
+       "h0": 110,
+       "h1": 213,
+       "x": 35.5409373,
+       "y": 7.7102785
+      },
+      {
+       "n": "Shekibedo health center",
+       "a2": "Sheka",
+       "h0": 96,
+       "h1": 188,
+       "x": 35.2689202,
+       "y": 7.6808947
       },
       {
        "n": "Yina Health Center",
        "a2": "Sheka",
-       "h0": 66,
-       "h1": 126,
+       "h0": 89,
+       "h1": 174,
        "x": 35.5040003,
        "y": 7.6308363
       },
       {
-       "n": "lagahida Health center",
-       "a2": "East Bale",
-       "h0": 150,
-       "h1": 202,
-       "x": 41.777391,
-       "y": 7.387747
-      },
-      {
        "n": "Shash Health Center",
        "a2": "Kefa",
-       "h0": 71,
-       "h1": 120,
+       "h0": 549,
+       "h1": 627,
        "x": 36.2110018,
        "y": 6.8982827
       },
       {
-       "n": "Yine Meda Health Center",
-       "a2": "Kefa",
-       "h0": 71,
-       "h1": 120,
-       "x": 35.7316804,
-       "y": 7.7673719
+       "n": "Fejeji Health Center",
+       "a2": "Majang",
+       "h0": 601,
+       "h1": 676,
+       "x": 35.0978682,
+       "y": 7.3651951
       }
      ],
      "top_h": [
       {
-       "n": "Teppi General Hospital",
-       "a2": "Sheka",
-       "cf": 112,
-       "c30": 56,
-       "x": 35.426415,
-       "y": 7.1966211
-      },
-      {
-       "n": "Setema Primary Hospital",
-       "a2": "Jimma",
-       "cf": 105,
-       "c30": 41,
-       "x": 36.2035673,
-       "y": 7.9820519
-      },
-      {
        "n": "Odda Primary Hospital",
        "a2": "Kefa",
-       "cf": 178,
-       "c30": 31,
+       "cf": 156,
+       "c30": 124,
        "x": 36.4718748,
        "y": 7.1198403
       },
       {
+       "n": "Setema Primary Hospital",
+       "a2": "Jimma",
+       "cf": 135,
+       "c30": 74,
+       "x": 36.2035673,
+       "y": 7.9820519
+      },
+      {
        "n": "Mizan Teppi university Teaching Hospital",
        "a2": "Bench Sheko",
-       "cf": 98,
-       "c30": 23,
+       "cf": 120,
+       "c30": 66,
        "x": 35.5486578,
        "y": 6.9519356
       },
       {
+       "n": "Teppi General Hospital",
+       "a2": "Sheka",
+       "cf": 115,
+       "c30": 63,
+       "x": 35.426415,
+       "y": 7.1966211
+      },
+      {
+       "n": "Gololcha Primary Hospital",
+       "a2": "East Bale",
+       "cf": 70,
+       "c30": 29,
+       "x": 40.5099325,
+       "y": 7.3831701
+      },
+      {
+       "n": "Ginnir General Hospital",
+       "a2": "East Bale",
+       "cf": 164,
+       "c30": 28,
+       "x": 40.7165307,
+       "y": 7.1310457
+      },
+      {
+       "n": "Adet Primary Hospital",
+       "a2": "West Gojam",
+       "cf": 120,
+       "c30": 21,
+       "x": 37.4818119,
+       "y": 11.246865
+      },
+      {
        "n": "Maji Primary Hospital",
        "a2": "Mirab Omo",
-       "cf": 60,
+       "cf": 34,
        "c30": 20,
        "x": 35.5888443,
        "y": 6.1748015
       },
       {
-       "n": "Agaro General Hospital",
-       "a2": "Jimma",
-       "cf": 92,
-       "c30": 9,
-       "x": 36.5884213,
-       "y": 7.8526573
-      },
-      {
-       "n": "Gololcha Primary Hospital",
-       "a2": "East Bale",
-       "cf": 75,
-       "c30": 9,
-       "x": 40.5099325,
-       "y": 7.3831701
-      },
-      {
-       "n": "Darimu Primary Hospital",
-       "a2": "Ilu Aba Bora",
-       "cf": 247,
-       "c30": 8,
-       "x": 35.5074709,
-       "y": 8.585586
-      },
-      {
-       "n": "Wacha Primary Hosiptal",
-       "a2": "Kefa",
-       "cf": 108,
-       "c30": 6,
-       "x": 35.7979102,
-       "y": 7.1454717
+       "n": "Gazer Primary Hospital",
+       "a2": "South Omo",
+       "cf": 35,
+       "c30": 19,
+       "x": 36.580442,
+       "y": 5.894268
       },
       {
        "n": "Bachuma primary Hospital",
        "a2": "Mirab Omo",
-       "cf": 66,
-       "c30": 6,
+       "cf": 65,
+       "c30": 19,
        "x": 35.9026526,
        "y": 6.8246609
       }
      ]
     },
     {
-     "hc_30": 23,
-     "hc_60": 5,
-     "hp_30": 42,
-     "hp_h30": 154,
+     "hc_30": 66,
+     "hc_60": 17,
+     "hp_30": 26,
+     "hp_h30": 369,
      "top_hc": [
       {
-       "n": "Shekibedo health center",
-       "a2": "Sheka",
-       "h0": 846,
-       "h1": 1059,
-       "x": 35.2689202,
-       "y": 7.6808947
+       "n": "Kumba Health Center",
+       "a2": "Kefa",
+       "h0": 195,
+       "h1": 310,
+       "x": 36.2284998,
+       "y": 6.769212
       },
       {
        "n": "Qeja health center",
        "a2": "Sheka",
-       "h0": 90,
-       "h1": 164,
+       "h0": 130,
+       "h1": 239,
        "x": 35.4584893,
        "y": 7.8079981
       },
       {
        "n": "Degele health center",
        "a2": "Sheka",
-       "h0": 93,
-       "h1": 164,
+       "h0": 133,
+       "h1": 241,
        "x": 35.3919973,
        "y": 7.8068033
       },
       {
        "n": "Masha Health Center",
        "a2": "Sheka",
-       "h0": 81,
-       "h1": 148,
+       "h0": 108,
+       "h1": 211,
        "x": 35.4781858,
        "y": 7.7431169
       },
       {
-       "n": "Kumba Health Center",
-       "a2": "Kefa",
-       "h0": 87,
-       "h1": 152,
-       "x": 36.2284998,
-       "y": 6.769212
-      },
-      {
-       "n": "Yina Health Center",
-       "a2": "Sheka",
-       "h0": 66,
-       "h1": 124,
-       "x": 35.5040003,
-       "y": 7.6308363
-      },
-      {
        "n": "Chago health center",
        "a2": "Sheka",
-       "h0": 84,
-       "h1": 137,
+       "h0": 110,
+       "h1": 213,
        "x": 35.5409373,
        "y": 7.7102785
       },
       {
-       "n": "lagahida Health center",
-       "a2": "East Bale",
-       "h0": 150,
-       "h1": 202,
-       "x": 41.777391,
-       "y": 7.387747
+       "n": "Adisberihan Health Center",
+       "a2": "Kefa",
+       "h0": 133,
+       "h1": 231,
+       "x": 35.6148449,
+       "y": 7.54647
+      },
+      {
+       "n": "Shekibedo health center",
+       "a2": "Sheka",
+       "h0": 96,
+       "h1": 188,
+       "x": 35.2689202,
+       "y": 7.6808947
+      },
+      {
+       "n": "Yina Health Center",
+       "a2": "Sheka",
+       "h0": 89,
+       "h1": 174,
+       "x": 35.5040003,
+       "y": 7.6308363
+      },
+      {
+       "n": "Bareda Health Center",
+       "a2": "Mirab Omo",
+       "h0": 161,
+       "h1": 240,
+       "x": 35.50259541,
+       "y": 6.62399161
       },
       {
        "n": "Shash Health Center",
        "a2": "Kefa",
-       "h0": 71,
-       "h1": 120,
+       "h0": 549,
+       "h1": 627,
        "x": 36.2110018,
        "y": 6.8982827
+      }
+     ],
+     "top_h": [
+      {
+       "n": "Odda Primary Hospital",
+       "a2": "Kefa",
+       "cf": 156,
+       "c30": 121,
+       "x": 36.4718748,
+       "y": 7.1198403
+      },
+      {
+       "n": "Mizan Teppi university Teaching Hospital",
+       "a2": "Bench Sheko",
+       "cf": 120,
+       "c30": 60,
+       "x": 35.5486578,
+       "y": 6.9519356
+      },
+      {
+       "n": "Teppi General Hospital",
+       "a2": "Sheka",
+       "cf": 115,
+       "c30": 59,
+       "x": 35.426415,
+       "y": 7.1966211
+      },
+      {
+       "n": "Gololcha Primary Hospital",
+       "a2": "East Bale",
+       "cf": 70,
+       "c30": 29,
+       "x": 40.5099325,
+       "y": 7.3831701
+      },
+      {
+       "n": "Ginnir General Hospital",
+       "a2": "East Bale",
+       "cf": 164,
+       "c30": 28,
+       "x": 40.7165307,
+       "y": 7.1310457
+      },
+      {
+       "n": "Maji Primary Hospital",
+       "a2": "Mirab Omo",
+       "cf": 34,
+       "c30": 21,
+       "x": 35.5888443,
+       "y": 6.1748015
+      },
+      {
+       "n": "Gazer Primary Hospital",
+       "a2": "South Omo",
+       "cf": 35,
+       "c30": 19,
+       "x": 36.580442,
+       "y": 5.894268
+      },
+      {
+       "n": "Bachuma primary Hospital",
+       "a2": "Mirab Omo",
+       "cf": 65,
+       "c30": 19,
+       "x": 35.9026526,
+       "y": 6.8246609
+      },
+      {
+       "n": "Hargele General Hospital",
+       "a2": "Afder",
+       "cf": 191,
+       "c30": 12,
+       "x": 42.1735237,
+       "y": 5.2303847
+      },
+      {
+       "n": "Laska Primary HospItal",
+       "a2": "Basketo",
+       "cf": 55,
+       "c30": 9,
+       "x": 36.6307925,
+       "y": 6.2989174
+      }
+     ]
+    },
+    {
+     "hc_30": 26,
+     "hc_60": 3,
+     "hp_30": 12,
+     "hp_h30": 118,
+     "top_hc": [
+      {
+       "n": "Shekibedo health center",
+       "a2": "Sheka",
+       "h0": 96,
+       "h1": 166,
+       "x": 35.2689202,
+       "y": 7.6808947
+      },
+      {
+       "n": "Adisberihan Health Center",
+       "a2": "Kefa",
+       "h0": 133,
+       "h1": 199,
+       "x": 35.6148449,
+       "y": 7.54647
+      },
+      {
+       "n": "Chago health center",
+       "a2": "Sheka",
+       "h0": 110,
+       "h1": 174,
+       "x": 35.5409373,
+       "y": 7.7102785
+      },
+      {
+       "n": "Fejeji Health Center",
+       "a2": "Majang",
+       "h0": 601,
+       "h1": 660,
+       "x": 35.0978682,
+       "y": 7.3651951
+      },
+      {
+       "n": "Degele health center",
+       "a2": "Sheka",
+       "h0": 133,
+       "h1": 191,
+       "x": 35.3919973,
+       "y": 7.8068033
       },
       {
        "n": "Gecha health center",
        "a2": "Sheka",
-       "h0": 49,
-       "h1": 96,
+       "h0": 65,
+       "h1": 123,
        "x": 35.4045652,
        "y": 7.5601524
+      },
+      {
+       "n": "Masha Health Center",
+       "a2": "Sheka",
+       "h0": 108,
+       "h1": 166,
+       "x": 35.4781858,
+       "y": 7.7431169
+      },
+      {
+       "n": "Qeja health center",
+       "a2": "Sheka",
+       "h0": 130,
+       "h1": 188,
+       "x": 35.4584893,
+       "y": 7.8079981
+      },
+      {
+       "n": "Yina Health Center",
+       "a2": "Sheka",
+       "h0": 89,
+       "h1": 148,
+       "x": 35.5040003,
+       "y": 7.6308363
+      },
+      {
+       "n": "Shenegama Bele Health Center",
+       "a2": "South Omo",
+       "h0": 60,
+       "h1": 108,
+       "x": 36.6986452,
+       "y": 5.9735194
       }
      ],
      "top_h": [
       {
        "n": "Teppi General Hospital",
        "a2": "Sheka",
-       "cf": 112,
-       "c30": 56,
+       "cf": 115,
+       "c30": 57,
        "x": 35.426415,
        "y": 7.1966211
       },
       {
        "n": "Odda Primary Hospital",
        "a2": "Kefa",
-       "cf": 178,
+       "cf": 156,
        "c30": 29,
        "x": 36.4718748,
        "y": 7.1198403
       },
       {
-       "n": "Maji Primary Hospital",
-       "a2": "Mirab Omo",
-       "cf": 60,
-       "c30": 22,
-       "x": 35.5888443,
-       "y": 6.1748015
-      },
-      {
        "n": "Mizan Teppi university Teaching Hospital",
        "a2": "Bench Sheko",
-       "cf": 98,
+       "cf": 120,
+       "c30": 21,
+       "x": 35.5486578,
+       "y": 6.9519356
+      },
+      {
+       "n": "Gazer Primary Hospital",
+       "a2": "South Omo",
+       "cf": 35,
        "c30": 19,
-       "x": 35.5486578,
-       "y": 6.9519356
-      },
-      {
-       "n": "Bachuma primary Hospital",
-       "a2": "Mirab Omo",
-       "cf": 66,
-       "c30": 9,
-       "x": 35.9026526,
-       "y": 6.8246609
-      },
-      {
-       "n": "Gololcha Primary Hospital",
-       "a2": "East Bale",
-       "cf": 75,
-       "c30": 9,
-       "x": 40.5099325,
-       "y": 7.3831701
-      },
-      {
-       "n": "Hargele General Hospital",
-       "a2": "Afder",
-       "cf": 184,
-       "c30": 6,
-       "x": 42.1735237,
-       "y": 5.2303847
-      },
-      {
-       "n": "Setema Primary Hospital",
-       "a2": "Jimma",
-       "cf": 105,
-       "c30": 5,
-       "x": 36.2035673,
-       "y": 7.9820519
-      },
-      {
-       "n": "Gazer Primary Hospital",
-       "a2": "South Omo",
-       "cf": 30,
-       "c30": 5,
-       "x": 36.580442,
-       "y": 5.894268
-      },
-      {
-       "n": "Laha Primary Hospital",
-       "a2": "Gofa",
-       "cf": 58,
-       "c30": 3,
-       "x": 36.5909728,
-       "y": 6.4665405
-      }
-     ]
-    },
-    {
-     "hc_30": 7,
-     "hc_60": 1,
-     "hp_30": 22,
-     "hp_h30": 66,
-     "top_hc": [
-      {
-       "n": "Shekibedo health center",
-       "a2": "Sheka",
-       "h0": 846,
-       "h1": 941,
-       "x": 35.2689202,
-       "y": 7.6808947
-      },
-      {
-       "n": "Gecha health center",
-       "a2": "Sheka",
-       "h0": 49,
-       "h1": 93,
-       "x": 35.4045652,
-       "y": 7.5601524
-      },
-      {
-       "n": "Yina Health Center",
-       "a2": "Sheka",
-       "h0": 66,
-       "h1": 106,
-       "x": 35.5040003,
-       "y": 7.6308363
-      },
-      {
-       "n": "Degele health center",
-       "a2": "Sheka",
-       "h0": 93,
-       "h1": 131,
-       "x": 35.3919973,
-       "y": 7.8068033
-      },
-      {
-       "n": "Masha Health Center",
-       "a2": "Sheka",
-       "h0": 81,
-       "h1": 119,
-       "x": 35.4781858,
-       "y": 7.7431169
-      },
-      {
-       "n": "Qeja health center",
-       "a2": "Sheka",
-       "h0": 90,
-       "h1": 127,
-       "x": 35.4584893,
-       "y": 7.8079981
-      },
-      {
-       "n": "Chago health center",
-       "a2": "Sheka",
-       "h0": 84,
-       "h1": 115,
-       "x": 35.5409373,
-       "y": 7.7102785
-      },
-      {
-       "n": "Gebissa Health center",
-       "a2": "Mirab Omo",
-       "h0": 81,
-       "h1": 105,
-       "x": 35.179186,
-       "y": 6.3576514
-      },
-      {
-       "n": "Rira Health Center",
-       "a2": "Bale",
-       "h0": 29,
-       "h1": 52,
-       "x": 39.7252901,
-       "y": 6.7719815
-      },
-      {
-       "n": "Wub Hamer Health Center",
-       "a2": "South Omo",
-       "h0": 24,
-       "h1": 47,
-       "x": 36.5858291,
-       "y": 6.0586494
-      }
-     ],
-     "top_h": [
-      {
-       "n": "Teppi General Hospital",
-       "a2": "Sheka",
-       "cf": 112,
-       "c30": 55,
-       "x": 35.426415,
-       "y": 7.1966211
-      },
-      {
-       "n": "Mizan Teppi university Teaching Hospital",
-       "a2": "Bench Sheko",
-       "cf": 98,
-       "c30": 5,
-       "x": 35.5486578,
-       "y": 6.9519356
-      },
-      {
-       "n": "Gazer Primary Hospital",
-       "a2": "South Omo",
-       "cf": 30,
-       "c30": 5,
        "x": 36.580442,
        "y": 5.894268
       },
       {
        "n": "Maji Primary Hospital",
        "a2": "Mirab Omo",
-       "cf": 60,
-       "c30": 3,
+       "cf": 34,
+       "c30": 5,
        "x": 35.5888443,
        "y": 6.1748015
+      },
+      {
+       "n": "Siz Primary Hospital",
+       "a2": "Bench Sheko",
+       "cf": 43,
+       "c30": 5,
+       "x": 35.781615,
+       "y": 6.9515617
       },
       {
        "n": "Kumi  Primary  Hospital",
        "a2": "Majang",
        "cf": 18,
-       "c30": 2,
+       "c30": 4,
        "x": 35.1527713,
        "y": 7.2738826
       },
       {
+       "n": "Delo Mena General Hospital.",
+       "a2": "Bale",
+       "cf": 67,
+       "c30": 2,
+       "x": 39.8569857,
+       "y": 6.4241686
+      },
+      {
        "n": "Laska Primary HospItal",
        "a2": "Basketo",
-       "cf": 50,
-       "c30": 2,
+       "cf": 55,
+       "c30": 1,
        "x": 36.6307925,
        "y": 6.2989174
       },
       {
-       "n": "Odda Primary Hospital",
-       "a2": "Kefa",
-       "cf": 178,
+       "n": "Bachuma primary Hospital",
+       "a2": "Mirab Omo",
+       "cf": 65,
        "c30": 1,
-       "x": 36.4718748,
-       "y": 7.1198403
-      },
-      {
-       "n": "Setema Primary Hospital",
-       "a2": "Jimma",
-       "cf": 105,
-       "c30": 0,
-       "x": 36.2035673,
-       "y": 7.9820519
-      },
-      {
-       "n": "Kamba Primary Hospital",
-       "a2": "Gamo",
-       "cf": 59,
-       "c30": 0,
-       "x": 37.1669708,
-       "y": 6.0479924
-      },
-      {
-       "n": "Wacha Primary Hosiptal",
-       "a2": "Kefa",
-       "cf": 108,
-       "c30": 0,
-       "x": 35.7979102,
-       "y": 7.1454717
+       "x": 35.9026526,
+       "y": 6.8246609
       }
      ]
     }
    ],
    "bounds": [
-    33.0,
-    3.3000000000000007,
-    48.0,
-    15.0
+    32.99166666666667,
+    3.406666666666668,
+    47.98833333333334,
+    14.845833333333335
    ]
   }
  },
@@ -2149,7 +2149,7 @@ function renderHealth() {
   const M = HM();
   document.getElementById("hfline").innerHTML = `<span class="num">${WIN_TXT()[0].toUpperCase() + WIN_TXT().slice(1)}${state.win ? "" : " (worst window)"}</span><br><b>To the nearest hospital:</b> <span class="num">${fmt(M.hc_30)}</span> of <span class="num">${fmt(M.hc_n)}</span> health centres take 30+ minutes longer (<span class="num">${fmt(M.hc_60)}</span> an hour or more)${M.hp_h30 != null ? `, and <span class="num">${fmt(M.hp_h30)}</span> of <span class="num">${fmt(M.hp_n)}</span> health posts` : ""}.<br><b>Health post → its health centre:</b> <span class="num">${fmt(M.hp_30)}</span> of <span class="num">${fmt(M.hp_n)}</span> health posts take 30+ minutes longer.<br>The lists below are hospital trips. Tap a name to go there.`;
   document.getElementById("modelnote").textContent = state.model === "fric"
-    ? `MAP friction surface: median normal trip from a health centre to its hospital ${H.fr.hc_median_normal} min (road model ${H.fr.road_hc_median_normal} min).`
+    ? `MAP travel model: median normal trip from a health centre to its hospital ${H.fr.hc_median_normal} min (road model ${H.fr.road_hc_median_normal} min).`
     : "Road + slope model: mapped road network with class speeds, walking to the road at 5 km/h.";
   const th = document.getElementById("toph"), tc = document.getElementById("tophc");
   th.innerHTML = ""; tc.innerHTML = "";
@@ -2183,7 +2183,7 @@ function setModel(m) {
 }
 document.getElementById("model-road").addEventListener("click", () => setModel("road"));
 document.getElementById("model-fric").addEventListener("click", () => setModel("fric"));
-if (!H.fr) { document.getElementById("model-fric").disabled = true; document.getElementById("model-fric").title = "No friction-surface results for this run"; }
+if (!H.fr) { document.getElementById("model-fric").disabled = true; document.getElementById("model-fric").title = "No MAP travel-model results for this run"; }
 renderHealth();
 const ETH = [[33.0, 3.4], [48.0, 14.9]];
 document.getElementById("reg-all").addEventListener("click", () => map && map.fitBounds(ETH, { padding: 20 }));
@@ -2281,7 +2281,7 @@ function decode(d) {
   return feats;
 }
 // data files keep fixed names, so tag each request with this build's version: browsers then never mix a new page with old data
-const DATA_VERSION = "202612061359-9294f6";
+const DATA_VERSION = "202612061411-1da127";
 const dv = u => `${u}?v=${DATA_VERSION}`;
 const getJSON = u => fetch(dv(u), { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
@@ -2633,7 +2633,7 @@ function facilityHTML(p0) {
   }
   const two = (h0, h1, c0, c1) => `to hospital ${hrs(h0)} → ${hrs(h1)}` + (p0.ty === 0 ? `; to health centre ${hrs(c0)} → ${hrs(c1)}` : "");
   const other = fr ? `Road model: ${two(p0.h0, p0.h1, p0.c0, p0.c1)}`
-                   : (p0.fh0 !== undefined && p0.fh0 !== null ? `MAP friction: ${two(p0.fh0, p0.fh1, p0.fc0, p0.fc1)}` : "");
+                   : (p0.fh0 !== undefined && p0.fh0 !== null ? `MAP model: ${two(p0.fh0, p0.fh1, p0.fc0, p0.fc1)}` : "");
   const toHc = p.ty === 0 && state.trip === "hc";                 // the pill follows the trip the map is showing
   const target = toHc ? (p.hc ? p.hc : "health centre") : (p.ch ? p.ch : "hospital");
   const pd = toHc ? p.dc : p.d;
@@ -2644,7 +2644,7 @@ function facilityHTML(p0) {
   if (p.ty === 0) rows += `<span class="k">To health centre</span><span class="v">${hrs(p.c0)} normally, ${hrs(p.c1)} under the forecast (${WIN_TXT()})${p.hc ? ` (${esc(p.hc)})` : ""}</span><span class="s">+${p.dc ?? "–"}</span>`;
   if (other && p.ty !== 2) rows += `<span class="k">Other model</span><span class="v">${other}</span><span class="s"></span>`;
   rows += `<span class="k">Roads nearby</span><span class="v">${p.s5 == null ? "no mapped roads within 5 km" : Math.round(p.s5 * 100) + "% Elevated / Severe within 5 km"}; nearest road ${esc(p.nt)}</span><span class="s"></span>`;
-  return `<div class="pp-h">${esc(p.n)}</div><div class="pp-sub">${TYN[p.ty]} · ${esc(p.a3)}, ${esc(p.a2)} · ${fr ? "MAP friction surface" : "road + slope model"} · ${WIN_TXT()}</div>
+  return `<div class="pp-h">${esc(p.n)}</div><div class="pp-sub">${TYN[p.ty]} · ${esc(p.a3)}, ${esc(p.a2)} · ${fr ? "MAP travel model" : "road + slope model"} · ${WIN_TXT()}</div>
     ${p.ty !== 2 ? `<span class="pill"><i style="background:var(${tok})"></i>+${pd ?? "–"} min to reach ${esc(target)}</span>` : ""}
     ${p.ty === 2 ? netRain(p0) : ""}
     ${p.ty === 2 ? (p0.hs ? forecastChart(p0.hs) : p0.rs ? rainChart(p0.rs) : `<div class="netnote">The forecast series hasn't loaded. Reload the page to fetch the latest data.</div>`) : ""}
@@ -2809,7 +2809,7 @@ let cardHosp = null;
 function showCard(p) {
   cardHosp = p;
   const fr = state.model === "fric";
-  document.getElementById("ic-title").innerHTML = `${esc(p.n)}<small>${esc(p.a3)}, ${esc(p.a2)} · ${fr ? "MAP friction surface" : "road + slope model"}</small>`;
+  document.getElementById("ic-title").innerHTML = `${esc(p.n)}<small>${esc(p.a3)}, ${esc(p.a2)} · ${fr ? "MAP travel model" : "road + slope model"}</small>`;
   document.getElementById("ic-body").innerHTML = facilityHTML(p);
   if (p.ty === 2 || +p.ty === 2) addProfile(p);
   const c = document.getElementById("infocard"); c.hidden = false; c.classList.remove("collapsed");
@@ -2844,8 +2844,8 @@ function legendItems() {
     ? [{ h: `${state.win ? ["", "Days 1–3", "Days 4–7", "Days 8–15"][state.win] : "15-day"} forecast rain, % of normal (CHIRPS 1991–2020)` },
        { ramp: [1, 2, 3, 4, 5].map(i => css(`--pn${i}`)), ticks: PN_TICKS }, { l: "Blank: dry season, not compared", note: true }]
     : [{ h: "15-day forecast rain, mm (bias-corrected)" }, { ramp: [1, 2, 3, 4, 5, 6].map(i => css(`--r${i}`)), ticks: ["5", "10", "25", "50", "100", "150"] }]));
-  if (on("opt-fric")) L.push({ h: "MAP travel speed, km/h" }, ...[["#a8320f", "< 3"], ["#e0701f", "3–10"], ["#f2b33d", "10–30"], ["#c9c8c2", "30+"]].map(([c, l]) => ({ box: c, l })));
-  if (on("opt-hf")) L.push({ h: `${TRIP_LEG[state.trip]}, ${WIN_TXT()} · ${state.model === "fric" ? "MAP friction" : "road + slope"} model` },
+  if (on("opt-fric")) L.push({ h: "MAP travel time to the nearest facility" }, ...[["#f2f0f7", "< 15 min"], ["#dadaeb", "15–30"], ["#bcbddc", "30–60"], ["#9e9ac8", "1–2 h"], ["#756bb1", "2–4 h"], ["#54278f", "4 h+"]].map(([c, l]) => ({ box: c, l })));
+  if (on("opt-hf")) L.push({ h: `${TRIP_LEG[state.trip]}, ${WIN_TXT()} · ${state.model === "fric" ? "MAP travel" : "road + slope"} model` },
     ...[["--d0", "< 5"], ["--d1", "5–15"], ["--d2", "15–30"], ["--d3", "30–60"], ["--d4", "60+"]].map(([t, l]) => ({ dot: css(t), l: l + " min" })),
     ...(state.trip === "hc" ? [{ dot: css("--panel"), ring: css("--ink"), l: "Health centre (destination)" }] : []),
     { sq: true, ring: css("--hosp"), l: "Hospital" });
@@ -3031,8 +3031,8 @@ async function exportPNG() {
     const meas = document.createElement("canvas").getContext("2d");
     meas.font = `400 ${S(10.5)}px ${ROBOTO}`;
     const foot1 = "Roads © OpenStreetMap contributors, surface model HeiGIT · Elevation Google GEM-15 · Rain Google WeatherNext 3, bias-corrected to Google PARDIG · Facilities: Ethiopian health facility register · Regions and woredas OCHA COD-AB 2025 · " +
-      (state.model === "fric" ? "Travel times: Malaria Atlas Project 2019 motorized friction surface" : "Travel times: road + slope model (OSM road class and surface speeds, GEM-15 slope, walking to the road)") +
-      (state.model !== "fric" && document.getElementById("opt-fric").checked ? " · Travel speed layer: Malaria Atlas Project 2019 friction surface" : "") +
+      (state.model === "fric" ? "Travel times: Malaria Atlas Project travel model (transport-framework, Dec 2026 build)" : "Travel times: road + slope model (OSM road class and surface speeds, GEM-15 slope, walking to the road)") +
+      (state.model !== "fric" && document.getElementById("opt-fric").checked ? " · Travel time layer: Malaria Atlas Project travel model (Dec 2026 build)" : "") +
       (state.rain === "pn" && document.getElementById("opt-rain").checked ? " · Normal: CHIRPS v3 1991–2020 (UCSB CHC); forecast put into CHIRPS terms by the regional PARDIG ÷ CHIRPS ratio" : "");
     const foot2 = `Speed factors and thresholds are illustrative. Exported ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC.`;
     const foot1p = foot1 + (document.getElementById("opt-prio").checked && PRIO ? ` · Priority woredas: ${PRIO.src}` : "")
@@ -3403,7 +3403,7 @@ async function prioStats() {
     o.aff = o.ri > 0 || o.s30 > 0 || (hh || 0) >= 30 || o.pva; o.score = o.s30 * 3 + o.rv * 2 + o.ri + ((hh || 0) >= 30 ? 3 : 0); hcs.push(o); });
   hosp.sort((a, b) => b.aff - a.aff || b.score - a.score || b.np - a.np);
   hcs.sort((a, b) => b.aff - a.aff || b.score - a.score || b.np - a.np);
-  return { P, units, hosp, hcs, model: fr ? "MAP friction surface" : "road + slope model" };
+  return { P, units, hosp, hcs, model: fr ? "MAP travel model" : "road + slope model" };
 }
 function prioUnitHTML(o) {
   const u = o.u, pct = v => v == null ? "–" : `${v}%`;
@@ -3523,7 +3523,7 @@ function prioReportHTML(S) {
     <div class="notes"><p><b>Affected</b> means at least one of: intense rain possible at one of its facilities (an hour of ≥ 10 mm, very intense ≥ 20 mm), a linked facility taking 30+ minutes longer to reach its hospital (health posts to their health centre, for health-centre networks), or a flood flag (low-lying road under heavy rain, a road river crossing where GloFAS forecasts a flood or a flash flood is likely, a GloFAS river point above its 2-year flood), or recent political violence: ${PV_MIN} or more ACLED political violence events in ${CF.d ? pvL3() : "the last three months"} in the zone of the woreda (for networks, in any zone of the priority woredas they serve).</p>
       <p><b>Intense-rain series:</b> for each 3-hour step, a priority woreda counts if any of its 0.1° rain cells has an hour of WeatherNext 3's wet end (hourly 90th percentile) at or above the window's intense-rain threshold, calibrated to PARDIG's observed hourly rates (≥ 10 mm in an hour; very intense ≥ 20 mm). It covers the whole woreda, so it can flag woredas where no facility's own cell is flagged.</p>
       <p><b>Political violence:</b> ACLED's monthly counts of political violence events and fatalities by zone (aggregated by HDX, data to ${CF.d ? esc(CF.d.asof || "") : "–"}), for the zone each priority woreda lies in, so a zone's figures repeat for every priority woreda in it and are not woreda counts. The HDX file has no events for Central and South Ethiopia and a few newer zones (not covered); those woredas can't be flagged for violence. Recent violence (${PV_MIN}+ events in the zone in the last three months) counts towards "affected"; violence doesn't change with the forecast window.</p>
-      <p>Facilities are counted in the priority woreda they sit in (OCHA COD-AB 2025 outlines; merged woredas in the list take all their parts). Hospital networks: the health centres and posts whose nearest hospital by road (or MAP friction surface) is that hospital; "in priority" counts those inside a priority woreda. Flood flags for a hospital network are those inside its footprint rectangle. Health posts are linked to the closest health centre of the name in the access table. "All 15 days" takes each facility's worst forecast window.</p>
+      <p>Facilities are counted in the priority woreda they sit in (OCHA COD-AB 2025 outlines; merged woredas in the list take all their parts). Hospital networks: the health centres and posts whose nearest hospital by road (or the MAP travel model) is that hospital; "in priority" counts those inside a priority woreda. Flood flags for a hospital network are those inside its footprint rectangle. Health posts are linked to the closest health centre of the name in the access table. "All 15 days" takes each facility's worst forecast window.</p>
       <p>Sources: rain Google WeatherNext 3, bias-corrected to Google PARDIG; river flow GloFAS (Copernicus EMS); political violence: Armed Conflict Location & Event Data (ACLED), www.acleddata.com, via HDX; roads OpenStreetMap; facilities: Ethiopian health facility register; priority list and population figures as supplied (${esc(S.P.src)}).</p></div>`;
 }
 let PRIO_LAST = null;

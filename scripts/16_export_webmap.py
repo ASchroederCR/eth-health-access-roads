@@ -12,8 +12,8 @@ GEM-15 elevation (15_fetch_gem15_dem.py) and the ADM1 boundaries, and writes com
   xings.json               flood-flagged river crossings (points: {"cols", "lut", "f": [[values..., x*1e4, y*1e4]]})
   mask.geojson             everything outside Ethiopia, drawn white on the map
   facilities.geojson       hospitals, health centres, health posts with access results (17_health_access.py) and,
-                           where available, the MAP friction-surface results (20_friction_access.py) as fr* fields
-  friction.png             MAP 2019 motorized friction as 4 travel-speed classes in the slowdown-tier colours
+                           where available, the MAP travel-model results (20_friction_access.py) as fr* fields
+  friction.png             MAP travel model: minutes to the nearest health facility, 6 classes (~750 m)
   hillshade.png            GEM-15 hillshade at 0.01 deg, transparent outside Ethiopia
   summary.json             run, totals by tier, by region, slip exposure
 
@@ -401,20 +401,16 @@ def main():
                             "x": r.Longitude, "y": r.Latitude} for r in tfw.itertuples()],
                 "top_h": [{"n": r.Name, "a2": r.admin2Name, "cf": int(r.fcf or 0), "c30": int(getattr(r, f"fc30_{w}") or 0),
                            "x": r.Longitude, "y": r.Latitude} for r in thw.itertuples()]})
-        # friction speed image (km/h classes), transparent outside Ethiopia
-        FRT = os.path.join(ROOT, "data", "raw", "friction", "map_friction_motorized_2019_v5_1_eth.tif")
+        # MAP travel model: minutes to the nearest health facility (any type), ~750 m classes, transparent outside Ethiopia
+        MAP_DIR = os.environ.get("MAP_DIR", os.path.join(os.path.dirname(ROOT), "Travel Friction", "Malaria Atlas Project", "ethiopia_test"))
+        FRT = os.path.join(MAP_DIR, "output", "travel_times_minutes_to_closest_health_facility.tif")
         with rasterio.open(FRT) as d_:
-            Fr = d_.read(1).astype("float32"); ftr = d_.transform; fb = d_.bounds
-        spd = 60.0 / (Fr * 1000.0)
-        inside_ = rasterize([(gm, 1) for gm in rr.wn.GEOMS], out_shape=Fr.shape, transform=ftr, fill=0) == 1
-        # same palette as the road slowdown tiers: slower travel = "worse" tier colour
-        SPC = [(0, 3, (168, 50, 15)),       # Severe   #a8320f   < 3 km/h
-               (3, 10, (224, 112, 31)),     # Elevated #e0701f   3-10 km/h
-               (10, 30, (242, 179, 61)),    # Minor    #f2b33d   10-30 km/h
-               (30, 1e9, (201, 200, 194))]  # Normal   #c9c8c2   >= 30 km/h
-        img = np.zeros(Fr.shape + (4,), "uint8")
-        for lo_, hi_, rgb in SPC:
-            k_ = inside_ & np.isfinite(spd) & (spd >= lo_) & (spd < hi_)
+            Tt = d_.read(1, out_shape=(d_.height // 8, d_.width // 8)).astype("float32"); fb = d_.bounds
+        TTC = [(0, 15, (242, 240, 247)), (15, 30, (218, 218, 235)), (30, 60, (188, 189, 220)),
+               (60, 120, (158, 154, 200)), (120, 240, (117, 107, 177)), (240, 1e9, (84, 39, 143))]
+        img = np.zeros(Tt.shape + (4,), "uint8")
+        for lo_, hi_, rgb in TTC:
+            k_ = np.isfinite(Tt) & (Tt >= lo_) & (Tt < hi_)
             img[k_, :3] = rgb; img[k_, 3] = 235
         Image.fromarray(img, "RGBA").save(os.path.join(OUT, "friction.png"), optimize=True)
         health["fr"]["bounds"] = [fb.left, fb.bottom, fb.right, fb.top]

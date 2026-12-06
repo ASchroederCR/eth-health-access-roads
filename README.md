@@ -8,7 +8,7 @@ This is an example of using a 15-day rainfall forecast to flag Ethiopian roads l
 2. **Roads and surface:** the road network is today's OpenStreetMap extract for Ethiopia (Geofabrik). Each road's surface (paved or unpaved, plus mapped condition) comes from HeiGIT's Mapillary-based road surface dataset, joined by OSM way id, or from the road's own OSM tag where HeiGIT doesn't have it.
 3. **Terrain steepness:** Google GEM-15 bare-earth elevation, as road grade and ground slope.
 
-The road network is then used to route every hospital, health centre and health post (about 19,700 approved facilities) under normal and forecast speeds. The same routing is also run on the Malaria Atlas Project's motorized friction surface, and the web map can switch between the two travel models.
+The road network is then used to route every hospital, health centre and health post (about 19,700 approved facilities) under normal and forecast speeds. The same trips are also timed on the Malaria Atlas Project's travel model (transport-framework 1.16.0, Ethiopia build of Dec 2026: OSM roads at GraphHopper car speeds plus walking on MAP's ~100 m friction surface), and the web map can switch between the two travel models.
 
 The current outputs are for the **19 Nov 2026 00Z** WeatherNext 3 run, covering 19 Nov – 3 Dec 2026.
 
@@ -25,9 +25,9 @@ The current outputs are for the **19 Nov 2026 00Z** WeatherNext 3 run, covering 
 | Vehicle road network scored | ~334,000 km |
 | Severe / Elevated / Minor slowdown, worst window | 58,513 / 62,375 / 51,760 km |
 | Road stretches exposed to slips / rock fall, any window | ~890 km |
-| **Trip to the nearest hospital:** health centres taking 30+ min longer | 579 of ~3,600 (224 take an hour or more); 135 on the MAP friction surface |
-| **Trip to the nearest hospital:** health posts taking 30+ min longer | 2,776 of ~15,500 (947 on the MAP friction surface) |
-| **Trip from a health post to its nearest health centre:** posts taking 30+ min longer | 389 of ~15,500 (245 on the MAP friction surface) |
+| **Trip to the nearest hospital:** health centres taking 30+ min longer | 579 of ~3,600 (224 take an hour or more) |
+| **Trip to the nearest hospital:** health posts taking 30+ min longer | 2,776 of ~15,500 |
+| **Trip from a health post to its nearest health centre:** posts taking 30+ min longer | 389 of ~15,500 |
 
 The two trips are timed separately and their minutes aren't comparable: a health post's trip to its health centre is usually much shorter than a trip to a hospital. The web map colours one trip at a time (*Health facility access → Map colours show added minutes on one trip*).
 
@@ -130,7 +130,8 @@ Each road segment's tier, per window, is **accumulation (0–3) + surface (0–2
 - Thresholds and speed factors are illustrative and haven't been checked against observed travel times or closures.
 - Road grades come from a ~110 m elevation grid, so they run high where roads cut across hillsides.
 - The bias corrections rest on 2–3 years of WeatherNext 3 runs; Bega (dry-season) hazard is caught poorly by any version (about a third, with 40–55% false alarms). PARDIG itself ran about 11% wetter than CHIRPS over the past year, but about 8% drier in the short rains (see *Rain compared with normal*).
-- Absolute delays depend on the travel surface. Rerun on the Malaria Atlas Project motorized friction surface (`20_friction_access.py`), the same health centres come out most affected (rank correlation 0.96) with similar percentage slowdowns. But MAP's baseline trips are about 2.3 times shorter, so far fewer cross a fixed 30-minute threshold (`charts/ETH_friction_vs_road_*.png`).
+- Absolute delays depend on the travel model. The same trips are timed on the Malaria Atlas Project travel model (`20_friction_access.py`, `charts/ETH_friction_vs_road_*.png`): MAP's own OSM road network at GraphHopper car speeds, with the walk to the road costed on MAP's ~100 m walking friction surface (ESA WorldCover land cover, adjusted for elevation and slope from Copernicus GLO-30), and MAP's road edges slowed by our forecast tier on the matching road (93% of edges matched). On the 6 Dec 2026 run, normal trips from a health centre to its hospital are about as long on both (median 40.5 vs 39.4 min; log correlation 0.89) and 90% of health centres get the same nearest hospital. The forecast ranks health centres the same way (rank correlation of added minutes 0.95; 17 of the top 25 in common), but MAP adds fewer minutes: 91 health centres 30+ min longer to their hospital against 146, and 32 health posts 30+ min longer to their health centre against 81. Part of each MAP trip is walking (a median 12% for health centres), which the forecast doesn't slow.
+- Compared cell by cell with MAP's own national travel-time raster (`19_travel_surface_compare.py`, ~1 km; time to the nearest facility of any type, clinics included), our model's times are shorter: half the population is within 14 min of a health post, centre or hospital on ours and within 28 min of any facility on MAP's, mostly because MAP walks at land-cover and slope speeds (about 2 km/h on most ground) where we walk at 5 km/h. The two maps agree on where access is poor (log correlation 0.85).
 - The landslide susceptibility map is ~1 km, so it describes the hillside setting, not the road cut itself.
 - Routing is by road only. Seasonal river crossings, ferries and closures aren't modelled.
 
@@ -158,8 +159,8 @@ scripts/
   32_pardig_vs_chirps_short_rains.py  PARDIG vs CHIRPS over the short rains; PARDIG ÷ CHIRPS ratios
   33_percent_of_normal.py      forecast and observed rain as % of normal, with terciles
   30_hospital_rain_charts.py   forecast rain charts for hospitals in the wettest zones, with intense-rain periods
-  19_travel_surface_compare.py compare with MAP 2020 motorized travel time (north-west clip)
-  20_friction_access.py        rerun facility routing on the MAP motorized friction surface
+  19_travel_surface_compare.py compare with MAP's national travel time to the nearest facility (transport-framework, Dec 2026)
+  20_friction_access.py        rerun facility routing on MAP's travel model (its road network + walking friction)
   34_ors_check.py              normal-speed trip times vs a standard router (OSRM demo server or openrouteservice)
   35_osrm_facility_check.py    every facility's trips vs OSRM, with outlier flags
   36_region_access_charts.py   per-region charts and maps: health centre → hospital added time by window and 15-day mean
@@ -189,7 +190,7 @@ python scripts/15_fetch_gem15_dem.py               # one-off, ~1,600 tiles
 python scripts/27_wn3_hourly.py --init YYYY-MM-DD    # hourly fields for the run being scored
 python scripts/14_roads_rain_risk.py
 python scripts/17_health_access.py
-python scripts/20_friction_access.py               # optional: MAP friction model for the web map switch
+python scripts/20_friction_access.py               # optional: MAP travel model for the web map switch
 python scripts/16_export_webmap.py
 python scripts/18_build_webmap.py
 ```
@@ -200,7 +201,7 @@ These inputs aren't included; place them under `data/` first:
 - Region and woreda boundaries: [OCHA COD-AB for Ethiopia](https://data.humdata.org/dataset/cod-ab-eth) (2025), downloaded by `40_woreda_population.py` to `data/raw/boundaries/cod_ab_eth/`; the regions are cached as `eth_adm1.geojson` there.
 - `data/raw/boundaries/geoboundaries_adm1/ETH_ADM1.geojson`: [geoBoundaries](https://www.geoboundaries.org/) Ethiopia ADM1, only for the one-off elevation download (15_) and older scripts.
 - `data/raw/landslide/global-landslide-susceptibility-map-2-27-23.tif`: [NASA global landslide susceptibility map](https://gpm.nasa.gov/sites/default/files/downloads/global-landslide-susceptibility-map-2-27-23.tif) (2023 version).
-- `data/raw/friction/map_friction_motorized_2019_v5_1_eth.tif` (optional, for 20_): MAP motorized friction 2019 v5.1 from Earth Engine `projects/malariaatlasproject/assets/accessibility/friction_surface/2019_v5_1`.
+- MAP travel model outputs (optional, for 19_, 20_ and the web map's MAP layer), in `MAP_DIR` (default `../Travel Friction/Malaria Atlas Project/ethiopia_test` beside this repository): `output/edges.csv` (road network with car speeds), `data/ETH_walking_only_friction_surface_100m_align_ndv.tif` (walking friction) and `output/travel_times_minutes_to_closest_health_facility.tif`, built with MAP's transport-framework 1.16.0 from the Geofabrik OSM extract of 1 Dec 2026, ESA WorldCover 2021 and Copernicus GLO-30.
 - `data/health_facilities/ethiopian-health-facilities.csv`: Ethiopian health facility register, with columns `Id, Name, Latitude, Longitude, Type, Status, admin1Name, admin2Name, admin3Name, …`.
 
 ## Data sources and attribution
@@ -208,7 +209,7 @@ These inputs aren't included; place them under `data/` first:
 - Elevation: Google GEM-15 (Earth Engine, `projects/climate-and-sustainability/assets/gem-15_v1`).
 - Landslide susceptibility: NASA Goddard Space Flight Center global landslide susceptibility map (Stanley & Kirschbaum, 2017, *Natural Hazards*; 2023 update), from the [GPM landslides page](https://gpm.nasa.gov/landslides/projects.html).
 - Rain forecast: Google WeatherNext 3 (Earth Engine, `projects/gcp-public-data-weathernext/assets/weathernext_3_0_0_0p1deg`). WeatherNext 2 (`weathernext_2_0_0`) was used for calibration.
-- Travel time / friction: Malaria Atlas Project (Weiss et al. 2020, *Nature Medicine*), for the alternative travel model and comparisons.
+- Travel model: Malaria Atlas Project transport-framework 1.16.0 (Ethiopia build, Dec 2026), for the alternative travel model, the MAP travel-time layer and comparisons. Its walking friction uses ESA WorldCover 10 m 2021 v200 (© ESA WorldCover project, CC BY 4.0) and the Copernicus GLO-30 DEM (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA).
 - Observed rainfall: Google PARDIG (Earth Engine `PARDIG_1_NRT` and `gs://pardig_1`), for verification and bias correction.
 - Region and woreda boundaries: OCHA common operational dataset (COD-AB) for Ethiopia, 2025 (CC BY-IGO): 14 regions plus a contested area, and 1,148 woredas. The rain bias correction keeps the region grid it was fitted on (geoBoundaries, CC BY 4.0, 11 regions); the elevation tiles were selected with geoBoundaries too.
 - Health facilities: Ethiopian health facility register.
