@@ -1,4 +1,0 @@
-name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
-Maji Primary Hospital,Mirab Omo,Maji,South West Ethiopia,06 Dec 08:00–11:00,06 Dec 09:00–10:00,06 Dec 09:00,7.2,69.1,53.8,34.0,20.0
-Mizan Teppi university Teaching Hospital,Bench Sheko,Mizan Aman town,South West Ethiopia,06 Dec 10:00–12:00,,06 Dec 10:00,6.0,51.4,98.5,118.0,74.0
-Teppi General Hospital,Sheka,Tepi,South West Ethiopia,06 Dec 11:00–12:00,,06 Dec 11:00,4.7,28.9,74.1,123.0,84.0
