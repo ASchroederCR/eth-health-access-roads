@@ -1,5 +1,5 @@
 version,pop_median_min,pop_p90_min,pop_share_over_30min,pop_share_over_60min,pop_share_over_120min,pop_over_30min,pop_over_60min,pop_over_120min
 MAP model (no rain),27.7,171.7,0.479,0.304,0.157,49675642,31523391,16279908
 "Ours, normal speeds",14.4,58.0,0.239,0.095,0.036,24788659,9904873,3705284
-"Ours, forecast speeds",14.8,58.8,0.244,0.097,0.036,25304403,10092194,3781989
-MAP + our forecast slowdown,28.3,173.6,0.485,0.308,0.159,50258386,31902530,16510932
+"Ours, forecast speeds",14.7,58.7,0.243,0.097,0.036,25234484,10075457,3775624
+MAP + our forecast slowdown,28.2,173.5,0.484,0.307,0.159,50168107,31855011,16484673
