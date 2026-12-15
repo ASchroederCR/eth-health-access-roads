@@ -19,6 +19,7 @@
   --hs-min: 0; --focus: #2a6fb8;
   --outside: #ffffff; --int1: #cdb7e6; --int2: #8656bd;
   --pn1: #8c510a; --pn2: #d8b365; --pn3: #ecebe6; --pn4: #9ec5f4; --pn5: #256abf;
+  --sp1: #e3f1ee; --sp2: #b3dbd2; --sp3: #78bfb0; --sp4: #3d9c8c; --sp5: #1d6b5f; --sp-op: 0.7;
   --rain-op: 0.55; --pn-op: 0.7; --ctrl-icon: none; --hosp: #000000;
   --d0: #d4d3cc; --d1: #f6cf7a; --d2: #ec9a3b; --d3: #c95a1c; --d4: #7d2a0c; --hfring: #fbfbf9;
   --f-display: "Roboto", system-ui, sans-serif;
@@ -31,7 +32,7 @@
     --mapbg: #1f2321; --chip: #232826;
     --minor: #e3a83f; --elev: #f2812f; --sev: #ff5a3c; --slip: #f4f6f3; --flood: #6aa8ff; --fl1: #3f6db0; --fl2: #7fb2ff; --fl3: #d4e6ff; --net: #ffd60a; --ctx: #66706a; --adm: #a2aaa4; --pri: #3fc4b3;
     --r1: #1d2a37; --r2: #213651; --r3: #24456d; --r4: #285b93; --r5: #2f74bd; --r6: #4691dc;
-    --pn1: #e0a458; --pn2: #8a6630; --pn3: #3a3f3c; --pn4: #2f6aa8; --pn5: #6aa8ec; --rain-op: 0.8; --pn-op: 0.85; --ctrl-icon: invert(1); --hosp: #f4f6f3; --hs-min: 0.32; --outside: #141716; --int1: #5d4a78; --int2: #b38be0; --d0: #4d5450; --d1: #6e5a24; --d2: #a8661f; --d3: #e27b33; --d4: #ffb07a; --hfring: #141716; --focus: #6aa8ec; color-scheme: dark;
+    --pn1: #e0a458; --pn2: #8a6630; --pn3: #3a3f3c; --pn4: #2f6aa8; --pn5: #6aa8ec; --sp1: #20302d; --sp2: #2c5a52; --sp3: #3f8577; --sp4: #66b3a3; --sp5: #a3dccf; --sp-op: 0.85; --rain-op: 0.8; --pn-op: 0.85; --ctrl-icon: invert(1); --hosp: #f4f6f3; --hs-min: 0.32; --outside: #141716; --int1: #5d4a78; --int2: #b38be0; --d0: #4d5450; --d1: #6e5a24; --d2: #a8661f; --d3: #e27b33; --d4: #ffb07a; --hfring: #141716; --focus: #6aa8ec; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
@@ -39,7 +40,7 @@
   --mapbg: #1f2321; --chip: #232826;
   --minor: #e3a83f; --elev: #f2812f; --sev: #ff5a3c; --slip: #f4f6f3; --flood: #6aa8ff; --fl1: #3f6db0; --fl2: #7fb2ff; --fl3: #d4e6ff; --net: #ffd60a; --ctx: #66706a; --adm: #a2aaa4; --pri: #3fc4b3;
   --r1: #1d2a37; --r2: #213651; --r3: #24456d; --r4: #285b93; --r5: #2f74bd; --r6: #4691dc;
-  --pn1: #e0a458; --pn2: #8a6630; --pn3: #3a3f3c; --pn4: #2f6aa8; --pn5: #6aa8ec; --rain-op: 0.8; --pn-op: 0.85; --ctrl-icon: invert(1); --hosp: #f4f6f3; --hs-min: 0.32; --outside: #141716; --int1: #5d4a78; --int2: #b38be0; --d0: #4d5450; --d1: #6e5a24; --d2: #a8661f; --d3: #e27b33; --d4: #ffb07a; --hfring: #141716; --focus: #6aa8ec; color-scheme: dark;
+  --pn1: #e0a458; --pn2: #8a6630; --pn3: #3a3f3c; --pn4: #2f6aa8; --pn5: #6aa8ec; --sp1: #20302d; --sp2: #2c5a52; --sp3: #3f8577; --sp4: #66b3a3; --sp5: #a3dccf; --sp-op: 0.85; --rain-op: 0.8; --pn-op: 0.85; --ctrl-icon: invert(1); --hosp: #f4f6f3; --hs-min: 0.32; --outside: #141716; --int1: #5d4a78; --int2: #b38be0; --d0: #4d5450; --d1: #6e5a24; --d2: #a8661f; --d3: #e27b33; --d4: #ffb07a; --hfring: #141716; --focus: #6aa8ec; color-scheme: dark;
 }
 html, body { height: 100%; }
 input, button, select, textarea { font-family: inherit; }
@@ -309,8 +310,10 @@ section { display: flex; flex-direction: column; gap: 6px; }
         <div class="seg" role="radiogroup" aria-label="Rain shown as" id="rainseg">
           <button type="button" role="radio" aria-checked="true" data-m="mm">mm</button>
           <button type="button" role="radio" aria-checked="false" data-m="pn">% of normal</button>
+          <button type="button" role="radio" aria-checked="false" data-m="sp" id="seg-sp">Spread</button>
         </div>
         <p class="note" id="pnnote" hidden></p>
+        <p class="note" id="spnote" hidden>How far apart the wetter and drier forecasts are: the WeatherNext 3 ensemble's 90th minus 10th percentile of rain over the window, mm, on the same bias-corrected scale as the totals. Wide spread: the members disagree, so read the mean with care. WeatherNext 3 publishes hourly percentiles, not members; summed over days they bound the range from outside, so this overstates the true spread of the total.</p>
         <label class="sw-row" for="opt-fric"><span>MAP travel time to the nearest facility<small>Malaria Atlas Project travel model, Dec 2026 · any facility, clinics included</small></span><input type="checkbox" class="toggle" id="opt-fric"></label>
         <label class="sw-row" for="opt-hs"><span>Hillshade (GEM-15)</span><input type="checkbox" class="toggle" id="opt-hs" checked></label>
       </div>
@@ -2187,15 +2190,15 @@ if (!H.fr) { document.getElementById("model-fric").disabled = true; document.get
 renderHealth();
 const ETH = [[33.0, 3.4], [48.0, 14.9]];
 document.getElementById("reg-all").addEventListener("click", () => map && map.fitBounds(ETH, { padding: 20 }));
-const PN_TICKS = ["<50", "50", "80", "120", "200+"];
+const PN_TICKS = ["<50", "50", "80", "120", "200+"], SP_TICKS = ["2", "5", "10", "25", "50+"];
 function rainLegend() {
-  const pn = state.rain === "pn", W = ["15-day", "Days 1–3", "Days 4–7", "Days 8–15"][state.win || 0];
-  document.getElementById("ramp").innerHTML = (pn ? [1, 2, 3, 4, 5].map(i => `var(--pn${i})`) : [1, 2, 3, 4, 5, 6].map(i => `var(--r${i})`))
+  const pn = state.rain === "pn", sp = state.rain === "sp", W = ["15-day", "Days 1–3", "Days 4–7", "Days 8–15"][state.win || 0];
+  document.getElementById("ramp").innerHTML = (pn ? [1, 2, 3, 4, 5].map(i => `var(--pn${i})`) : sp ? [1, 2, 3, 4, 5].map(i => `var(--sp${i})`) : [1, 2, 3, 4, 5, 6].map(i => `var(--r${i})`))
     .map(c => `<i style="background:${c}"></i>`).join("");
-  document.getElementById("rticks").innerHTML = (pn ? PN_TICKS : ["5", "10", "25", "50", "100", "150"]).map(t => `<span>${t}</span>`).join("");
-  document.getElementById("leg-rain").textContent = pn ? `${W} rain, % of normal (1991–2020)` : "15-day rain, mm (bias-corrected)";
+  document.getElementById("rticks").innerHTML = (pn ? PN_TICKS : sp ? SP_TICKS : ["5", "10", "25", "50", "100", "150"]).map(t => `<span>${t}</span>`).join("");
+  document.getElementById("leg-rain").textContent = pn ? `${W} rain, % of normal (1991–2020)` : sp ? `${W} rain, ensemble spread (90th − 10th pct), mm` : "15-day rain, mm (bias-corrected)";
   document.getElementById("leg-pnnote").hidden = !pn;
-  document.getElementById("rainsub").textContent = pn ? `${W} forecast vs 1991–2020 normal` : "15-day total, mm";
+  document.getElementById("rainsub").textContent = pn ? `${W} forecast vs 1991–2020 normal` : sp ? `${W}, spread of the ensemble, mm` : "15-day total, mm";
 }
 state.rain = "mm";
 (function () {
@@ -2207,15 +2210,18 @@ function setRain(m) {
   state.rain = m;
   document.querySelectorAll("#rainseg button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.m === m)));
   document.getElementById("pnnote").hidden = m !== "pn";
+  document.getElementById("spnote").hidden = m !== "sp";
   rainPaint(); rainLegend();
 }
 function rainPaint() {
   if (!map || !map.getLayer("rain")) return;
   const fill = state.rain === "pn"
     ? ["step", ["get", state.win ? `pn${state.win}` : "pn"], "rgba(0,0,0,0)", 0, css("--pn1"), 50, css("--pn2"), 80, css("--pn3"), 120, css("--pn4"), 200, css("--pn5")]
+    : state.rain === "sp"
+    ? ["step", ["get", state.win ? `s${state.win}` : "s"], "rgba(0,0,0,0)", 2, css("--sp1"), 5, css("--sp2"), 10, css("--sp3"), 25, css("--sp4"), 50, css("--sp5")]
     : ["step", ["get", "m"], "rgba(0,0,0,0)", 5, css("--r1"), 10, css("--r2"), 25, css("--r3"), 50, css("--r4"), 100, css("--r5"), 150, css("--r6")];
   map.setPaintProperty("rain", "fill-color", fill);
-  map.setPaintProperty("rain", "fill-opacity", parseFloat(css(state.rain === "pn" ? "--pn-op" : "--rain-op")));
+  map.setPaintProperty("rain", "fill-opacity", parseFloat(css(state.rain === "pn" ? "--pn-op" : state.rain === "sp" ? "--sp-op" : "--rain-op")));
 }
 document.querySelectorAll("#rainseg button").forEach(b => b.addEventListener("click", () => setRain(b.dataset.m)));
 rainLegend();
@@ -2281,7 +2287,7 @@ function decode(d) {
   return feats;
 }
 // data files keep fixed names, so tag each request with this build's version: browsers then never mix a new page with old data
-const DATA_VERSION = "202612141923-fa7fed";
+const DATA_VERSION = "202612141933-fa7fed";
 const dv = u => `${u}?v=${DATA_VERSION}`;
 const getJSON = u => fetch(dv(u), { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
@@ -2391,6 +2397,7 @@ function init() {
     map.addLayer({ id: "hs", type: "raster", source: "hs", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.45, 9, 0.8], "raster-fade-duration": 0 } });
     const [rain, adm] = await Promise.all([getJSON("data/rain.geojson"), getJSON("data/adm1.geojson")]);
     map.addSource("rain", { type: "geojson", data: rain }); RAIN_GJ = rain;
+    if (!rain.features.some(f => f.properties.s > 0)) { document.getElementById("seg-sp").hidden = true; if (state.rain === "sp") setRain("mm"); }
     map.addLayer({ id: "rain", type: "fill", source: "rain", paint: { "fill-opacity": 0.55, "fill-antialias": false } });
     map.addLayer({ id: "intense", type: "fill", source: "rain", filter: [">=", ["max", ["get", "i1"], ["get", "i2"], ["get", "i3"]], 1],
       paint: { "fill-opacity": 0.55, "fill-antialias": false } });
@@ -2699,7 +2706,7 @@ function forecastChart(hs) {
   if (typeof hs === "string") { try { hs = JSON.parse(hs); } catch (e) { return ""; } }
   if (!hs || !hs.m) return "";
   const n = hs.m.length, W = 310, Ht = 118, pL = 24, pR = 4, pT = 14, pB = 18, step = (W - pL - pR) / n;
-  const vmax = Math.max(2, ...hs.m, ...hs.w);
+  const vmax = Math.max(2, ...hs.m, ...hs.w), dry = Array.isArray(hs.d) ? hs.d : null;
   const x = i => pL + i * step, y = v => pT + (Ht - pT - pB) * (1 - Math.min(v, vmax) / vmax);
   const t0 = new Date(hs.t0 + ":00:00Z");
   const at = h => new Date(t0.getTime() + h * 36e5);
@@ -2720,6 +2727,7 @@ function forecastChart(hs) {
   // ensemble mean (area) and wet end (line), mm per 3 h
   g += `<path d="M${x(0)},${y(0)} ${hs.m.map((v, i) => `L${x(i + 0.5)},${y(v)}`).join(" ")} L${x(n)},${y(0)} Z" fill="var(--r4)" opacity=".75"/>`;
   g += `<polyline fill="none" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 2" points="${hs.w.map((v, i) => `${x(i + 0.5)},${y(v)}`).join(" ")}"/>`;
+  if (dry) g += `<polyline fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="1 2" points="${dry.map((v, i) => `${x(i + 0.5)},${y(v)}`).join(" ")}"/>`;
   if (hs.pkv > 0) g += `<circle cx="${x(hs.pk / 3)}" cy="${y(hs.w[Math.floor(hs.pk / 3)])}" r="3" fill="none" stroke="var(--ink)" stroke-width="1.2"><title>wettest hour (wet end): ${hs.pkv} mm</title></circle>`;
   g += `<text x="${pL + 3}" y="${pT + 7}" font-size="9" fill="var(--muted)">mm per 3 h</text>`;
   g += `<line x1="${pL}" x2="${W - pR}" y1="${Ht - pB}" y2="${Ht - pB}" stroke="var(--ink2)" stroke-width=".6"/>`;
@@ -2733,8 +2741,9 @@ function forecastChart(hs) {
   const pkTh = SUMMARY.int_th ? SUMMARY.int_th[INT_KEYS[hs.pk < 72 ? 0 : hs.pk < 168 ? 1 : 2]] : null;
   return `<div class="rchart"><div class="netnote" style="margin:0 0 4px">${head} Wettest hour (wet end): ${hs.pkv} mm on ${tl(at(hs.pk))} UTC${pkTh ? ` (intense from ${pkTh.intense} mm in that window)` : ""}.</div>
     <svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Forecast rain at this hospital, mm per 3 hours, with intense-rain periods shaded">${g}</svg>
-    <div class="cap"><span><i style="background:var(--r4)"></i>forecast, mm per 3 h</span><span>- - wet end (90th pct)</span><span><i style="background:transparent;border-radius:50%;box-shadow:inset 0 0 0 1.2px var(--ink)"></i>wettest hour</span><span><i style="background:var(--int1)"></i>intense rain possible</span><span><i style="background:var(--int2)"></i>very intense</span></div>
+    <div class="cap"><span><i style="background:var(--r4)"></i>forecast, mm per 3 h</span><span>- - wet end (90th pct)</span>${dry ? "<span>··· dry end (10th pct)</span>" : ""}<span><i style="background:transparent;border-radius:50%;box-shadow:inset 0 0 0 1.2px var(--ink)"></i>wettest hour</span><span><i style="background:var(--int1)"></i>intense rain possible</span><span><i style="background:var(--int2)"></i>very intense</span></div>
     <div class="cap">Days 1–3 · 4–7 · 8–15 split by solid lines. Raw WeatherNext 3 ensemble, which runs low on amounts. Last 10 days observed (PARDIG): ${hs.obs10} mm.</div>
+    ${Array.isArray(hs.rg) ? `<div class="netnote" style="margin-top:6px">Next 15 days here: <b>${hs.rg[0]} mm</b> expected (bias-corrected); the ensemble ranges from about ${hs.rg[1]} to ${hs.rg[4]} mm (10th–90th percentile), middle half ${hs.rg[2]}–${hs.rg[3]} mm. Built from hourly percentiles, so the range is an outer bound.</div>` : ""}
     ${hs.pn >= 0 || hs.po >= 0 ? `<div class="netnote" style="margin-top:6px">Compared with normal (CHIRPS 1991–2020) here: next 15 days ${hs.pn >= 0 ? `<b>${hs.pn}%</b>` : "n/a"}, last 10 days ${hs.po >= 0 ? `<b>${hs.po}%</b>` : "n/a"}.</div>` : ""}</div>`;
 }
 
@@ -2843,6 +2852,9 @@ function legendItems() {
   if (on("opt-rain")) L.push(...(state.rain === "pn"
     ? [{ h: `${state.win ? ["", "Days 1–3", "Days 4–7", "Days 8–15"][state.win] : "15-day"} forecast rain, % of normal (CHIRPS 1991–2020)` },
        { ramp: [1, 2, 3, 4, 5].map(i => css(`--pn${i}`)), ticks: PN_TICKS }, { l: "Blank: dry season, not compared", note: true }]
+    : state.rain === "sp"
+    ? [{ h: `${state.win ? ["", "Days 1–3", "Days 4–7", "Days 8–15"][state.win] : "15-day"} forecast rain, ensemble spread (90th − 10th percentile), mm` },
+       { ramp: [1, 2, 3, 4, 5].map(i => css(`--sp${i}`)), ticks: SP_TICKS }, { l: "Summed hourly percentiles: an outer bound on the spread", note: true }]
     : [{ h: "15-day forecast rain, mm (bias-corrected)" }, { ramp: [1, 2, 3, 4, 5, 6].map(i => css(`--r${i}`)), ticks: ["5", "10", "25", "50", "100", "150"] }]));
   if (on("opt-fric")) L.push({ h: "MAP travel time to the nearest facility" }, ...[["#f2f0f7", "< 15 min"], ["#dadaeb", "15–30"], ["#bcbddc", "30–60"], ["#9e9ac8", "1–2 h"], ["#756bb1", "2–4 h"], ["#54278f", "4 h+"]].map(([c, l]) => ({ box: c, l })));
   if (on("opt-hf")) L.push({ h: `${TRIP_LEG[state.trip]}, ${WIN_TXT()} · ${state.model === "fric" ? "MAP travel" : "road + slope"} model` },

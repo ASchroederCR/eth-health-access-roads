@@ -77,6 +77,12 @@ The web map can show rain as **% of normal** (switch under *Forecast rain*). It 
 - **Terciles:** below / near / above normal is where the total falls among the 30 years. The forecast is an ensemble mean, which smooths away extremes, so "above normal" is if anything understated.
 - **19 Nov 2026 run:** the last 10 days had 269% of normal. The next 15 days are forecast at 117%: dry for a week (days 1–3 35%, days 4–7 41%), then wet (days 8–15 236%).
 
+### Forecast spread
+The *Forecast rain* switch also offers **Spread**: how far apart the wetter and drier WeatherNext 3 forecasts are, as the ensemble's 90th minus 10th percentile of rain over the selected window, in mm on the same bias-corrected scale as the totals (each cell's raw percentiles are scaled by its corrected ÷ raw ensemble mean for the window). Wide spread means the members disagree, so the mean there deserves less weight. The hospital card adds the 15-day range at the hospital (10th–90th and 25th–75th percentile) and a dry-end line (hourly 10th percentile) to its chart; `charts/ETH_hospital_rain_forecast.png` shows the dry end too.
+- **Not a variance:** WeatherNext 3 on Earth Engine publishes the hourly ensemble mean and 10th/25th/50th/75th/90th percentiles, not the members, so a true variance can't be computed.
+- **Outer bound:** a sum of hourly percentiles is not the percentile of the multi-day total. The summed 90th is higher, and the summed 10th lower, than the true ones, so the spread shown is wider than the real spread of the total. The hour-by-hour lines in the hospital chart have no such issue.
+- From the 14 Dec 2026 run on; earlier runs have no spread (the switch is hidden for them).
+
 **PARDIG vs CHIRPS for the short rains** (`32_pardig_vs_chirps_short_rains.py`, `charts/ETH_pardig_chirps_short_rains.png`). The forecast is corrected to PARDIG, not CHIRPS. Over Oct–Dec 2023–2025 the two agree on total rain (PARDIG 0.92× CHIRPS) and on 10-day totals ≥ 50 mm (0.95×), the accumulation classes that set the slowdown tier. They differ on heavy days: PARDIG has 0.80× CHIRPS's days ≥ 20 mm overall, 0.54× in Somali, and 1.37× in Amhara and Tigray. Correcting to CHIRPS would add heavy-rain days in the south-east and remove some in the north; the slowdown tiers would change little.
 
 ### Road slowdown tier
