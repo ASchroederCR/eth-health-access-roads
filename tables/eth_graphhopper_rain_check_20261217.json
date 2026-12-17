@@ -1,5 +1,5 @@
 {
- "init": "2026-12-16",
+ "init": "2026-12-17",
  "graphhopper": "graphhopper-web-11.1.jar",
  "speed_factors": {
   "Minor": 0.9,
@@ -9,7 +9,7 @@
  "hospital": {
   "w1": {
    "trips": 3552,
-   "spearman": 0.915,
+   "spearman": 0.879,
    "median_added_ours": 0.0,
    "median_added_gh": 0.0,
    "mean_added_ours": 0.1,
@@ -28,7 +28,7 @@
    "median_added_gh": 0.0,
    "mean_added_ours": 0.1,
    "mean_added_gh": 0.1,
-   "within_5min_or_25pct": 1.0,
+   "within_5min_or_25pct": 0.999,
    "n30_ours": 0,
    "n30_gh": 0,
    "n30_both": 0,
@@ -43,7 +43,7 @@
    "mean_added_ours": 0.1,
    "mean_added_gh": 0.1,
    "within_5min_or_25pct": 0.999,
-   "n30_ours": 3,
+   "n30_ours": 0,
    "n30_gh": 0,
    "n30_both": 0,
    "n60_ours": 0,
@@ -51,13 +51,13 @@
   },
   "worst": {
    "trips": 3552,
-   "spearman": 0.929,
+   "spearman": 0.915,
    "median_added_ours": 0.0,
    "median_added_gh": 0.0,
    "mean_added_ours": 0.2,
    "mean_added_gh": 0.1,
    "within_5min_or_25pct": 0.999,
-   "n30_ours": 11,
+   "n30_ours": 8,
    "n30_gh": 3,
    "n30_both": 3,
    "n60_ours": 0,
@@ -72,7 +72,7 @@
    "median_gh": 0.0,
    "mean_ours": 0.003,
    "mean_gh": 0.003,
-   "spearman": 0.928
+   "spearman": 0.914
   },
   "by_region_worst": {
    "Addis Ababa": {
@@ -124,16 +124,16 @@
     "mean_gh": 0.0
    },
    "SNNP": {
-    "n30_ours": 3,
+    "n30_ours": 0,
     "n30_gh": 0,
-    "mean_ours": 0.4,
-    "mean_gh": 0.3
+    "mean_ours": 0.2,
+    "mean_gh": 0.2
    },
    "Sidama": {
     "n30_ours": 0,
     "n30_gh": 0,
-    "mean_ours": 0.4,
-    "mean_gh": 0.3
+    "mean_ours": 0.2,
+    "mean_gh": 0.1
    },
    "Somali": {
     "n30_ours": 0,
@@ -158,10 +158,10 @@
  "centre": {
   "w1": {
    "trips": 13744,
-   "spearman": 0.983,
+   "spearman": 0.986,
    "median_added_ours": 0.0,
    "median_added_gh": 0.0,
-   "mean_added_ours": 0.1,
+   "mean_added_ours": 0.0,
    "mean_added_gh": 0.0,
    "within_5min_or_25pct": 1.0,
    "n30_ours": 0,
@@ -172,7 +172,7 @@
   },
   "w2": {
    "trips": 13744,
-   "spearman": 0.985,
+   "spearman": 0.992,
    "median_added_ours": 0.0,
    "median_added_gh": 0.0,
    "mean_added_ours": 0.0,
@@ -186,7 +186,7 @@
   },
   "w3": {
    "trips": 13744,
-   "spearman": 0.994,
+   "spearman": 0.987,
    "median_added_ours": 0.0,
    "median_added_gh": 0.0,
    "mean_added_ours": 0.0,
@@ -200,7 +200,7 @@
   },
   "worst": {
    "trips": 13744,
-   "spearman": 0.986,
+   "spearman": 0.988,
    "median_added_ours": 0.0,
    "median_added_gh": 0.0,
    "mean_added_ours": 0.1,
@@ -219,9 +219,9 @@
   "relative_added_worst": {
    "median_ours": 0.0,
    "median_gh": 0.0,
-   "mean_ours": 0.005,
-   "mean_gh": 0.005,
-   "spearman": 0.993
+   "mean_ours": 0.004,
+   "mean_gh": 0.004,
+   "spearman": 0.994
   },
   "by_region_worst": {
    "Addis Ababa": {
@@ -257,8 +257,8 @@
    "Gambela": {
     "n30_ours": 0,
     "n30_gh": 0,
-    "mean_ours": 1.2,
-    "mean_gh": 0.7
+    "mean_ours": 1.1,
+    "mean_gh": 0.6
    },
    "Harari": {
     "n30_ours": 0,
@@ -281,7 +281,7 @@
    "Sidama": {
     "n30_ours": 0,
     "n30_gh": 0,
-    "mean_ours": 0.2,
+    "mean_ours": 0.1,
     "mean_gh": 0.1
    },
    "Somali": {
@@ -293,8 +293,8 @@
    "South West Ethiopia": {
     "n30_ours": 0,
     "n30_gh": 0,
-    "mean_ours": 0.7,
-    "mean_gh": 0.5
+    "mean_ours": 0.8,
+    "mean_gh": 0.6
    },
    "Tigray": {
     "n30_ours": 0,
