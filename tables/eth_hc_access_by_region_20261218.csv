@@ -1,7 +1,7 @@
 region,health_centres,median_normal_min,mean_added_days_1_3,mean_added_days_4_7,mean_added_days_8_15,mean_added_15day_mean,mean_added_worst_window,hc_15day_mean_30plus,hc_30plus_w1,hc_30plus_w2,hc_30plus_w3,hc_worst_window_30plus
-South West Ethiopia,127,57.2,2.9,2.1,2.1,2.2,3.3,0,8,0,0,8
-Gambela,22,151.1,1.1,0.2,0.2,0.4,1.1,0,0,0,0,0
+South West Ethiopia,127,57.2,1.2,1.7,1.8,1.7,3.0,0,0,0,0,8
 South Ethiopia,271,30.6,0.0,0.4,0.4,0.4,0.4,0,0,0,0,0
+Gambela,22,151.1,0.2,0.2,0.2,0.2,0.4,0,0,0,0,0
 Central Ethiopia,223,28.3,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0
 Somali,180,165.7,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0
 Oromia,1347,42.5,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0

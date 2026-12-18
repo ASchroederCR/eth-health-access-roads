@@ -57,7 +57,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1070117,Abune Semira Health Center,Amhara,Amhara,Central Gondar,Gonder Zuria,12.503648,37.6204879,Arbaya Primary Hospital,98.3,0.0,0.0,0.0,0.0,0.0
 1004202,Abure Health Center,Oromia,Oromia,West Arsi,Shala,7.3593683,38.3220939,Halaba Kulito General Hospital,55.8,0.0,0.0,0.0,0.0,0.0
 1004203,Abusera Health Center,Oromia,Oromia,Finfine Special,Akaki,8.65334,38.780217,Lemen Primery Hospital,50.8,0.0,0.0,0.0,0.0,0.0
-1004211,Achagna Health Center,Gambela,Gambela,Agnewak,Dima (GM),6.755766,34.7713421,Mizan Teppi university Teaching Hospital,165.7,1.1,1.0,0.0,0.5,1.1
+1004211,Achagna Health Center,Gambela,Gambela,Agnewak,Dima (GM),6.755766,34.7713421,Mizan Teppi university Teaching Hospital,165.7,1.1,0.0,0.0,0.2,1.1
 1036653,Achamo Health Center,Central Ethiopia,SNNP,Hadiya,Analemmo,7.6671959,38.0365134,Worabe Comprehensive Specialized Hospital,26.9,0.0,0.0,0.0,0.0,0.0
 1004210,Acheber Health Center,Oromia,Oromia,South West Shewa,Seden Sodo,8.331177200000003,38.3605015,Mehalamba Primary Hospital,60.1,0.0,0.0,0.0,0.0,0.0
 1082220,Achigi Health  Center,Amhara,Amhara,Awi,Guagusa Shikudad,10.7245532,36.9597344,Injibara General Hospital,53.2,0.0,0.0,0.0,0.0,0.0
@@ -119,7 +119,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1070245,Adis Alem Health Center,Amhara,Amhara,South Gondar,Sede Muja,11.3298531,38.5020048,Doctor Ambachew Metasebia Primary Hospital,205.2,0.0,0.0,0.0,0.0,0.0
 1082858,Adis Kign Health Center,Contested,Tigray,Southern,Chercher,12.4205249,39.6807862,Korem Hospita,43.0,0.0,0.0,0.0,0.0,0.0
 1081785,Adisalem Health Center,Contested,Tigray,Western,Tsegede (TG),13.3969183,37.400172,Wolkait Primary Hospital,89.6,0.0,0.0,0.0,0.0,0.0
-1030773,Adisberihan Health Center,South West Ethiopia,South West Ethiopia,Kefa,Gesha,7.54647,35.6148449,Teppi General Hospital,156.2,33.8,23.3,23.3,25.4,33.8
+1030773,Adisberihan Health Center,South West Ethiopia,South West Ethiopia,Kefa,Gesha,7.54647,35.6148449,Teppi General Hospital,156.2,10.4,23.3,23.3,20.7,33.7
 1086449,AdishUmbruh Health Center,Tigray,Tigray,Central,Chila,14.3484596,38.6008446,Brishewa Primary Hospital,69.7,0.0,0.0,0.0,0.0,0.0
 1004322,Adishumdhun Health Center,Tigray,Tigray,Mekelle,Mekelle,13.5164385,39.453653,Amen Primary Hospital,3.7,0.0,0.0,0.0,0.0,0.0
 1069703,Adissamba Health Center,Amhara,Amhara,South Wello,Ambasel,11.589169,39.5749829,Mersa Primary Hospital,99.9,0.0,0.0,0.0,0.0,0.0
@@ -306,7 +306,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1063563,Arabsa Health Center,Addis Ababa,Addis Ababa,Region 14,Lemi Kura,8.9811402,38.887446,ICMC General Hospital,12.0,0.0,0.0,0.0,0.0,0.0
 1004801,Arada Gora Health Center,Oromia,Oromia,East Shewa,Gimbichu,9.0835865,39.2605714,Sendafa Primary Hospital,89.9,0.0,0.0,0.0,0.0,0.0
 1030105,Arada Health Center,Addis Ababa,Addis Ababa,Region 14,Arada,9.0366079,38.7527212,Teklehaimanot General Hospital,2.4,0.0,0.0,0.0,0.0,0.0
-1041806,Arae Health Center,Tigray,Tigray,Eastern,Erob,14.463365,39.660324,Dewhan Primary hospital,76.5,1.5,1.5,1.5,1.5,1.5
+1041806,Arae Health Center,Tigray,Tigray,Eastern,Erob,14.463365,39.660324,Dewhan Primary hospital,76.5,0.0,0.0,0.0,0.0,0.0
 1004803,Aragure Health Center,Tigray,Tigray,South Eastern,Enderta,13.5067304,39.6845018,Quiha  General Hospital,38.8,0.0,0.0,0.0,0.0,0.0
 1004805,Arami Health Center,Oromia,Oromia,Ilu Aba Bora,Darimu,8.7119343,35.4545151,Darimu Primary Hospital,39.1,0.0,0.0,0.0,0.0,0.0
 1004809,Ararso Health Center,Oromia,Oromia,West Arsi,Kokosa,6.7218276,38.9123831,Kokosa Primary Hospital,75.0,2.1,0.0,0.0,0.4,2.1
@@ -375,7 +375,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069982,Ashen Health Center,Amhara,Amhara,North Shewa (AM),Menze Gera Midir,10.3698014,39.5903411,Mehal Meda General Hospital,42.4,0.0,0.0,0.0,0.0,0.0
 1070385,Ashety leba gedel Health Center,Amhara,Amhara,West Gojam,Quarit,10.9601533,37.385895,Adet Primary Hospital,99.8,0.0,0.0,0.0,0.0,0.0
 1069573,Ashewalute Health Center,Amhara,Amhara,Oromia,Artuma Fursi,10.652814,39.8650944,Chefarobit Primary Hospital,44.7,0.0,0.0,0.0,0.0,0.0
-1004932,Ashi Health Center,Oromia,Oromia,Kelem Wellega,Anfilo,8.6506803,34.6691634,Dembi Dollo Compernsive Specialized Hospital,36.6,0.7,0.0,0.0,0.1,0.7
+1004932,Ashi Health Center,Oromia,Oromia,Kelem Wellega,Anfilo,8.6506803,34.6691634,Dembi Dollo Compernsive Specialized Hospital,36.6,0.0,0.0,0.0,0.0,0.0
 1070294,Ashifa Health center,Amhara,Amhara,Awi,Guagusa Shikudad,10.8934771,37.1007539,Burie Yohans Primary Hospital,39.7,0.0,0.0,0.0,0.0,0.0
 1067888,Ashira Catholic Health Centre,Central Ethiopia,SNNP,Kembata Tembaro,Shinshincho town,7.2174566,37.786556,Shinshicho primary hospital,8.4,0.0,0.0,0.0,0.0,0.0
 1070146,Ashker Terara Health center,Amhara,Amhara,Central Gondar,West Belesa,12.340861,37.8806226,Arbaya Primary Hospital,61.2,0.0,0.0,0.0,0.0,0.0
@@ -526,7 +526,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1030824,Bebeka health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Debub Bench,6.887365,35.4198717,Mizan Teppi university Teaching Hospital,22.7,0.0,0.0,0.0,0.0,0.0
 1005087,Bebela Health Center,Oromia,Oromia,West Shewa,Bako Tibe,9.143545,37.170921,Bako Primary Hospital,41.9,0.0,0.0,0.0,0.0,0.0
 1005229,Bebela Kara Health Center,Oromia,Oromia,Jimma,Mena (Jimma),7.7487027,36.8518754,Awetu Primary  Hospital,33.2,0.0,0.0,0.0,0.0,0.0
-1030826,Bechi health center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.2432497,35.568538,Teppi General Hospital,43.5,0.1,0.0,0.0,0.0,0.1
+1030826,Bechi health center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.2432497,35.568538,Teppi General Hospital,43.5,0.0,0.0,0.0,0.0,0.0
 1037642,Becho Bore Health Center,Oromia,Oromia,Jimma,Jimma town,7.6653684,36.8591868,Awetu Primary  Hospital,6.4,0.0,0.0,0.0,0.0,0.0
 1005234,Becho Health Center,Oromia,Oromia,Ilu Aba Bora,Becho (Ilu Aba Bora),8.203864100000002,35.6812765,Chora Primary Hospital,118.0,0.0,0.0,0.0,0.0,0.0
 1005237,Bedele Health Center,Oromia,Oromia,Buno Bedele,Bedele town,8.4539849,36.3579831,Bedele General hospital,4.5,0.0,0.0,0.0,0.0,0.0
@@ -595,7 +595,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1014761,Beto Health Center,Sidama,Sidama,Sidama,Arbegona,6.6535929,38.7296212,Yaye Primary Hospital,11.8,0.0,0.0,0.0,0.0,0.0
 1041617,Bezena Benara Health Center,Central Ethiopia,SNNP,Kembata Tembaro,Kediada Gambela,7.2254236,37.8699411,Doctor Bogalech Gebere Memorial General Hospital,18.3,0.0,0.0,0.0,0.0,0.0
 1045379,Bibiso Olola Health Center,South Ethiopia,SNNP,Wolayita,Damot Pullasa,6.9887414,37.8264929,Boditi Town Primary Hospital,17.6,0.0,0.0,0.0,0.0,0.0
-1030831,Bibita health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.8245995,35.1139256,Mizan Teppi university Teaching Hospital,80.0,9.4,9.4,3.5,6.3,9.4
+1030831,Bibita health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.8245995,35.1139256,Mizan Teppi university Teaching Hospital,80.0,9.4,0.0,3.5,3.7,9.4
 1069653,Bichena Health Center,Amhara,Amhara,East Gojam,Bechena Town,10.4497086,38.1981207,Bichena Primary Hospital,5.6,0.0,0.0,0.0,0.0,0.0
 1059621,Bicho Health center,Oromia,Oromia,West Shewa,Jeldu,9.24276,38.044083,Jeldu Primary Hospital,29.8,0.0,0.0,0.0,0.0,0.0
 1005504,Bidire Health Center,Oromia,Oromia,Bale,Meda Welabu,5.9140865,39.6339938,Medewelabu Primary Hospital.,7.6,0.0,0.0,0.0,0.0,0.0
@@ -789,7 +789,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1005884,Chafe Jila Health Center,Oromia,Oromia,Arsi,Ziway Dugda,7.8431983,38.8517483,Sher-Ethiopia Primary Hospital,44.9,0.0,0.0,0.0,0.0,0.0
 1058104,Chafe Kotijawesa Health Center,Sidama,Sidama,Sidama,Hawasa town,7.0472361,38.5115622,Seyfana Primary Hospital,5.8,0.0,0.0,0.0,0.0,0.0
 1070277,Chagni Health Center,Amhara,Amhara,Awi,Chagni town,10.9571511,36.5045833,Chagni Primary Hospital,4.8,0.0,0.0,0.0,0.0,0.0
-1042504,Chago health center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.7102785,35.5409373,Teppi General Hospital,136.3,33.8,23.3,23.3,25.4,33.8
+1042504,Chago health center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.7102785,35.5409373,Teppi General Hospital,136.3,10.3,23.3,23.3,20.7,33.6
 1005896,Chaliya Bonja Health Center,Oromia,Oromia,West Wellega,Sayo Nole,8.8497255,35.6527361,Bube Primary hospital,37.5,0.0,0.0,0.0,0.0,0.0
 1005899,Chami Chego Health Center,Oromia,Oromia,Jimma,Goma,7.9028932,36.492316,Agaro General Hospital,29.4,0.0,0.0,0.0,0.0,0.0
 1005900,Chamo Health Center,Oromia,Oromia,Kelem Wellega,Dale Sadi,8.840903300000003,35.1555383,Kake Primary Hospital,25.7,0.0,0.0,0.0,0.0,0.0
@@ -874,7 +874,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1059527,Chulute Health Center,Oromia,Oromia,West Shewa,Ginde Beret,9.6485005,37.7656449,Gindeberet General Hospital,29.7,0.0,0.0,0.0,0.0,0.0
 1089263,Churcher Health Center,Addis Ababa,Addis Ababa,Region 14,Arada,9.0266439,38.7532616,Zewditu Memorial General Hospital,2.5,0.0,0.0,0.0,0.0,0.0
 1046636,Churchura Health Center,South West Ethiopia,South West Ethiopia,Dawuro,Isara,6.8969713,36.9487816,Tocha Primary Hospital,88.1,0.0,0.0,0.0,0.0,0.0
-1065810,coca Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Surma,6.0716186,35.4398022,Maji Primary Hospital,104.0,0.0,1.2,1.2,1.0,1.2
+1065810,coca Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Surma,6.0716186,35.4398022,Maji Primary Hospital,104.0,0.0,0.0,0.0,0.0,0.0
 1040717,Collenel Tadele Health Center,Tigray,Tigray,Eastern,Wukro town,13.7911047,39.6075196,Nayna Primary Hospital,1.8,0.0,0.0,0.0,0.0,0.0
 1070364,Daba Health Center,Amhara,Amhara,West Gojam,Dembecha,10.6139096,37.5494322,Dembecha Primery Hospital,32.5,0.0,0.0,0.0,0.0,0.0
 1006021,Daba Health Center,Oromia,Oromia,East Wellega,Nekemte town,9.0816696,36.5540522,Nekemte Comprehensive specialized Hospital,1.2,0.0,0.0,0.0,0.0,0.0
@@ -1007,7 +1007,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1006238,Degamba Health Center,Tigray,Tigray,Eastern,Hawzen,14.0993367,39.4620976,Hawzen Firesemaetat Primary hospital,39.5,0.0,0.0,0.0,0.0,0.0
 1069828,Degan Health Center,Amhara,Amhara,South Wello,Kalu,11.14383,39.8946679,Bati Primary Hospital,21.5,0.0,0.0,0.0,0.0,0.0
 1069685,Degasegne Health Center,Amhara,Amhara,East Gojam,Michakel,10.5963438,37.692262,Dembecha Primery Hospital,82.3,0.0,0.0,0.0,0.0,0.0
-1042506,Degele health center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.8068033,35.3919973,Teppi General Hospital,154.6,40.6,23.3,23.3,26.8,40.6
+1042506,Degele health center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.8068033,35.3919973,Teppi General Hospital,154.6,16.6,23.3,23.3,22.0,39.9
 1069750,Deger Health Center,Amhara,Amhara,South Wello,Kelela,10.4353812,38.9865861,Kelela Primary Hospital,46.2,0.0,0.0,0.0,0.0,0.0
 1070268,Degera  health center,Amhara,Amhara,Awi,Ayehu Guwagusa,10.7154464,36.8754412,Agew Gimjabet Primary Hospital,71.6,0.0,0.0,0.0,0.0,0.0
 1070301,Degera Abo Health center,Amhara,Amhara,Awi,Guangua,10.9142308,36.6106554,Chagni Primary Hospital,36.4,0.0,0.0,0.0,0.0,0.0
@@ -1106,7 +1106,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1006479,Dimbeza Health Center,Tigray,Tigray,Central,Tahtay Mayechew,14.0191521,38.5913234,Wukro Maray primary Hospital,35.1,0.0,0.0,0.0,0.0,0.0
 1078811,Dimbra Health Center,South West Ethiopia,South West Ethiopia,Kefa,Shisho Ande,7.2944184,35.9858022,Wacha Primary Hosiptal,34.6,0.0,0.0,0.0,0.0,0.0
 1067171,Dimeka Health Center,South Ethiopia,SNNP,South Omo,Hamer,5.1786335,36.5440196,Jinka General Hospital,122.8,0.0,0.0,0.0,0.0,0.0
-1006442,Dimma Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Bero,6.50273,35.18616,Mizan Teppi university Teaching Hospital,87.5,1.0,1.0,0.0,0.5,1.0
+1006442,Dimma Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Bero,6.50273,35.18616,Mizan Teppi university Teaching Hospital,87.5,1.0,0.0,0.0,0.2,1.0
 1006444,Dimtu Health Center,Oromia,Oromia,Jimma,Tiro Afeta,7.8486952,37.2343991,Dimtu Primary Hospital,8.9,0.0,0.0,0.0,0.0,0.0
 1036353,Dimtu Health Center,Oromia,Oromia,West Guji,Hambela Wamena,6.003368333,38.42418167,Gedeb primary hospital,58.7,0.0,0.0,0.0,0.0,0.0
 1066240,Dimtu Health Center,South Ethiopia,SNNP,Wolayita,Duguna Fango,6.9313476,38.1259969,Bitena Primary Hpspital,22.7,0.0,0.0,0.0,0.0,0.0
@@ -1184,7 +1184,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1006641,Duli Health Center,Oromia,Oromia,Kelem Wellega,Sayo,8.5179686,34.7321497,Dembi Dollo Compernsive Specialized Hospital,24.5,0.0,0.0,0.0,0.0,0.0
 1078734,Dulqabaw Health Center,Somali,Somali,Fafan,Jigjiga town,9.336767,42.8798042,Karamara  General Hospital,12.8,0.0,0.0,0.0,0.0,0.0
 1011385,Dumuga Health Center,Oromia,Oromia,Arsi,Shanan Kolu,8.4227084,40.2476982,Daro Labu Primary Hospital,65.8,0.0,0.0,0.0,0.0,0.0
-1006643,Dunchi Health Center,Gambela,Gambela,Majang,Godere,7.14109,35.31895,Teppi General Hospital,42.4,7.3,0.0,0.0,1.5,7.3
+1006643,Dunchi Health Center,Gambela,Gambela,Majang,Godere,7.14109,35.31895,Teppi General Hospital,42.4,1.4,0.0,0.0,0.3,1.4
 1054968,dundumad Health Center,Somali,Somali,Fafan,Babile (SM),8.4597227,42.3664522,FIK Primary Hospital,71.3,0.0,0.0,0.0,0.0,0.0
 1006646,Dupa Health Center,Oromia,Oromia,Ilu Aba Bora,Darimu,8.5864989,35.4997864,Darimu Primary Hospital,5.8,0.0,0.0,0.0,0.0,0.0
 1033096,Durame Health Centre,Central Ethiopia,SNNP,Kembata Tembaro,Durame town,7.2480984,37.9047401,Doctor Bogalech Gebere Memorial General Hospital,5.4,0.0,0.0,0.0,0.0,0.0
@@ -1304,7 +1304,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1006986,Fechea Health Center,Oromia,Oromia,West Arsi,Nenesebo,6.642783,39.40429,Dodola General Hospital,136.8,0.0,0.0,0.0,0.0,0.0
 1006987,Fechena Health Center,Sidama,Sidama,Sidama,Chire,6.56392717,39.03782014,Chire Primary Hospital,23.9,0.0,0.0,0.0,0.0,0.0
 1069849,Fefa Dildy Health Center,Amhara,Amhara,Wag Hamra,Sahila,12.77283,38.4613928,Guhala Primary Hospital,143.5,0.0,0.0,0.0,0.0,0.0
-1006993,Fejeji Health Center,Gambela,Gambela,Majang,Mengesh,7.3651951,35.0978682,Kumi  Primary  Hospital,29.6,3.1,0.0,0.0,0.6,3.1
+1006993,Fejeji Health Center,Gambela,Gambela,Majang,Mengesh,7.3651951,35.0978682,Kumi  Primary  Hospital,29.6,0.0,0.0,0.0,0.0,0.0
 1069584,Felan Health Center,Amhara,Amhara,Oromia,Bati,11.3014299,40.0475885,Bati Primary Hospital,37.6,0.0,0.0,0.0,0.0,0.0
 1070403,Felege Birhan Health Center,Amhara,Amhara,West Gojam,Debub Mecha,11.272215,37.2872083,Adet Primary Hospital,77.3,0.0,0.0,0.0,0.0,0.0
 1057888,Felege Mels Health center,Addis Ababa,Addis Ababa,Region 14,Addis Ketema,9.0449424,38.7334492,St Paulo's  Comprehensive Specialized Hospital,1.7,0.0,0.0,0.0,0.0,0.0
@@ -1370,7 +1370,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1007270,Gaba Robi Health Center,Oromia,Oromia,Kelem Wellega,Denbi Dollo town,8.5285533,34.8049801,Dembi Dollo Compernsive Specialized Hospital,4.8,0.0,0.0,0.0,0.0,0.0
 1054764,Gabagabo Health Center,Somali,Somali,Korahe,Shilabo,6.3835222,44.71035,Kabri Dahar General Hospital,83.9,0.0,0.0,0.0,0.0,0.0
 1055230,Gabi Health Center,Somali,Somali,Siti,Hadhagala,10.2021403,42.1367286,Central City Primary Hospital,269.5,0.0,0.0,0.0,0.0,0.0
-1030830,Gabika health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.8799134,35.1559642,Mizan Teppi university Teaching Hospital,92.2,13.4,13.4,0.0,6.3,13.4
+1030830,Gabika health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.8799134,35.1559642,Mizan Teppi university Teaching Hospital,92.2,13.4,0.0,0.0,2.7,13.4
 1070088,Gabila Health Center,Amhara,Amhara,West Gondar,Mirab Armacho,13.1009309,36.7689472,Abirhjira Primary Hospital,119.7,0.0,0.0,0.0,0.0,0.0
 1007152,Gabis Health Center,Oromia,Oromia,West Hararge,Mesela,8.860278,41.1828675,Hirna Primary Hospital,121.8,0.0,0.0,0.0,0.0,0.0
 1054726,Gabogabo Health Center,Somali,Somali,Fafan,Tuliguled,9.3494566,42.5664695,Medina Primary Hospital,46.8,0.0,0.0,0.0,0.0,0.0
@@ -1451,10 +1451,10 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1033397,Gebaba Health Center,Central Ethiopia,SNNP,Siltie,Lanfero,7.9155261,38.4031456,Tora Primary Hospital,23.7,0.0,0.0,0.0,0.0,0.0
 1034779,Gebala Health Center,South West Ethiopia,South West Ethiopia,Kefa,Tullo,7.04054,36.4910231,Odda Primary Hospital,33.9,0.0,0.0,0.0,0.0,0.0
 1007149,Gebiba Health Center,Oromia,Oromia,West Hararge,Kuni /Oda Bultum,8.7139505,40.9136065,Bedesa Primary Hospital,83.0,0.0,0.0,0.0,0.0,0.0
-1042552,Gebissa Health center,South West Ethiopia,South West Ethiopia,Mirab Omo,Bero,6.3576514,35.179186,Mizan Teppi university Teaching Hospital,137.1,1.0,1.0,0.0,0.5,1.0
+1042552,Gebissa Health center,South West Ethiopia,South West Ethiopia,Mirab Omo,Bero,6.3576514,35.179186,Mizan Teppi university Teaching Hospital,137.1,1.0,0.0,0.0,0.2,1.0
 1007279,Gebjiro Health Center,Central Ethiopia,SNNP,Yem Special,Yem SP Woreda,7.9992793,37.5013106,Saja primary Hospital,25.7,0.0,0.0,0.0,0.0,0.0
 1059798,Gebra Guracha Health Center,Oromia,Oromia,North Shewa (OR),Kuyu,9.8143564,38.4137242,Dejen Primary Hospital,69.9,0.0,0.0,0.0,0.0,0.0
-1042728,Gecha health center,South West Ethiopia,South West Ethiopia,Sheka,Masha,7.5601524,35.4045652,Teppi General Hospital,72.4,23.3,23.1,23.1,23.1,23.3
+1042728,Gecha health center,South West Ethiopia,South West Ethiopia,Sheka,Masha,7.5601524,35.4045652,Teppi General Hospital,72.4,0.1,23.1,23.1,18.5,23.2
 1033531,Geche Health Center,Central Ethiopia,SNNP,Guraghe,Ezha,8.1473573,37.9700566,Agena Primary hospital,5.4,0.0,0.0,0.0,0.0,0.0
 1007295,Gechi Health Center,Oromia,Oromia,Buno Bedele,Gechi,8.32823908,36.42819492,Bedele General hospital,19.9,0.0,0.0,0.0,0.0,0.0
 1048907,Geda Health Center,Oromia,Oromia,East Shewa,Adama town,8.546649,39.2591408,Yoya General Hospital,3.3,0.0,0.0,0.0,0.0,0.0
@@ -1587,7 +1587,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069950,Gishoge Health Center,Amhara,Amhara,North Shewa (AM),Antsokiya,10.6422889,39.7211892,Kemissie Hospital,80.5,0.0,0.0,0.0,0.0,0.0
 1047462,Gisma Health Center,South Ethiopia,SNNP,South Omo,Bena Tsemay,5.2169488,36.8800748,Karat Primary Hospital,99.2,0.0,0.0,0.0,0.0,0.0
 1007543,Gitilo Health Center,Oromia,Oromia,Horo Gudru Wellega,Horo,9.5529643,37.0648525,Shambu General Hospital,18.3,0.0,0.0,0.0,0.0,0.0
-1041980,Gizmeret Health Center,South West Ethiopia,South West Ethiopia,Bench Sheko,Sheko,7.0962697,35.4332166,Teppi General Hospital,22.9,2.2,0.6,0.0,0.6,2.2
+1041980,Gizmeret Health Center,South West Ethiopia,South West Ethiopia,Bench Sheko,Sheko,7.0962697,35.4332166,Teppi General Hospital,22.9,0.6,0.0,0.0,0.1,0.6
 1007557,Gnama Health Center,Sidama,Sidama,Sidama,Bura,6.60405,38.8126533,Bona General Hospital,51.7,0.0,0.0,0.0,0.0,0.0
 1046554,Goba Chara Health Center,South West Ethiopia,South West Ethiopia,Kefa,Goba (SP),6.960262,36.1979633,Odda Primary Hospital,158.7,0.0,0.0,0.0,0.0,0.0
 1007561,Goba Town Health Center,Oromia,Oromia,Bale,Goba town,7.0048386,39.9798837,Meda Welabu University General Hospital,6.5,0.0,0.0,0.0,0.0,0.0
@@ -1605,7 +1605,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1045858,Gocho Health Center,South Ethiopia,SNNP,Wolayita,Kindo Daddaye,6.8095829,37.3743891,Halale Primary Hospital,22.7,0.0,0.0,0.0,0.0,0.0
 1007578,Goda Dhera Health Center,Oromia,Oromia,East Shewa,Boset,8.4652908,39.4546145,Rift Valley University General Hospital,48.8,0.0,0.0,0.0,0.0,0.0
 1007581,Gode Duro Health Center,Oromia,Oromia,West Arsi,Arsi Negele,7.1685553,38.8119229,Faya General Hospital,59.2,0.0,0.0,0.0,0.0,0.0
-1007584,Godere mission Health Center,Gambela,Gambela,Majang,Mengesh,7.4525733,35.0476167,Kumi  Primary  Hospital,58.3,6.3,0.0,0.0,1.3,6.3
+1007584,Godere mission Health Center,Gambela,Gambela,Majang,Mengesh,7.4525733,35.0476167,Kumi  Primary  Hospital,58.3,0.0,0.0,0.0,0.0,0.0
 1067101,Godey City Health Center,Somali,Somali,Shabelle,Godey town,5.9512614,43.5635216,Hargele General Hospital,376.4,0.0,0.0,0.0,0.0,0.0
 1055849,God-God Health Center,Somali,Somali,Afder,God-God,4.908582,43.216254,Hargele General Hospital,539.5,0.0,0.0,0.0,0.0,0.0
 1007588,Godino Jitu Health Center,Oromia,Oromia,East Shewa,Ada'a,8.855683900000002,39.0207709,Amanuel Primary Hospital,20.1,0.0,0.0,0.0,0.0,0.0
@@ -2021,7 +2021,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1070303,Jawi Health Center,Amhara,Amhara,Awi,Fendika town,11.5708027,36.4917861,Jawi Primary Hospital,9.5,0.0,0.0,0.0,0.0,0.0
 1008317,Jawis Health Center,Oromia,Oromia,East Wellega,Boneya Boshe,8.8998055,36.9988412,Sire primary Hospital,47.4,0.0,0.0,0.0,0.0,0.0
 1047106,Jawula Health Center,South Ethiopia,SNNP,Gofa,Gezei Gofa,6.37082578,36.89954028,Sawla General Hospital,56.2,0.0,0.0,0.0,0.0,0.0
-1042551,Jeba Health center,South West Ethiopia,South West Ethiopia,Mirab Omo,Bero,6.2522733,35.2273425,Maji Primary Hospital,170.3,0.0,11.9,11.9,9.5,11.9
+1042551,Jeba Health center,South West Ethiopia,South West Ethiopia,Mirab Omo,Bero,6.2522733,35.2273425,Maji Primary Hospital,170.3,0.0,0.0,0.0,0.0,0.0
 1003202,Jeldessa Health Center,Somali,Somali,Siti,Shinile,9.7232195,42.1165941,Central City Primary Hospital,50.1,0.0,0.0,0.0,0.0,0.0
 1003203,Jellobelina Health Center,Dire Dawa,Dire Dawa,Dire Dawa rural,Wahil,9.5008867,41.8929917,Dilchora General Hospital,12.2,0.0,0.0,0.0,0.0,0.0
 1008286,Jelo Dida Health Center,Oromia,Oromia,West Arsi,Shashemene Zuria,7.2927986,38.6255715,Negele Arsi General Hospital And Medical College,22.9,0.0,0.0,0.0,0.0,0.0
@@ -2179,7 +2179,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1008654,Key Hamus Health Center,Oromia,Oromia,East Wellega,Limu (OR),9.8343456,36.4515071,Gida Ayana General Hospital,57.1,0.0,0.0,0.0,0.0,0.0
 1047459,Keyafer Health Center,South Ethiopia,SNNP,South Omo,Bena Tsemay,5.5196208,36.7335201,Jinka General Hospital,36.1,0.0,0.0,0.0,0.0,0.0
 1069953,Keyit Health Center,Amhara,Amhara,North Shewa (AM),Basona Worena,9.730919,39.653184,Debre Birhan Comprehensive Specialized Hospital,17.6,0.0,0.0,0.0,0.0,0.0
-1065812,Kibish Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Surma,6.0685248,35.4404495,Maji Primary Hospital,102.3,0.0,1.2,1.2,1.0,1.2
+1065812,Kibish Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Surma,6.0685248,35.4404495,Maji Primary Hospital,102.3,0.0,0.0,0.0,0.0,0.0
 1070271,Kidamaja Health Center,Amhara,Amhara,Awi,Banja,11.0055427,36.6753044,Chagni Primary Hospital,27.7,0.0,0.0,0.0,0.0,0.0
 1008666,Kidame Gabey Health Center,Oromia,Oromia,Ilu Aba Bora,Darimu,8.563882,35.5904788,Darimu Primary Hospital,24.4,0.0,0.0,0.0,0.0,0.0
 1069863,Kidamit Health Center,Amhara,Amhara,Wag Hamra,Zequala,12.8789883,38.857605,Ziquala Primary Hospital,104.8,0.0,0.0,0.0,0.0,0.0
@@ -2291,13 +2291,13 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069780,Kotete Health Center,Amhara,Amhara,South Wello,Mehal Sayint,10.8775031,38.6440329,Amhara Sayint Primary Hospital,118.8,0.0,0.0,0.0,0.0,0.0
 1059466,Kotoba Health Center,Oromia,Oromia,West Shewa,Dendi,8.8196882,37.979617,Ambo General Hospital,65.2,0.0,0.0,0.0,0.0,0.0
 1069939,Kotu Health Center,Amhara,Amhara,North Shewa (AM),Angolelana Tera,9.3854491,39.3978337,Sheno Primary Hospital,24.8,0.0,0.0,0.0,0.0,0.0
-1008927,Koy Health Center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.7028059,35.1868944,Mizan Teppi university Teaching Hospital,63.1,1.2,1.2,0.0,0.6,1.2
+1008927,Koy Health Center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.7028059,35.1868944,Mizan Teppi university Teaching Hospital,63.1,1.2,0.0,0.0,0.2,1.2
 1008924,Koyan Health Center,Oromia,Oromia,Kelem Wellega,Jimma Horo,9.061373,34.70747,Gidami Primary Hospital,76.8,0.0,0.0,0.0,0.0,0.0
 1045432,Koyo Health Center,South Ethiopia,SNNP,Wolayita,Damot Woide,6.9015564,37.8706676,Bedesa Primary Hospital,15.8,0.0,0.0,0.0,0.0,0.0
 1008930,Kuachthiang Health Center,Oromia,Oromia,Ilu Aba Bora,Metu town,8.2992534,35.5811326,Chora Primary Hospital,77.2,0.0,0.0,0.0,0.0,0.0
 1001473,Kuas Meda Health Center,Addis Ababa,Addis Ababa,Region 14,Addis Ketema,9.0365402,38.7227771,Amin General Hospital,4.7,0.0,0.0,0.0,0.0,0.0
 1069989,Kubit Health Center,Amhara,Amhara,North Shewa (AM),Menze Lalo Midir,10.1978428,39.644058,Molale Primary Hospital,25.0,0.0,0.0,0.0,0.0,0.0
-1008935,Kubito Health Center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.258143,35.3690049,Teppi General Hospital,19.4,4.7,4.6,4.6,4.6,4.7
+1008935,Kubito Health Center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.258143,35.3690049,Teppi General Hospital,19.4,0.0,4.6,4.6,3.7,4.6
 1049951,Kubo Selaja Health Center,Oromia,Oromia,Jimma,Gera,7.8553527,36.3012291,Setema Primary Hospital,169.1,0.0,0.0,0.0,0.0,0.0
 1086805,Kubrto Health Center,Tigray,Tigray,North Western,Zana,13.8976303,38.3707413,Endabaguna Primary hospital,63.1,0.0,0.0,0.0,0.0,0.0
 1008938,Kubsa Health Center,Oromia,Oromia,West Arsi,Gedeb Asasa,7.1968234,39.2258461,Dodola General Hospital,32.0,0.0,0.0,0.0,0.0,0.0
@@ -2306,7 +2306,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1008944,Kuergeng Health Center,Gambela,Gambela,Nuwer,Lare,8.3230244,33.9949927,Dembi Dollo Compernsive Specialized Hospital,188.2,0.0,0.0,0.0,0.0,0.0
 1008946,Kuernyaguich Health Center,Gambela,Gambela,Nuwer,Lare,8.28849,33.9917,Dembi Dollo Compernsive Specialized Hospital,221.7,0.0,0.0,0.0,0.0,0.0
 1008948,Kufanziq Health Center,Oromia,Oromia,East Hararge,Deder,9.271139,41.3719188,Deder General Hospital,29.8,0.0,0.0,0.0,0.0,0.0
-1030833,Kuja health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.7806669,35.1990932,Mizan Teppi university Teaching Hospital,53.2,0.3,0.3,0.0,0.1,0.3
+1030833,Kuja health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Gurafereda,6.7806669,35.1990932,Mizan Teppi university Teaching Hospital,53.2,0.3,0.0,0.0,0.1,0.3
 1065873,Kuju Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Gori Gesha,6.54904496,35.50866508,Bachuma primary Hospital,166.3,0.0,0.0,0.0,0.0,0.0
 1008952,Kukufto Health Center,Tigray,Tigray,Southern,Raya Azebo,12.618245,39.6515541,Mekonie Primery Hospital,23.1,0.0,0.0,0.0,0.0,0.0
 1041937,Kula Gacha Health Center,South West Ethiopia,South West Ethiopia,Bench Sheko,Shay Bench,7.0175509,35.8232905,Siz Primary Hospital,28.1,0.0,0.0,0.0,0.0,0.0
@@ -2368,7 +2368,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069902,Lalibela Health Center,Amhara,Amhara,North Wello,Lalibela town,12.0350296,39.0442156,Kidus Lalibela General Hospital,4.2,0.0,0.0,0.0,0.0,0.0
 1070410,Lalibela Health Center,Amhara,Amhara,West Gojam,Debub Achefer,11.5137487,36.9526714,Durbetie Primery Hospital,24.4,0.0,0.0,0.0,0.0,0.0
 1083950,Lalisa Dibe Health Center,Oromia,Oromia,West Wellega,Gaji,8.984224,35.5760542,Ganji Primary Hospital,23.5,0.0,0.0,0.0,0.0,0.0
-1009041,Lalo Health Center,Oromia,Oromia,Ilu Aba Bora,Didu,7.9056155,35.6068111,Chora Primary Hospital,177.2,1.7,0.0,0.0,0.3,1.7
+1009041,Lalo Health Center,Oromia,Oromia,Ilu Aba Bora,Didu,7.9056155,35.6068111,Chora Primary Hospital,177.2,0.0,0.0,0.0,0.0,0.0
 1009039,Lalo Health Center,Oromia,Oromia,Jimma,Jimma town,7.673144,36.8396544,Awetu Primary  Hospital,2.2,0.0,0.0,0.0,0.0,0.0
 1009040,Lalo kile Health Center,Oromia,Oromia,Kelem Wellega,Lalo Kile,8.9128396,35.3545223,Aira General Hospital,40.6,0.0,0.0,0.0,0.0,0.0
 1009043,Lalo Wenjo Health Center,Oromia,Oromia,West Wellega,Lalo Asabi,9.1496848,35.6616852,Gimbi General Hospital,31.9,0.0,0.0,0.0,0.0,0.0
@@ -2489,9 +2489,9 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1034117,Masbira Health Center,Central Ethiopia,SNNP,Hadiya,Lemmo,7.6141989,37.8589124,Nigist Eleni Mohammod Memorial Comprehensive Specialized Hospital,17.4,0.0,0.0,0.0,0.0,0.0
 1070097,Masero Denb Health Center,Amhara,Amhara,Central Gondar,Masero Denb /Central Armacho,12.9231554,37.0438513,Sanja Primary Hospital,71.1,0.0,0.0,0.0,0.0,0.0
 1069786,Masha Health Center,Amhara,Amhara,South Wello,Mekdela,11.2318904,39.0617914,Tenta Primary Hospital,73.9,0.0,0.0,0.0,0.0,0.0
-1030783,Masha Health Center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.7431169,35.4781858,Teppi General Hospital,124.3,40.9,23.3,23.3,26.8,40.9
+1030783,Masha Health Center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.7431169,35.4781858,Teppi General Hospital,124.3,16.8,23.3,23.3,22.0,40.1
 1061278,Mashera Yista Health Center,South Ethiopia,SNNP,Gofa,Melekoza,6.4108291,36.5216686,Laha Primary Hospital,31.6,0.0,0.0,0.0,0.0,0.0
-1009333,Mata Health Center,Oromia,Oromia,Kelem Wellega,Sayo,8.577013000000003,34.7364595,Dembi Dollo Compernsive Specialized Hospital,16.9,0.1,0.0,0.0,0.0,0.1
+1009333,Mata Health Center,Oromia,Oromia,Kelem Wellega,Sayo,8.577013000000003,34.7364595,Dembi Dollo Compernsive Specialized Hospital,16.9,0.0,0.0,0.0,0.0,0.0
 1009329,Mata-Gefersa Health Center,Oromia,Oromia,Borena,Arero,4.7426342,38.8127983,Arero Primary Hospital,9.7,0.0,0.0,0.0,0.0,0.0
 1009332,Matar Health Center,Gambela,Gambela,Nuwer,Wantawo,8.3631355,33.4432433,Dembi Dollo Compernsive Specialized Hospital,293.0,0.0,0.0,0.0,0.0,0.0
 1070123,Mawura Health Center,Amhara,Amhara,Central Gondar,Lay Armacho,12.6613464,37.3974526,Gondar Comprehensive Specialized Hospital,23.9,0.0,0.0,0.0,0.0,0.0
@@ -2592,7 +2592,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069649,MertuLe Mariam Health Center,Amhara,Amhara,East Gojam,Merto Lemariyam town,10.871579,38.2713225,Mertulemariam Primary Hospital,5.3,0.0,0.0,0.0,0.0,0.0
 1034069,Mesafe Health Center,Central Ethiopia,SNNP,Kembata Tembaro,Kacha Bira,7.2234311,37.8263993,Shinshicho primary hospital,19.2,0.0,0.0,0.0,0.0,0.0
 1069943,Mescha Health Center,Amhara,Amhara,North Shewa (AM),Ankober,9.6830689,39.7391961,Debre Birhan Comprehensive Specialized Hospital,49.3,0.0,0.0,0.0,0.0,0.0
-1070266,Mesela Health Center,Amhara,Amhara,Awi,Ankasha,10.8981292,36.7157737,Agew Gimjabet Primary Hospital,62.6,1.1,0.0,0.0,0.2,1.1
+1070266,Mesela Health Center,Amhara,Amhara,Awi,Ankasha,10.8981292,36.7157737,Agew Gimjabet Primary Hospital,62.6,0.0,0.0,0.0,0.0,0.0
 1009627,Mesela Health Center,Oromia,Oromia,West Hararge,Mesela,9.0823534,41.1703665,Hirna Primary Hospital,40.0,0.0,0.0,0.0,0.0,0.0
 1009631,Mesenkela Health Center,Sidama,Sidama,Sidama,Dale,6.8065932,38.3819828,Yirgalem General hospital,10.5,0.0,0.0,0.0,0.0,0.0
 1069949,Meseno Health Center,Amhara,Amhara,North Shewa (AM),Antsokiya,10.5899528,39.8372685,Chefarobit Primary Hospital,49.6,0.0,0.0,0.0,0.0,0.0
@@ -2603,7 +2603,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1070319,Meshenti Health Center,Amhara,Amhara,West Gojam,Bahirdar Zuria,11.4715242,37.2858503,Dream Care General Hospital,16.5,0.0,0.0,0.0,0.0,0.0
 1069851,Meshiha Health Center,Amhara,Amhara,Wag Hamra,Sahila,12.9212711,38.507263,Ziquala Primary Hospital,151.6,0.0,0.0,0.0,0.0,0.0
 1058166,Mesholekiya Health Center,Addis Ababa,Addis Ababa,Region 14,Kirkos,9.001104700000003,38.7621973,Bethzata General Hospital,3.3,0.0,0.0,0.0,0.0,0.0
-1041932,Mesikerem Fire Health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Shay Bench,6.7763307,35.6560485,Siz Primary Hospital,70.4,0.0,0.0,6.0,3.2,6.0
+1041932,Mesikerem Fire Health center,South West Ethiopia,South West Ethiopia,Bench Sheko,Shay Bench,6.7763307,35.6560485,Siz Primary Hospital,70.4,0.0,6.0,6.0,4.8,6.0
 1069967,Meskel Ber Health center,Amhara,Amhara,North Shewa (AM),Eferatana Gidem,10.3809227,39.827548,Mehal Meda General Hospital,48.3,0.0,0.0,0.0,0.0,0.0
 1009661,Meswaeti Health Center,Tigray,Tigray,Southern,Endamehoni,12.6980202,39.5435957,Lemlem Karl General hospital,12.8,0.0,0.0,0.0,0.0,0.0
 1009690,Meta Health Center,Oromia,Oromia,East Wellega,Jimma Arjo,8.7526142,36.4972885,Arjo Primary Hospital,4.7,0.0,0.0,0.0,0.0,0.0
@@ -2625,7 +2625,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1009684,Meti Health Center,Oromia,Oromia,Borena,Miyo,3.6749619,38.5595486,Mega Primary Hospital,112.6,0.0,0.0,0.0,0.0,0.0
 1009683,Meti Health Center,Oromia,Oromia,West Arsi,Heban Arsi,7.5147733,38.8553147,Gambo General Hospital,87.0,0.0,0.0,0.0,0.0,0.0
 1009686,Meti Koticha Health Center,Oromia,Oromia,Jimma,Goma,8.0325385,36.716912,Agaro General Hospital,74.3,0.0,0.0,0.0,0.0,0.0
-1009691,Metti Health Center,Gambela,Gambela,Majang,Godere,7.2283742,35.3209198,Teppi General Hospital,28.5,5.9,4.0,4.0,4.4,5.9
+1009691,Metti Health Center,Gambela,Gambela,Majang,Godere,7.2283742,35.3209198,Teppi General Hospital,28.5,1.9,4.0,4.0,3.6,5.8
 1009693,Metu Health Center,Oromia,Oromia,Ilu Aba Bora,Metu town,8.299135100000003,35.5808539,Chora Primary Hospital,77.2,0.0,0.0,0.0,0.0,0.0
 1059670,Metu Silase Health Center,Oromia,Oromia,West Shewa,Nono,8.5674333,37.3486933,Wolkite University General Hospital,142.6,0.0,0.0,0.0,0.0,0.0
 1069882,Mewal Health Center,Amhara,Amhara,North Wello,Gidan,12.0098597,39.2454146,Kidus Lalibela General Hospital,107.0,0.0,0.0,0.0,0.0,0.0
@@ -2693,7 +2693,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1009851,Mugayo Health Center,Oromia,Oromia,Guji,Liben,5.206512,39.432315,Negele Borena General Hospital,54.6,0.0,0.0,0.0,0.0,0.0
 1059381,Muger Cement Factory Health Center,Oromia,Oromia,West Shewa,Adda Berga,9.4684126,38.3433014,Enchni Primary Hospital,50.0,0.0,0.0,0.0,0.0,0.0
 1069680,Muger Health Center,Amhara,Amhara,East Gojam,Hulet Ej Enese,11.0445152,37.8367779,Warka  Primary Hospital,9.8,0.0,0.0,0.0,0.0,0.0
-1009854,Mugi Health Center,Oromia,Oromia,Kelem Wellega,Anfilo,8.5618555,34.592955,Dembi Dollo Compernsive Specialized Hospital,55.3,1.4,0.0,0.0,0.3,1.4
+1009854,Mugi Health Center,Oromia,Oromia,Kelem Wellega,Anfilo,8.5618555,34.592955,Dembi Dollo Compernsive Specialized Hospital,55.3,0.0,0.0,0.0,0.0,0.0
 1053675,Mugo Health Center,Central Ethiopia,SNNP,Siltie,Mierab Azenet Berbere,7.8392068,37.9873501,Quante Primary Hospital,59.1,0.0,0.0,0.0,0.0,0.0
 1040903,Mugulat Health Center,Tigray,Tigray,Eastern,Ganta Afeshum,14.216866,39.3571709,Selam Primary Hospital,25.2,0.0,0.0,0.0,0.0,0.0
 1069883,Muja Health Center,Amhara,Amhara,North Wello,Gidan,12.0124189,39.291585,Woldia Comperhensive Specialized Hospital,87.9,0.0,0.0,0.0,0.0,0.0
@@ -2756,7 +2756,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1010054,Oda Nagele Health Center,Oromia,Oromia,Bale,Agarfa,7.3412637,39.6901015,Bale Robe General Hospital,109.3,0.0,0.0,0.0,0.0,0.0
 1010058,Oda Santala Health Center,Oromia,Oromia,East Hararge,Gursum (OR),9.3594863,42.4906003,Gursum Primary Hospital,50.5,0.0,0.0,0.0,0.0,0.0
 1065354,Odayaa Health Center,Oromia,Oromia,West Guji,Abaya,6.4274432,38.2813778,Selam pirmary Hosiptal,7.6,0.0,0.0,0.0,0.0,0.0
-1032324,Odda Health centr,South West Ethiopia,South West Ethiopia,Kefa,Bita,7.23523192,35.63054808,Teppi General Hospital,61.9,0.1,0.0,0.0,0.0,0.1
+1032324,Odda Health centr,South West Ethiopia,South West Ethiopia,Kefa,Bita,7.23523192,35.63054808,Teppi General Hospital,61.9,0.0,0.0,0.0,0.0,0.0
 1069578,Oddabela Health Center,Amhara,Amhara,Oromia,Artuma Fursi,10.4680704,39.9829039,Chefarobit Primary Hospital,39.5,0.0,0.0,0.0,0.0,0.0
 1010063,Odo Hidheta Health Center,Oromia,Oromia,Jimma,Dedo,7.4890419,36.9137469,Dedo Primary Hospital,21.8,0.0,0.0,0.0,0.0,0.0
 1010064,Odo Leka Health Center,Oromia,Oromia,South West Shewa,Sodo Daci,8.494382,38.569806,Lemen Primery Hospital,30.4,0.0,0.0,0.0,0.0,0.0
@@ -2788,7 +2788,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1010156,Pukedi Health Center,Gambela,Gambela,Agnewak,Abobo,7.9821331,34.270443,Pugniwudo Primary Hospital,196.2,0.0,0.0,0.0,0.0,0.0
 1067029,Qalocan Health Center,Somali,Somali,Doolo,Galadi,7.3832991,45.9191537,Warder General Hospital,294.5,0.0,0.0,0.0,0.0,0.0
 1055714,Qawane Health Center,Somali,Somali,Doolo,Bokh,7.5442128,46.4567285,Warder General Hospital,434.4,0.0,0.0,0.0,0.0,0.0
-1042508,Qeja health center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.8079981,35.4584893,Teppi General Hospital,136.2,44.8,23.3,23.3,27.6,44.8
+1042508,Qeja health center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.8079981,35.4584893,Teppi General Hospital,136.2,20.8,23.3,23.3,22.8,44.1
 1010180,Qiltu Ombole  Health Center,Oromia,Oromia,East Shewa,Bora (OR),8.3695071,38.7804487,Meki Primary Hospital,58.5,0.0,0.0,0.0,0.0,0.0
 1010882,Qilxu Limu Health Center,Oromia,Oromia,Horo Gudru Wellega,Abe Dongoro,9.530447,36.715859,Abe Dongoro Primary Hospital,97.1,0.0,0.0,0.0,0.0,0.0
 1010183,Qobo Health Center,Oromia,Oromia,East Shewa,Fentale,8.9082246,39.9593815,Pawlos Primary Hospital,25.0,0.0,0.0,0.0,0.0,0.0
@@ -2983,7 +2983,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1010691,Shasha Health Center,Oromia,Oromia,West Arsi,Siraro,7.0539487,38.1850451,Loke Ada Primary Hospital,44.5,0.0,0.0,0.0,0.0,0.0
 1010693,Shashe Health Center,Oromia,Oromia,West Arsi,Gedeb Asasa,7.2776797,39.1538694,Dodola General Hospital,70.5,0.0,0.0,0.0,0.0,0.0
 1045407,Shayamba Kilena Health Center,South Ethiopia,SNNP,Wolayita,Damot Sore,6.9105081,37.6850104,Grace Primary Hospital,11.6,0.0,0.0,0.0,0.0,0.0
-1042342,Shayi health center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.2644683,35.4511956,Teppi General Hospital,22.1,0.1,0.0,0.0,0.0,0.1
+1042342,Shayi health center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.2644683,35.4511956,Teppi General Hospital,22.1,0.0,0.0,0.0,0.0,0.0
 1010700,Shebel Health Center,Oromia,Oromia,Kelem Wellega,Anfilo,8.4878667,34.5836599,Dembi Dollo Compernsive Specialized Hospital,63.3,0.0,0.0,0.0,0.0,0.0
 1069607,Shebela Health Center,Amhara,Amhara,East Gojam,Awabel,10.3105934,38.0415129,Lumamie Primary Hospital,40.1,0.0,0.0,0.0,0.0,0.0
 1059390,Sheboka Health Center,Oromia,Oromia,West Shewa,Bako Tibe,9.09255287,37.12031831,Bako Primary Hospital,10.8,0.0,0.0,0.0,0.0,0.0
@@ -2995,7 +2995,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069958,Shega Health Center,Amhara,Amhara,North Shewa (AM),Berehet,9.2340501,39.6305736,Arerity Primary Hospital,123.5,0.0,0.0,0.0,0.0,0.0
 1057601,Shegole Health Center,Addis Ababa,Addis Ababa,Region 14,Gulele,9.063696,38.7192004,St Paulo's  Comprehensive Specialized Hospital,3.0,0.0,0.0,0.0,0.0,0.0
 1010713,Sheki Health Center,Oromia,Oromia,Jimma,Dedo,7.5059417,36.8857187,Dedo Primary Hospital,5.2,0.0,0.0,0.0,0.0,0.0
-1042877,Shekibedo health center,South West Ethiopia,South West Ethiopia,Sheka,Masha,7.6808947,35.2689202,Teppi General Hospital,125.7,41.0,23.3,23.3,26.8,41.0
+1042877,Shekibedo health center,South West Ethiopia,South West Ethiopia,Sheka,Masha,7.6808947,35.2689202,Teppi General Hospital,125.7,17.8,23.3,23.3,22.2,41.1
 1041979,Sheko Health Center,South West Ethiopia,South West Ethiopia,Bench Sheko,Sheko,7.0504869,35.5140697,Mizan Teppi university Teaching Hospital,24.5,0.0,0.0,2.6,1.4,2.6
 1067830,Shela Sade Health Center,South Ethiopia,SNNP,Wolayita,Kindo Daddaye,6.7357123,37.3057471,Halale Primary Hospital,16.8,0.0,0.0,0.0,0.0,0.0
 1032980,Shele Health Center,South Ethiopia,SNNP,Gamo,Arba Minch Zuria,5.8990129,37.4283409,Nechsar Primary Hospital,30.4,0.0,0.0,0.0,0.0,0.0
@@ -3175,7 +3175,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069643,Tenguma Health Center,Amhara,Amhara,East Gojam,Enarj Enawga,10.619132,38.2135188,Debrework Primary Hospital,24.2,0.0,0.0,0.0,0.0,0.0
 1069799,Tenta Health Center,Amhara,Amhara,South Wello,Tenta,11.3208798,39.2481496,Tenta Primary Hospital,14.0,0.0,0.0,0.0,0.0,0.0
 1069651,Tenta Health Center,Amhara,Amhara,East Gojam,Enebse Sarmder,10.7890617,38.4136202,Mertulemariam Primary Hospital,27.9,0.0,0.0,0.0,0.0,0.0
-1030777,Teppi health center,South West Ethiopia,South West Ethiopia,Sheka,Tepi,7.1959757,35.4089085,Teppi General Hospital,9.1,1.4,0.0,0.0,0.3,1.4
+1030777,Teppi health center,South West Ethiopia,South West Ethiopia,Sheka,Tepi,7.1959757,35.4089085,Teppi General Hospital,9.1,0.0,0.0,0.0,0.0,0.0
 1069978,Tere Health Center,Amhara,Amhara,North Shewa (AM),Kewet,10.0921757,39.8677901,Yefat Primary Hospital,35.9,0.0,0.0,0.0,0.0,0.0
 1086552,Teregey Health Center,Tigray,Tigray,Central,Naeder,13.8455387,38.7880533,Natna Primary Hospital,96.8,0.0,0.0,0.0,0.0,0.0
 1011032,Tereta Health Center,Oromia,Oromia,Arsi,Shirka,7.5686789,39.6001828,Gobessa Primary  Hospital,38.5,0.0,0.0,0.0,0.0,0.0
@@ -3254,7 +3254,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1011359,Tula Hirecha Health Center,Sidama,Sidama,Sidama,Dara Otilicho,6.5033587,38.4431525,Hula Primary Hospital,19.4,0.0,0.0,0.0,0.0,0.0
 1059445,Tula Wayu Health Center,Oromia,Oromia,Borena,Gomole,5.0733155,38.4436614,Yabelo General Hospital,106.5,0.0,0.0,0.0,0.0,0.0
 1059385,Tule Health Center,Oromia,Oromia,West Shewa,Ambo Zuria,9.07275,37.883828,Ambo General Hospital,67.8,0.0,0.0,0.0,0.0,0.0
-1065808,Tulgit Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Surma,6.0685569,35.4396789,Maji Primary Hospital,102.4,0.0,1.2,1.2,1.0,1.2
+1065808,Tulgit Health Center,South West Ethiopia,South West Ethiopia,Mirab Omo,Surma,6.0685569,35.4396789,Maji Primary Hospital,102.4,0.0,0.0,0.0,0.0,0.0
 1054710,Tuliguled Health Center,Oromia,Oromia,East Hararge,Chinaksen,9.6162432,42.749185,Karamara  General Hospital,67.7,0.0,0.0,0.0,0.0,0.0
 1058108,Tulla Health Center,Sidama,Sidama,Sidama,Hawasa town,6.9556226,38.4746213,Hawela Tulla General Hospital,4.9,0.0,0.0,0.0,0.0,0.0
 1011360,Tullo Health Center,Oromia,Oromia,West Hararge,Tulo (OR),9.2486989,41.1962381,Hirna Primary Hospital,39.8,0.0,0.0,0.0,0.0,0.0
@@ -3271,7 +3271,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1011376,Tulu wayu Health Center,Oromia,Oromia,Horo Gudru Wellega,Abe Dongoro,9.6093055,36.9331039,Abe Dongoro Primary Hospital,7.6,0.0,0.0,0.0,0.0,0.0
 1069767,Tulu-awulia Health Center,Amhara,Amhara,South Wello,Tulu Awlia,10.9856391,39.2714547,Akeseta General Hospital,34.0,0.0,0.0,0.0,0.0,0.0
 1011366,Tulube Health Center,Oromia,Oromia,Ilu Aba Bora,Metu Zuria,8.3302075,35.5365123,Chora Primary Hospital,92.0,0.0,0.0,0.0,0.0,0.0
-1042770,Tum Health center,South West Ethiopia,South West Ethiopia,Mirab Omo,Maji,6.2516159,35.525706,Maji Primary Hospital,38.4,0.0,11.6,11.6,9.3,11.6
+1042770,Tum Health center,South West Ethiopia,South West Ethiopia,Mirab Omo,Maji,6.2516159,35.525706,Maji Primary Hospital,38.4,0.0,0.0,0.0,0.0,0.0
 1011383,Tume Wayu Health Center,Oromia,Oromia,South West Shewa,Tole,8.5499121,38.3590815,Bantu Primary Hospital,27.2,0.0,0.0,0.0,0.0,0.0
 1065347,Tumticha Health Center,South Ethiopia,SNNP,Gedeo,Dila Zuria,6.33746,38.3241305,Dilla General Hospital,19.9,0.0,0.0,0.0,0.0,0.0
 1082786,Tumuga Health Center,Contested,Tigray,Southern,Raya Alamata,12.3148134,39.5965123,Kobo Primary Hospital,21.5,0.0,0.0,0.0,0.0,0.0
@@ -3439,7 +3439,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1011635,Wirtu Senta Health Center,Oromia,Oromia,Horo Gudru Wellega,Abe Dongoro,9.5330692,36.960766,Abe Dongoro Primary Hospital,26.0,0.0,0.0,0.0,0.0,0.0
 1086752,Wochama Health Center,South Ethiopia,SNNP,Gedeo,Dila Zuria,6.2800267,38.3433417,Bule Primary Hospital,38.9,0.0,0.0,0.0,0.0,0.0
 1065348,Wochama Helth center,South Ethiopia,SNNP,Gedeo,Dila Zuria,6.2800617,38.3435189,Bule Primary Hospital,38.8,0.0,0.0,0.0,0.0,0.0
-1030771,Wodo Health Center,South West Ethiopia,South West Ethiopia,Kefa,Gesha,7.5937373,35.7617209,Teppi General Hospital,174.6,33.8,23.3,23.3,25.4,33.8
+1030771,Wodo Health Center,South West Ethiopia,South West Ethiopia,Kefa,Gesha,7.5937373,35.7617209,Teppi General Hospital,174.6,10.3,23.3,23.3,20.7,33.7
 1070185,Wof Argif Health Center,Amhara,Amhara,South Gondar,Dera (AM),11.5396568,37.6971514,Mekane Eyesus Primary Hospital,101.3,0.0,0.0,0.0,0.0,0.0
 1011640,Wofi Health Center,Oromia,Oromia,West Hararge,Anchar,8.6981834,40.3037428,Gelemso General Hospital,97.1,0.0,0.0,0.0,0.0,0.0
 1069644,Wofit Health Center,Amhara,Amhara,East Gojam,Enarj Enawga,10.79282,38.0769413,Debrework Primary Hospital,44.3,0.0,0.0,0.0,0.0,0.0
@@ -3570,7 +3570,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1069652,Yibesana Health center,Amhara,Amhara,East Gojam,Enebse Sarmder,10.8630771,38.3131429,Mertulemariam Primary Hospital,15.0,0.0,0.0,0.0,0.0,0.0
 1070242,Yifag Health Center,Amhara,Amhara,South Gondar,Libokemekem,12.080225,37.7277367,Addis-Zemen Primary Hospital,14.6,0.0,0.0,0.0,0.0,0.0
 1069992,Yigem Health Center,Amhara,Amhara,North Shewa (AM),Menze Mama Midir,10.2271275,39.7737801,Molale Primary Hospital,37.6,0.0,0.0,0.0,0.0,0.0
-1067470,Yina Health Center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.6308363,35.5040003,Teppi General Hospital,102.7,33.6,23.3,23.3,25.4,33.6
+1067470,Yina Health Center,South West Ethiopia,South West Ethiopia,Sheka,Anderacha,7.6308363,35.5040003,Teppi General Hospital,102.7,10.1,23.3,23.3,20.7,33.5
 1030991,Yine Meda Health Center,South West Ethiopia,South West Ethiopia,Kefa,Saylem,7.7673719,35.7316804,Setema Primary Hospital,169.8,0.0,0.0,0.0,0.0,0.0
 1070335,Yinesa Health Center,Amhara,Amhara,West Gojam,Bahirdar Zuria,11.527008,37.3104734,Dream Care General Hospital,10.7,0.0,0.0,0.0,0.0,0.0
 1011876,Yira Docha Health Center,Oromia,Oromia,Jimma,Setema,7.8699735,36.2004627,Setema Primary Hospital,39.7,0.0,0.0,0.0,0.0,0.0
@@ -3610,7 +3610,7 @@ Id,Name,region,admin1Name,admin2Name,admin3Name,Latitude,Longitude,nearest_hospi
 1070415,Zihibist Health Center,Amhara,Amhara,West Gojam,Debub Achefer,11.5741086,36.7501464,Durbetie Primery Hospital,87.1,0.0,0.0,0.0,0.0,0.0
 1069697,Zilan Health Center,Amhara,Amhara,East Gojam,Senan,10.5281305,37.8140878,Debre Markos Comprehensive Specialized Hospital,133.8,0.0,0.0,0.0,0.0,0.0
 1078806,Zingaj Health Center,South West Ethiopia,South West Ethiopia,Kefa,Gimbo,7.38362,36.0762761,Wacha Primary Hosiptal,97.6,0.0,0.0,0.0,0.0,0.0
-1042351,Zinki health center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.2167878,35.3778294,Teppi General Hospital,13.3,2.7,0.6,0.6,1.0,2.7
+1042351,Zinki health center,South West Ethiopia,South West Ethiopia,Sheka,Yeki,7.2167878,35.3778294,Teppi General Hospital,13.3,1.4,0.6,0.6,0.8,2.0
 1083900,Zinureni Health Center,Oromia,Oromia,West Arsi,Dodola town,6.9838286,39.1757252,Dodola General Hospital,5.1,0.0,0.0,0.0,0.0,0.0
 1033578,Zizencho Health Center,Central Ethiopia,SNNP,Guraghe,Gumer,7.9572034,38.0368672,Quante Primary Hospital,45.2,0.0,0.0,0.0,0.0,0.0
 1047198,Zozo health center,South Ethiopia,SNNP,Gamo,Chencha Zuriya,6.2675058,37.6067391,Chencha Primary Hospital,20.6,0.0,0.0,0.0,0.0,0.0
