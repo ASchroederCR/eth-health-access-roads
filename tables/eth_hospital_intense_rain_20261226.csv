@@ -1,0 +1,13 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Chelenko Primary Hospital,East Hararge,Meta,Oromia,02 Jan 08:00–12:00,,02 Jan 10:00,4.7,59.1,0.0,100.0,10.0
+Deder General Hospital,East Hararge,Deder town,Oromia,02 Jan 09:00–11:00,,02 Jan 09:00,3.7,50.9,0.0,103.0,16.0
+Akeseta General Hospital,South Wello,Akeseta town,Amhara,02 Jan 11:00–13:00,,02 Jan 12:00,3.4,40.3,5.1,74.0,13.0
+Chiro General Hospital,West Hararge,Chiro town,Oromia,02 Jan 09:00–11:00,,02 Jan 09:00,3.7,39.4,0.0,117.0,0.0
+Haramaya General Hospital,East Hararge,Haro Maya,Oromia,02 Jan 09:00–11:00,,02 Jan 10:00,3.8,29.1,0.0,59.0,0.0
+Kamba Primary Hospital,Gamo,Kemba,SNNP,02 Jan 10:00–11:00,,02 Jan 10:00,3.3,86.4,10.7,42.0,23.0
+Gazer Primary Hospital,South Omo,South Ari,SNNP,02 Jan 08:00–09:00,,02 Jan 08:00,3.2,84.6,22.4,40.0,23.0
+Laska Primary HospItal,Basketo,Basketo SP Woreda,SNNP,02 Jan 10:00–11:00,,02 Jan 10:00,3.4,70.8,30.8,55.0,27.0
+Hawariyat Primary Hospital,Guraghe,Muhur Na Aklil,SNNP,02 Jan 10:00–11:00,,02 Jan 10:00,3.3,68.0,3.2,42.0,17.0
+Quante Primary Hospital,Guraghe,Geta,SNNP,02 Jan 12:00–13:00,,02 Jan 12:00,3.2,64.7,19.9,58.0,8.0
+Agena Primary hospital,Guraghe,Ezha,SNNP,02 Jan 12:00–13:00,,02 Jan 12:00,3.3,60.8,3.8,53.0,1.0
+Kersa  Primary Hospital,Arsi,Munessa,Oromia,02 Jan 12:00–13:00,,02 Jan 12:00,3.6,58.8,3.7,36.0,3.0
