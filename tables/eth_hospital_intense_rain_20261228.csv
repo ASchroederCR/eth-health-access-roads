@@ -1,0 +1,8 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Deder General Hospital,East Hararge,Deder town,Oromia,02 Jan 09:00–11:00,,02 Jan 10:00,4.4,47.9,0.0,103.0,0.0
+Akeseta General Hospital,South Wello,Akeseta town,Amhara,02 Jan 10:00–12:00,,02 Jan 11:00,5.5,40.8,17.3,74.0,11.0
+Haramaya General Hospital,East Hararge,Haro Maya,Oromia,02 Jan 09:00–11:00,,02 Jan 09:00,4.4,21.1,0.0,59.0,0.0
+Daro Labu Primary Hospital,West Hararge,Daro Lebu,Oromia,02 Jan 09:00–10:00,,02 Jan 09:00,4.3,45.4,0.0,88.0,5.0
+Hirna Primary Hospital,West Hararge,Tulo (OR),Oromia,02 Jan 10:00–11:00,,02 Jan 10:00,5.0,40.4,0.0,110.0,0.0
+Gelemso General Hospital,West Hararge,Habro,Oromia,02 Jan 09:00–10:00,,02 Jan 09:00,4.2,35.7,0.0,75.0,12.0
+Bedesa Primary Hospital,West Hararge,Kuni /Oda Bultum,Oromia,02 Jan 09:00–10:00,,02 Jan 09:00,4.2,29.1,0.0,71.0,0.0
