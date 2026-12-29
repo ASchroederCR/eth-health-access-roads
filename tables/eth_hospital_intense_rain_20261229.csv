@@ -1,0 +1,13 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Deder General Hospital,East Hararge,Deder town,Oromia,02 Jan 09:00–12:00,,02 Jan 10:00,6.2,63.1,0.0,103.0,6.0
+Chelenko Primary Hospital,East Hararge,Meta,Oromia,02 Jan 09:00–12:00,,02 Jan 10:00,5.1,57.5,0.0,100.0,0.0
+Chiro General Hospital,West Hararge,Chiro town,Oromia,02 Jan 09:00–12:00,,02 Jan 10:00,6.1,47.1,0.0,117.0,0.0
+Akeseta General Hospital,South Wello,Akeseta town,Amhara,02 Jan 09:00–12:00,,02 Jan 10:00,4.8,44.8,16.0,74.0,13.0
+Hirna Primary Hospital,West Hararge,Tulo (OR),Oromia,02 Jan 09:00–11:00,,02 Jan 09:00,6.1,51.3,0.0,110.0,0.0
+Bedesa Primary Hospital,West Hararge,Kuni /Oda Bultum,Oromia,02 Jan 10:00–12:00,,02 Jan 11:00,4.4,39.6,0.0,71.0,0.0
+Jeldu Primary Hospital,West Shewa,Jeldu,Oromia,02 Jan 10:00–12:00,02 Jan 11:00–12:00,02 Jan 11:00,6.4,36.0,0.0,30.0,0.0
+Doctor Ambachew Metasebia Primary Hospital,South Gondar,Nefas Mewicha town,Amhara,01 Jan 11:00–12:00; 02 Jan 11:00–12:00,,02 Jan 11:00,5.7,25.6,1.4,69.0,42.0
+Amhara Sayint Primary Hospital,South Wello,Sayint,Amhara,03 Jan 12:00–13:00,,03 Jan 12:00,4.7,44.0,0.4,61.0,39.0
+Mekonie Primery Hospital,Southern,Mekhoni town,Tigray,01 Jan 11:00–12:00,,01 Jan 11:00,4.2,43.9,0.0,22.0,0.0
+Muke Turi Primary Hospital,North Shewa (OR),Wuchale,Oromia,02 Jan 11:00–12:00,,02 Jan 11:00,5.8,32.7,0.0,92.0,5.0
+Deneba Primary Hospital,North Shewa (AM),Siya Debirna Wayu,Amhara,02 Jan 10:00–11:00,,02 Jan 10:00,4.4,26.6,0.0,72.0,0.0
