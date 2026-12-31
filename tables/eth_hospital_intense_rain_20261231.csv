@@ -1,0 +1,10 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Chelenko Primary Hospital,East Hararge,Meta,Oromia,02 Jan 09:00–12:00,,02 Jan 10:00,5.5,87.3,0.0,100.0,0.0
+Deder General Hospital,East Hararge,Deder town,Oromia,02 Jan 09:00–12:00,,02 Jan 10:00,4.8,67.4,0.0,103.0,0.0
+Shambu General Hospital,Horo Gudru Wellega,Horo,Oromia,01 Jan 11:00–12:00,,01 Jan 11:00,5.0,52.5,4.1,84.0,0.0
+Mertulemariam Primary Hospital,East Gojam,Merto Lemariyam town,Amhara,01 Jan 11:00–12:00,,01 Jan 11:00,6.5,41.4,0.0,62.0,9.0
+Adishuhu Primery Hospital,Southern,Emba Alaje,Tigray,01 Jan 11:00–12:00,,01 Jan 11:00,4.7,38.9,0.0,22.0,0.0
+Doctor Ambachew Metasebia Primary Hospital,South Gondar,Nefas Mewicha town,Amhara,01 Jan 11:00–12:00,01 Jan 11:00–12:00,01 Jan 11:00,7.1,33.9,1.4,69.0,42.0
+Tenta Primary Hospital,South Wello,Tenta,Amhara,01 Jan 11:00–12:00,,01 Jan 11:00,5.1,20.3,0.0,62.0,29.0
+Bibugn Primary Hospital,East Gojam,Bibugn,Amhara,02 Jan 11:00–12:00,,02 Jan 11:00,5.0,19.8,6.2,24.0,11.0
+Shedeho Mekete Primary Hospital,North Wello,Filakit town,Amhara,01 Jan 11:00–12:00,,01 Jan 11:00,4.6,17.6,0.5,35.0,0.0
