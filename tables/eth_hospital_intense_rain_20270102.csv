@@ -1,0 +1,25 @@
+name,zone,woreda,region,intense_periods_utc,very_intense_periods_utc,wettest_hour_utc,wettest_hour_wet_end_mm,forecast_15d_mm_corrected,observed_last_10d_mm,linked_facilities,linked_30min_plus
+Chelenko Primary Hospital,East Hararge,Meta,Oromia,02 Jan 09:00–10:00; 14 Jan 11:00–13:00,,02 Jan 09:00,5.4,124.1,0.0,100.0,16.0
+Shiniile Primary Hospital,Siti,Shinile,Somali,10 Jan 02:00–05:00,,10 Jan 02:00,3.4,105.6,0.0,3.0,0.0
+Hawariyat Primary Hospital,Guraghe,Muhur Na Aklil,SNNP,02 Jan 09:00–12:00,,02 Jan 09:00,5.2,93.3,4.4,42.0,17.0
+Central City Primary Hospital,Dire Dawa urban,Addis Ketema (DD),Dire Dawa,14 Jan 10:00–12:00,,14 Jan 10:00,3.5,165.2,0.0,50.0,41.0
+Conel Bilal primary  Hospital,Dire Dawa urban,Addis Ketema (DD),Dire Dawa,14 Jan 10:00–12:00,,14 Jan 10:00,3.5,165.2,0.0,12.0,9.0
+Dilchora General Hospital,Dire Dawa urban,Addis Ketema (DD),Dire Dawa,14 Jan 10:00–12:00,,14 Jan 10:00,3.5,165.2,0.0,16.0,7.0
+Medir Babur Primary Hospital,Dire Dawa urban,Addis Ketema (DD),Dire Dawa,14 Jan 10:00–12:00,,14 Jan 10:00,3.5,165.2,0.0,1.0,0.0
+Sitti General Hospital,Siti,Gota-Biki,Somali,14 Jan 11:00–12:00; 14 Jan 13:00–14:00,,14 Jan 11:00,4.2,114.6,0.0,42.0,20.0
+Amhara Sayint Primary Hospital,South Wello,Sayint,Amhara,02 Jan 12:00–14:00,,02 Jan 12:00,6.4,69.5,4.2,61.0,39.0
+Aleta Wondo General Hospital,Sidama,Aleta Wondo town,Sidama,02 Jan 10:00–12:00,,02 Jan 10:00,4.9,50.6,2.5,34.0,0.0
+Jeldu Primary Hospital,West Shewa,Jeldu,Oromia,02 Jan 10:00–12:00,,02 Jan 11:00,5.9,47.8,4.1,30.0,0.0
+Jamma Primary Hospital,South Wello,Jama,Amhara,02 Jan 10:00–12:00,,02 Jan 11:00,5.5,19.5,20.5,19.0,0.0
+Injibara General Hospital,Awi,Injibara town,Amhara,02 Jan 11:00–13:00,,02 Jan 11:00,4.6,10.7,5.0,72.0,0.0
+Ataye Primary Hospital,Oromia,Jilye Tumuga,Amhara,15 Jan 05:00–06:00,,15 Jan 05:00,3.2,215.2,0.5,42.0,14.0
+Meda Welabu University General Hospital,Bale,Goba town,Oromia,14 Jan 05:00–06:00,,14 Jan 05:00,3.5,139.0,4.0,36.0,18.0
+Deder General Hospital,East Hararge,Deder town,Oromia,02 Jan 09:00–10:00,,02 Jan 09:00,4.9,84.2,0.6,103.0,40.0
+Agena Primary hospital,Guraghe,Ezha,SNNP,02 Jan 09:00–10:00,,02 Jan 09:00,4.6,75.9,5.8,53.0,0.0
+Laha Primary Hospital,Gofa,Melekoza,SNNP,14 Jan 11:00–12:00,,14 Jan 11:00,3.1,61.5,26.6,45.0,6.0
+Dilla General Hospital,Gedeo,Dila town,SNNP,02 Jan 10:00–11:00,,02 Jan 10:00,4.6,54.3,11.5,50.0,0.0
+Selam pirmary Hosiptal,Gedeo,Dila town,SNNP,02 Jan 10:00–11:00,,02 Jan 10:00,4.6,54.3,11.5,18.0,0.0
+Muke Turi Primary Hospital,North Shewa (OR),Wuchale,Oromia,02 Jan 11:00–12:00,,02 Jan 11:00,4.9,35.0,3.3,92.0,4.0
+Gedo General Hospital,West Shewa,Cheliya,Oromia,02 Jan 11:00–12:00,,02 Jan 11:00,5.0,26.8,19.6,92.0,0.0
+Adet Primary Hospital,West Gojam,Yilmana Densa,Amhara,02 Jan 11:00–12:00,,02 Jan 11:00,4.8,14.1,17.1,124.0,0.0
+Agew Gimjabet Primary Hospital,Awi,Agew Gimija Bet,Amhara,02 Jan 12:00–13:00,,02 Jan 12:00,5.2,10.5,12.1,42.0,0.0

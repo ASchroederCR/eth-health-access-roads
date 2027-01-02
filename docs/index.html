@@ -385,29 +385,29 @@ section { display: flex; flex-direction: column; gap: 6px; }
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const SUMMARY = {
- "init": "31 Dec 2026",
- "start": "31 Dec",
- "end": "14 Jan 2027",
- "total_km": 334618,
+ "init": "02 Jan 2027",
+ "start": "02 Jan",
+ "end": "16 Jan 2027",
+ "total_km": 334615,
  "tiers": {
-  "Normal": 260760,
-  "Minor": 27413,
-  "Elevated": 31125,
-  "Severe": 15320
+  "Normal": 201042,
+  "Minor": 48268,
+  "Elevated": 53433,
+  "Severe": 31872
  },
- "slide_km": 1584,
- "flood_km": 481,
+ "slide_km": 2194,
+ "flood_km": 2226,
  "flood_x": 0,
- "raised_km": 36040,
+ "raised_km": 51307,
  "regions": [
   {
    "name": "Dire Dawa",
-   "Normal": 141,
-   "Minor": 624,
-   "Elevated": 362,
-   "Severe": 36,
-   "share": 87.9,
-   "slide": 0,
+   "Normal": 0,
+   "Minor": 0,
+   "Elevated": 110,
+   "Severe": 1053,
+   "share": 100.0,
+   "slide": 52,
    "bbox": [
     41.728,
     9.471,
@@ -416,42 +416,12 @@ const SUMMARY = {
    ]
   },
   {
-   "name": "South West Ethiopia",
-   "Normal": 3251,
-   "Minor": 930,
-   "Elevated": 4893,
-   "Severe": 1977,
-   "share": 70.6,
-   "slide": 9,
-   "bbox": [
-    34.853,
-    5.345,
-    37.531,
-    8.082
-   ]
-  },
-  {
-   "name": "Amhara",
-   "Normal": 32597,
-   "Minor": 2740,
-   "Elevated": 3736,
-   "Severe": 8134,
-   "share": 30.9,
-   "slide": 1111,
-   "bbox": [
-    35.261,
-    8.715,
-    40.212,
-    13.763
-   ]
-  },
-  {
    "name": "Addis Ababa",
-   "Normal": 5672,
-   "Minor": 1340,
-   "Elevated": 897,
+   "Normal": 1034,
+   "Minor": 4564,
+   "Elevated": 2310,
    "Severe": 0,
-   "share": 28.3,
+   "share": 86.9,
    "slide": 0,
    "bbox": [
     38.639,
@@ -461,13 +431,73 @@ const SUMMARY = {
    ]
   },
   {
+   "name": "South West Ethiopia",
+   "Normal": 2990,
+   "Minor": 777,
+   "Elevated": 4418,
+   "Severe": 2866,
+   "share": 72.9,
+   "slide": 15,
+   "bbox": [
+    34.853,
+    5.345,
+    37.531,
+    8.082
+   ]
+  },
+  {
+   "name": "Afar",
+   "Normal": 2229,
+   "Minor": 1254,
+   "Elevated": 1501,
+   "Severe": 1293,
+   "share": 64.5,
+   "slide": 47,
+   "bbox": [
+    39.65,
+    8.841,
+    42.4,
+    14.498
+   ]
+  },
+  {
+   "name": "Harari",
+   "Normal": 217,
+   "Minor": 120,
+   "Elevated": 234,
+   "Severe": 0,
+   "share": 62.0,
+   "slide": 0,
+   "bbox": [
+    42.059,
+    9.186,
+    42.272,
+    9.389
+   ]
+  },
+  {
+   "name": "Sidama",
+   "Normal": 4985,
+   "Minor": 3824,
+   "Elevated": 2783,
+   "Severe": 0,
+   "share": 57.0,
+   "slide": 51,
+   "bbox": [
+    38.01,
+    6.137,
+    39.132,
+    7.164
+   ]
+  },
+  {
    "name": "Central Ethiopia",
-   "Normal": 13947,
-   "Minor": 1618,
-   "Elevated": 2542,
-   "Severe": 1046,
-   "share": 27.2,
-   "slide": 48,
+   "Normal": 8645,
+   "Minor": 4376,
+   "Elevated": 4229,
+   "Severe": 1904,
+   "share": 54.9,
+   "slide": 74,
    "bbox": [
     37.349,
     7.058,
@@ -477,12 +507,12 @@ const SUMMARY = {
   },
   {
    "name": "Oromia",
-   "Normal": 102601,
-   "Minor": 18060,
-   "Elevated": 13919,
-   "Severe": 2111,
-   "share": 24.9,
-   "slide": 288,
+   "Normal": 71877,
+   "Minor": 25835,
+   "Elevated": 26250,
+   "Severe": 12727,
+   "share": 47.4,
+   "slide": 449,
    "bbox": [
     34.124,
     3.514,
@@ -491,28 +521,43 @@ const SUMMARY = {
    ]
   },
   {
-   "name": "Afar",
-   "Normal": 5004,
-   "Minor": 477,
-   "Elevated": 430,
-   "Severe": 366,
-   "share": 20.3,
-   "slide": 12,
+   "name": "South Ethiopia",
+   "Normal": 13987,
+   "Minor": 2374,
+   "Elevated": 4385,
+   "Severe": 1482,
+   "share": 37.1,
+   "slide": 197,
    "bbox": [
-    39.65,
-    8.841,
-    42.4,
-    14.498
+    35.754,
+    4.434,
+    38.439,
+    7.19
+   ]
+  },
+  {
+   "name": "Amhara",
+   "Normal": 30381,
+   "Minor": 3182,
+   "Elevated": 5536,
+   "Severe": 8108,
+   "share": 35.6,
+   "slide": 1190,
+   "bbox": [
+    35.261,
+    8.715,
+    40.212,
+    13.763
    ]
   },
   {
    "name": "Contested",
-   "Normal": 3214,
-   "Minor": 79,
-   "Elevated": 350,
-   "Severe": 377,
-   "share": 20.0,
-   "slide": 59,
+   "Normal": 3177,
+   "Minor": 9,
+   "Elevated": 189,
+   "Severe": 644,
+   "share": 21.0,
+   "slide": 56,
    "bbox": [
     36.446,
     12.256,
@@ -522,12 +567,12 @@ const SUMMARY = {
   },
   {
    "name": "Gambela",
-   "Normal": 3311,
-   "Minor": 178,
-   "Elevated": 256,
-   "Severe": 225,
-   "share": 16.6,
-   "slide": 1,
+   "Normal": 3230,
+   "Minor": 333,
+   "Elevated": 195,
+   "Severe": 213,
+   "share": 18.7,
+   "slide": 2,
    "bbox": [
     32.992,
     6.28,
@@ -537,12 +582,12 @@ const SUMMARY = {
   },
   {
    "name": "Tigray",
-   "Normal": 11852,
-   "Minor": 705,
-   "Elevated": 985,
-   "Severe": 405,
-   "share": 15.0,
-   "slide": 31,
+   "Normal": 12228,
+   "Minor": 279,
+   "Elevated": 688,
+   "Severe": 752,
+   "share": 12.3,
+   "slide": 32,
    "bbox": [
     37.347,
     12.55,
@@ -551,43 +596,13 @@ const SUMMARY = {
    ]
   },
   {
-   "name": "South Ethiopia",
-   "Normal": 19063,
-   "Minor": 291,
-   "Elevated": 2349,
-   "Severe": 525,
-   "share": 14.2,
-   "slide": 25,
-   "bbox": [
-    35.754,
-    4.434,
-    38.439,
-    7.19
-   ]
-  },
-  {
-   "name": "Sidama",
-   "Normal": 11188,
-   "Minor": 86,
-   "Elevated": 318,
-   "Severe": 0,
-   "share": 3.5,
-   "slide": 0,
-   "bbox": [
-    38.01,
-    6.137,
-    39.132,
-    7.164
-   ]
-  },
-  {
    "name": "Somali",
-   "Normal": 40228,
-   "Minor": 285,
-   "Elevated": 88,
-   "Severe": 118,
-   "share": 1.2,
-   "slide": 0,
+   "Normal": 37943,
+   "Minor": 1341,
+   "Elevated": 605,
+   "Severe": 830,
+   "share": 6.8,
+   "slide": 29,
    "bbox": [
     39.091,
     3.407,
@@ -609,21 +624,6 @@ const SUMMARY = {
     36.692,
     11.985
    ]
-  },
-  {
-   "name": "Harari",
-   "Normal": 572,
-   "Minor": 0,
-   "Elevated": 0,
-   "Severe": 0,
-   "share": 0.0,
-   "slide": 0,
-   "bbox": [
-    42.059,
-    9.186,
-    42.272,
-    9.389
-   ]
   }
  ],
  "hillshade_bounds": [
@@ -634,12 +634,52 @@ const SUMMARY = {
  ],
  "health": {
   "hc_n": 3639,
-  "hc_30": 232,
-  "hc_60": 93,
+  "hc_30": 370,
+  "hc_60": 139,
   "hp_n": 15538,
-  "hp_30": 132,
-  "hp_h30": 1045,
+  "hp_30": 228,
+  "hp_h30": 1695,
   "top_hc": [
+   {
+    "n": "Mete Health Center",
+    "a2": "Siti",
+    "h0": 604,
+    "h1": 830,
+    "x": 41.8434243,
+    "y": 9.7979191
+   },
+   {
+    "n": "Asbuli Health Center",
+    "a2": "Siti",
+    "h0": 235,
+    "h1": 458,
+    "x": 41.1621749,
+    "y": 9.9839313
+   },
+   {
+    "n": "Metekleya Health Center",
+    "a2": "Gabi /Zone 3",
+    "h0": 280,
+    "h1": 490,
+    "x": 39.8875452,
+    "y": 9.4601623
+   },
+   {
+    "n": "Simbilale Health Center",
+    "a2": "Kilbati /Zone2",
+    "h0": 279,
+    "h1": 479,
+    "x": 40.00376,
+    "y": 14.1636267
+   },
+   {
+    "n": "Demale Health Center",
+    "a2": "Kilbati /Zone2",
+    "h0": 237,
+    "h1": 424,
+    "x": 40.0278686,
+    "y": 14.0673748
+   },
    {
     "n": "Talata Chaffa Health Center",
     "a2": "Arsi",
@@ -657,26 +697,10 @@ const SUMMARY = {
     "y": 6.769212
    },
    {
-    "n": "Ligot Health Center",
-    "a2": "South Wello",
-    "h0": 219,
-    "h1": 388,
-    "x": 39.3763572,
-    "y": 11.2764295
-   },
-   {
-    "n": "Kolagerado Health Center",
-    "a2": "South Wello",
-    "h0": 197,
-    "h1": 367,
-    "x": 39.425124,
-    "y": 11.2141937
-   },
-   {
     "n": "Gachen Health Center",
     "a2": "Gabi /Zone 3",
     "h0": 167,
-    "h1": 330,
+    "h1": 333,
     "x": 39.8876142,
     "y": 9.5512046
    },
@@ -684,7 +708,7 @@ const SUMMARY = {
     "n": "Gorgo Health Center",
     "a2": "North Shewa (AM)",
     "h0": 168,
-    "h1": 329,
+    "h1": 333,
     "x": 39.7761351,
     "y": 9.4983367
    },
@@ -695,30 +719,6 @@ const SUMMARY = {
     "h1": 314,
     "x": 39.5528072,
     "y": 10.76075
-   },
-   {
-    "n": "Wodo Health Center",
-    "a2": "Kefa",
-    "h0": 175,
-    "h1": 325,
-    "x": 35.7617209,
-    "y": 7.5937373
-   },
-   {
-    "n": "Ayata Health Center",
-    "a2": "South Wello",
-    "h0": 139,
-    "h1": 274,
-    "x": 39.435793,
-    "y": 11.1161486
-   },
-   {
-    "n": "Asgefen Health Center",
-    "a2": "Hari /Zone 5",
-    "h0": 136,
-    "h1": 267,
-    "x": 40.0359571,
-    "y": 9.7326814
    }
   ],
   "top_h": [
@@ -729,6 +729,14 @@ const SUMMARY = {
     "c30": 109,
     "x": 36.4718748,
     "y": 7.1198403
+   },
+   {
+    "n": "Abomsa General Hospital",
+    "a2": "Arsi",
+    "cf": 93,
+    "c30": 87,
+    "x": 39.839612,
+    "y": 8.479883
    },
    {
     "n": "Teppi General Hospital",
@@ -755,14 +763,6 @@ const SUMMARY = {
     "y": 10.7106512
    },
    {
-    "n": "Abomsa General Hospital",
-    "a2": "Arsi",
-    "cf": 93,
-    "c30": 52,
-    "x": 39.839612,
-    "y": 8.479883
-   },
-   {
     "n": "Woldia Comperhensive Specialized Hospital",
     "a2": "North Wello",
     "cf": 89,
@@ -771,44 +771,44 @@ const SUMMARY = {
     "y": 11.8325277
    },
    {
-    "n": "Setema Primary Hospital",
-    "a2": "Jimma",
-    "cf": 110,
-    "c30": 48,
-    "x": 36.2035673,
-    "y": 7.9820519
-   },
-   {
     "n": "Debre Birhan Comprehensive Specialized Hospital",
     "a2": "North Shewa (AM)",
     "cf": 63,
-    "c30": 46,
+    "c30": 47,
     "x": 39.5351612,
     "y": 9.6790154
    },
    {
-    "n": "Doctor Ambachew Metasebia Primary Hospital",
-    "a2": "South Gondar",
-    "cf": 69,
-    "c30": 42,
-    "x": 38.4726673,
-    "y": 11.7471834
+    "n": "Setema Primary Hospital",
+    "a2": "Jimma",
+    "cf": 110,
+    "c30": 45,
+    "x": 36.2035673,
+    "y": 7.9820519
    },
    {
-    "n": "Amhara Sayint Primary Hospital",
-    "a2": "South Wello",
-    "cf": 61,
-    "c30": 39,
-    "x": 38.775147,
-    "y": 11.0311312
+    "n": "Hirna Primary Hospital",
+    "a2": "West Hararge",
+    "cf": 110,
+    "c30": 42,
+    "x": 41.0921625,
+    "y": 9.2107183
+   },
+   {
+    "n": "Central City Primary Hospital",
+    "a2": "Dire Dawa urban",
+    "cf": 50,
+    "c30": 41,
+    "x": 41.8649686,
+    "y": 9.5898209
    }
   ],
   "win": [
    {
-    "hc_30": 85,
-    "hc_60": 36,
-    "hp_30": 43,
-    "hp_h30": 486,
+    "hc_30": 95,
+    "hc_60": 29,
+    "hp_30": 36,
+    "hp_h30": 492,
     "top_hc": [
      {
       "n": "Kumba Health Center",
@@ -817,30 +817,6 @@ const SUMMARY = {
       "h1": 401,
       "x": 36.2284998,
       "y": 6.769212
-     },
-     {
-      "n": "Wodo Health Center",
-      "a2": "Kefa",
-      "h0": 175,
-      "h1": 325,
-      "x": 35.7617209,
-      "y": 7.5937373
-     },
-     {
-      "n": "Ligot Health Center",
-      "a2": "South Wello",
-      "h0": 219,
-      "h1": 347,
-      "x": 39.3763572,
-      "y": 11.2764295
-     },
-     {
-      "n": "Kolagerado Health Center",
-      "a2": "South Wello",
-      "h0": 197,
-      "h1": 325,
-      "x": 39.425124,
-      "y": 11.2141937
      },
      {
       "n": "Shash Health Center",
@@ -859,36 +835,60 @@ const SUMMARY = {
       "y": 11.0326504
      },
      {
+      "n": "Wodo Health Center",
+      "a2": "Kefa",
+      "h0": 175,
+      "h1": 279,
+      "x": 35.7617209,
+      "y": 7.5937373
+     },
+     {
       "n": "Adisberihan Health Center",
       "a2": "Kefa",
       "h0": 156,
-      "h1": 273,
+      "h1": 253,
       "x": 35.6148449,
       "y": 7.54647
      },
      {
-      "n": "Getara Health Center",
-      "a2": "South Wello",
-      "h0": 139,
-      "h1": 246,
-      "x": 39.3465849,
-      "y": 11.1086725
+      "n": "Goba Chara Health Center",
+      "a2": "Kefa",
+      "h0": 159,
+      "h1": 255,
+      "x": 36.1979633,
+      "y": 6.960262
      },
      {
-      "n": "Mewat Health Center",
-      "a2": "North Wello",
-      "h0": 127,
-      "h1": 233,
-      "x": 39.2927738,
-      "y": 12.1378327
+      "n": "Sharada Health Center",
+      "a2": "Kefa",
+      "h0": 98,
+      "h1": 194,
+      "x": 36.46460653,
+      "y": 7.35272972
      },
      {
-      "n": "Neti Health Center",
-      "a2": "South Wello",
-      "h0": 158,
-      "h1": 259,
-      "x": 39.5528072,
-      "y": 10.76075
+      "n": "Sira Hiwot Health Center",
+      "a2": "Kefa",
+      "h0": 156,
+      "h1": 252,
+      "x": 36.1928683,
+      "y": 6.9621883
+     },
+     {
+      "n": "Oba Health Center",
+      "a2": "Jimma",
+      "h0": 165,
+      "h1": 260,
+      "x": 36.1461507,
+      "y": 7.5704749
+     },
+     {
+      "n": "Qeja health center",
+      "a2": "Sheka",
+      "h0": 136,
+      "h1": 228,
+      "x": 35.4584893,
+      "y": 7.8079981
      }
     ],
     "top_h": [
@@ -909,109 +909,77 @@ const SUMMARY = {
       "y": 7.1966211
      },
      {
-      "n": "Selam General Hospital",
-      "a2": "South Wello",
-      "cf": 89,
-      "c30": 48,
-      "x": 39.6341505,
-      "y": 11.1277854
-     },
-     {
       "n": "Setema Primary Hospital",
       "a2": "Jimma",
       "cf": 110,
-      "c30": 47,
+      "c30": 45,
       "x": 36.2035673,
       "y": 7.9820519
      },
      {
-      "n": "Bachuma primary Hospital",
-      "a2": "Mirab Omo",
-      "cf": 64,
-      "c30": 37,
-      "x": 35.9026526,
-      "y": 6.8246609
-     },
-     {
-      "n": "Woldia Comperhensive Specialized Hospital",
-      "a2": "North Wello",
-      "cf": 89,
-      "c30": 29,
-      "x": 39.5990159,
-      "y": 11.8325277
+      "n": "Agaro General Hospital",
+      "a2": "Jimma",
+      "cf": 88,
+      "c30": 41,
+      "x": 36.5884213,
+      "y": 7.8526573
      },
      {
       "n": "Amhara Sayint Primary Hospital",
       "a2": "South Wello",
       "cf": 61,
-      "c30": 25,
+      "c30": 39,
       "x": 38.775147,
       "y": 11.0311312
      },
      {
-      "n": "Abomsa General Hospital",
-      "a2": "Arsi",
-      "cf": 93,
-      "c30": 22,
-      "x": 39.839612,
-      "y": 8.479883
+      "n": "Bachuma primary Hospital",
+      "a2": "Mirab Omo",
+      "cf": 64,
+      "c30": 35,
+      "x": 35.9026526,
+      "y": 6.8246609
      },
      {
-      "n": "Akeseta General Hospital",
+      "n": "Tenta Primary Hospital",
       "a2": "South Wello",
-      "cf": 74,
-      "c30": 15,
-      "x": 39.1778069,
-      "y": 10.8627389
+      "cf": 62,
+      "c30": 25,
+      "x": 39.2564283,
+      "y": 11.2659248
      },
      {
-      "n": "Gelemso General Hospital",
-      "a2": "West Hararge",
-      "cf": 75,
-      "c30": 12,
-      "x": 40.5205366,
-      "y": 8.8145834
+      "n": "Seka Chekorsa Primary Hospital",
+      "a2": "Jimma",
+      "cf": 89,
+      "c30": 20,
+      "x": 36.7161108,
+      "y": 7.5976118
+     },
+     {
+      "n": "Doctor Ambachew Metasebia Primary Hospital",
+      "a2": "South Gondar",
+      "cf": 69,
+      "c30": 20,
+      "x": 38.4726673,
+      "y": 11.7471834
+     },
+     {
+      "n": "Mizan Teppi university Teaching Hospital",
+      "a2": "Bench Sheko",
+      "cf": 118,
+      "c30": 14,
+      "x": 35.5486578,
+      "y": 6.9519356
      }
     ]
    },
    {
-    "hc_30": 87,
-    "hc_60": 38,
-    "hp_30": 37,
-    "hp_h30": 472,
+    "hc_30": 70,
+    "hc_60": 25,
+    "hp_30": 18,
+    "hp_h30": 391,
     "top_hc": [
-     {
-      "n": "Kumba Health Center",
-      "a2": "Kefa",
-      "h0": 231,
-      "h1": 386,
-      "x": 36.2284998,
-      "y": 6.769212
-     },
-     {
-      "n": "Talata Chaffa Health Center",
-      "a2": "Arsi",
-      "h0": 177,
-      "h1": 322,
-      "x": 40.0845401,
-      "y": 8.5936714
-     },
-     {
-      "n": "Ligot Health Center",
-      "a2": "South Wello",
-      "h0": 219,
-      "h1": 347,
-      "x": 39.3763572,
-      "y": 11.2764295
-     },
-     {
-      "n": "Kolagerado Health Center",
-      "a2": "South Wello",
-      "h0": 197,
-      "h1": 325,
-      "x": 39.425124,
-      "y": 11.2141937
-     },
      {
       "n": "Endotie Health Center",
       "a2": "South Wello",
@@ -1021,84 +989,100 @@ const SUMMARY = {
       "y": 11.0326504
      },
      {
+      "n": "Kotete Health Center",
+      "a2": "South Wello",
+      "h0": 119,
+      "h1": 215,
+      "x": 38.6440329,
+      "y": 10.8775031
+     },
+     {
       "n": "Adisberihan Health Center",
       "a2": "Kefa",
       "h0": 156,
-      "h1": 273,
+      "h1": 249,
       "x": 35.6148449,
       "y": 7.54647
+     },
+     {
+      "n": "Qeja health center",
+      "a2": "Sheka",
+      "h0": 136,
+      "h1": 228,
+      "x": 35.4584893,
+      "y": 7.8079981
+     },
+     {
+      "n": "Gogos Health Center",
+      "a2": "South Wello",
+      "h0": 142,
+      "h1": 230,
+      "x": 39.0357282,
+      "y": 11.1220672
+     },
+     {
+      "n": "Masha Health Center",
+      "a2": "Sheka",
+      "h0": 124,
+      "h1": 212,
+      "x": 35.4781858,
+      "y": 7.7431169
+     },
+     {
+      "n": "Shekibedo health center",
+      "a2": "Sheka",
+      "h0": 126,
+      "h1": 213,
+      "x": 35.2689202,
+      "y": 7.6808947
+     },
+     {
+      "n": "Degele health center",
+      "a2": "Sheka",
+      "h0": 155,
+      "h1": 242,
+      "x": 35.3919973,
+      "y": 7.8068033
+     },
+     {
+      "n": "Waro Health Center",
+      "a2": "South Wello",
+      "h0": 141,
+      "h1": 227,
+      "x": 38.8550187,
+      "y": 11.1153758
      },
      {
       "n": "Wodo Health Center",
       "a2": "Kefa",
       "h0": 175,
-      "h1": 288,
+      "h1": 260,
       "x": 35.7617209,
       "y": 7.5937373
-     },
-     {
-      "n": "Mewat Health Center",
-      "a2": "North Wello",
-      "h0": 127,
-      "h1": 238,
-      "x": 39.2927738,
-      "y": 12.1378327
-     },
-     {
-      "n": "Shash Health Center",
-      "a2": "Kefa",
-      "h0": 186,
-      "h1": 294,
-      "x": 36.2110018,
-      "y": 6.8982827
-     },
-     {
-      "n": "Getara Health Center",
-      "a2": "South Wello",
-      "h0": 139,
-      "h1": 246,
-      "x": 39.3465849,
-      "y": 11.1086725
      }
     ],
     "top_h": [
      {
-      "n": "Odda Primary Hospital",
-      "a2": "Kefa",
-      "cf": 129,
-      "c30": 74,
-      "x": 36.4718748,
-      "y": 7.1198403
-     },
-     {
       "n": "Teppi General Hospital",
       "a2": "Sheka",
       "cf": 123,
-      "c30": 68,
+      "c30": 67,
       "x": 35.426415,
       "y": 7.1966211
      },
      {
-      "n": "Selam General Hospital",
-      "a2": "South Wello",
-      "cf": 89,
-      "c30": 48,
-      "x": 39.6341505,
-      "y": 11.1277854
-     },
-     {
-      "n": "Doctor Ambachew Metasebia Primary Hospital",
-      "a2": "South Gondar",
-      "cf": 69,
-      "c30": 42,
-      "x": 38.4726673,
-      "y": 11.7471834
+      "n": "Odda Primary Hospital",
+      "a2": "Kefa",
+      "cf": 129,
+      "c30": 57,
+      "x": 36.4718748,
+      "y": 7.1198403
      },
      {
       "n": "Setema Primary Hospital",
       "a2": "Jimma",
       "cf": 110,
-      "c30": 40,
+      "c30": 45,
       "x": 36.2035673,
       "y": 7.9820519
      },
@@ -1114,42 +1098,98 @@ const SUMMARY = {
       "n": "Debre Birhan Comprehensive Specialized Hospital",
       "a2": "North Shewa (AM)",
       "cf": 63,
-      "c30": 29,
+      "c30": 25,
       "x": 39.5351612,
       "y": 9.6790154
      },
      {
-      "n": "Woldia Comperhensive Specialized Hospital",
-      "a2": "North Wello",
-      "cf": 89,
-      "c30": 29,
-      "x": 39.5990159,
-      "y": 11.8325277
-     },
-     {
-      "n": "Abomsa General Hospital",
-      "a2": "Arsi",
-      "cf": 93,
-      "c30": 26,
-      "x": 39.839612,
-      "y": 8.479883
-     },
-     {
-      "n": "Akeseta General Hospital",
+      "n": "Tenta Primary Hospital",
       "a2": "South Wello",
-      "cf": 74,
-      "c30": 15,
-      "x": 39.1778069,
-      "y": 10.8627389
+      "cf": 62,
+      "c30": 25,
+      "x": 39.2564283,
+      "y": 11.2659248
+     },
+     {
+      "n": "Agaro General Hospital",
+      "a2": "Jimma",
+      "cf": 88,
+      "c30": 25,
+      "x": 36.5884213,
+      "y": 7.8526573
+     },
+     {
+      "n": "Doctor Ambachew Metasebia Primary Hospital",
+      "a2": "South Gondar",
+      "cf": 69,
+      "c30": 20,
+      "x": 38.4726673,
+      "y": 11.7471834
+     },
+     {
+      "n": "Selam General Hospital",
+      "a2": "South Wello",
+      "cf": 89,
+      "c30": 20,
+      "x": 39.6341505,
+      "y": 11.1277854
+     },
+     {
+      "n": "Kamba Primary Hospital",
+      "a2": "Gamo",
+      "cf": 42,
+      "c30": 14,
+      "x": 37.1669708,
+      "y": 6.0479924
      }
     ]
    },
    {
-    "hc_30": 206,
-    "hc_60": 75,
-    "hp_30": 116,
-    "hp_h30": 882,
+    "hc_30": 310,
+    "hc_60": 116,
+    "hp_30": 202,
+    "hp_h30": 1373,
     "top_hc": [
+     {
+      "n": "Mete Health Center",
+      "a2": "Siti",
+      "h0": 604,
+      "h1": 830,
+      "x": 41.8434243,
+      "y": 9.7979191
+     },
+     {
+      "n": "Asbuli Health Center",
+      "a2": "Siti",
+      "h0": 235,
+      "h1": 458,
+      "x": 41.1621749,
+      "y": 9.9839313
+     },
+     {
+      "n": "Metekleya Health Center",
+      "a2": "Gabi /Zone 3",
+      "h0": 280,
+      "h1": 490,
+      "x": 39.8875452,
+      "y": 9.4601623
+     },
+     {
+      "n": "Simbilale Health Center",
+      "a2": "Kilbati /Zone2",
+      "h0": 279,
+      "h1": 479,
+      "x": 40.00376,
+      "y": 14.1636267
+     },
+     {
+      "n": "Demale Health Center",
+      "a2": "Kilbati /Zone2",
+      "h0": 237,
+      "h1": 424,
+      "x": 40.0278686,
+      "y": 14.0673748
+     },
      {
       "n": "Talata Chaffa Health Center",
       "a2": "Arsi",
@@ -1159,26 +1199,10 @@ const SUMMARY = {
       "y": 8.5936714
      },
      {
-      "n": "Ligot Health Center",
-      "a2": "South Wello",
-      "h0": 219,
-      "h1": 388,
-      "x": 39.3763572,
-      "y": 11.2764295
-     },
-     {
-      "n": "Kolagerado Health Center",
-      "a2": "South Wello",
-      "h0": 197,
-      "h1": 367,
-      "x": 39.425124,
-      "y": 11.2141937
-     },
-     {
       "n": "Gachen Health Center",
       "a2": "Gabi /Zone 3",
       "h0": 167,
-      "h1": 330,
+      "h1": 333,
       "x": 39.8876142,
       "y": 9.5512046
      },
@@ -1186,7 +1210,7 @@ const SUMMARY = {
       "n": "Gorgo Health Center",
       "a2": "North Shewa (AM)",
       "h0": 168,
-      "h1": 329,
+      "h1": 333,
       "x": 39.7761351,
       "y": 9.4983367
      },
@@ -1199,39 +1223,23 @@ const SUMMARY = {
       "y": 10.76075
      },
      {
-      "n": "Ayata Health Center",
-      "a2": "South Wello",
-      "h0": 139,
-      "h1": 274,
-      "x": 39.435793,
-      "y": 11.1161486
-     },
-     {
-      "n": "Asgefen Health Center",
-      "a2": "Hari /Zone 5",
-      "h0": 136,
-      "h1": 267,
-      "x": 40.0359571,
-      "y": 9.7326814
-     },
-     {
-      "n": "Demale Health Center",
+      "n": "Belbel Health Center",
       "a2": "Kilbati /Zone2",
-      "h0": 237,
-      "h1": 364,
-      "x": 40.0278686,
-      "y": 14.0673748
-     },
-     {
-      "n": "Simbilale Health Center",
-      "a2": "Kilbati /Zone2",
-      "h0": 279,
-      "h1": 406,
-      "x": 40.00376,
-      "y": 14.1636267
+      "h0": 160,
+      "h1": 306,
+      "x": 39.935217,
+      "y": 14.0318097
      }
     ],
     "top_h": [
+     {
+      "n": "Abomsa General Hospital",
+      "a2": "Arsi",
+      "cf": 93,
+      "c30": 87,
+      "x": 39.839612,
+      "y": 8.479883
+     },
      {
       "n": "Selam General Hospital",
       "a2": "South Wello",
@@ -1241,28 +1249,12 @@ const SUMMARY = {
       "y": 11.1277854
      },
      {
-      "n": "Teppi General Hospital",
-      "a2": "Sheka",
-      "cf": 123,
-      "c30": 59,
-      "x": 35.426415,
-      "y": 7.1966211
-     },
-     {
       "n": "Kemissie Hospital",
       "a2": "Oromia",
       "cf": 94,
       "c30": 57,
       "x": 39.8808164,
       "y": 10.7106512
-     },
-     {
-      "n": "Abomsa General Hospital",
-      "a2": "Arsi",
-      "cf": 93,
-      "c30": 52,
-      "x": 39.839612,
-      "y": 8.479883
      },
      {
       "n": "Woldia Comperhensive Specialized Hospital",
@@ -1276,17 +1268,41 @@ const SUMMARY = {
       "n": "Debre Birhan Comprehensive Specialized Hospital",
       "a2": "North Shewa (AM)",
       "cf": 63,
-      "c30": 46,
+      "c30": 47,
       "x": 39.5351612,
       "y": 9.6790154
      },
      {
-      "n": "Doctor Ambachew Metasebia Primary Hospital",
-      "a2": "South Gondar",
-      "cf": 69,
+      "n": "Hirna Primary Hospital",
+      "a2": "West Hararge",
+      "cf": 110,
       "c30": 42,
-      "x": 38.4726673,
-      "y": 11.7471834
+      "x": 41.0921625,
+      "y": 9.2107183
+     },
+     {
+      "n": "Central City Primary Hospital",
+      "a2": "Dire Dawa urban",
+      "cf": 50,
+      "c30": 41,
+      "x": 41.8649686,
+      "y": 9.5898209
+     },
+     {
+      "n": "Kobo Primary Hospital",
+      "a2": "North Wello",
+      "cf": 66,
+      "c30": 40,
+      "x": 39.6492704,
+      "y": 12.162397
+     },
+     {
+      "n": "Deder General Hospital",
+      "a2": "East Hararge",
+      "cf": 103,
+      "c30": 40,
+      "x": 41.4464341,
+      "y": 9.3292975
      },
      {
       "n": "Amhara Sayint Primary Hospital",
@@ -1295,55 +1311,55 @@ const SUMMARY = {
       "c30": 39,
       "x": 38.775147,
       "y": 11.0311312
-     },
-     {
-      "n": "Kobo Primary Hospital",
-      "a2": "North Wello",
-      "cf": 66,
-      "c30": 37,
-      "x": 39.6492704,
-      "y": 12.162397
-     },
-     {
-      "n": "Odda Primary Hospital",
-      "a2": "Kefa",
-      "cf": 129,
-      "c30": 37,
-      "x": 36.4718748,
-      "y": 7.1198403
      }
     ]
    }
   ],
   "fr": {
    "hc_n": 3611,
-   "hc_30": 169,
-   "hc_60": 52,
+   "hc_30": 261,
+   "hc_60": 70,
    "hp_n": 15349,
-   "hp_30": 44,
-   "hp_h30": 752,
+   "hp_30": 78,
+   "hp_h30": 1207,
    "top_hc": [
     {
-     "n": "Kolagerado Health Center",
-     "a2": "South Wello",
-     "h0": 331,
-     "h1": 456,
-     "x": 39.425124,
-     "y": 11.2141937
+     "n": "Asbuli Health Center",
+     "a2": "Siti",
+     "h0": 197,
+     "h1": 380,
+     "x": 41.1621749,
+     "y": 9.9839313
     },
     {
-     "n": "Ligot Health Center",
-     "a2": "South Wello",
-     "h0": 171,
-     "h1": 294,
-     "x": 39.3763572,
-     "y": 11.2764295
+     "n": "Mete Health Center",
+     "a2": "Siti",
+     "h0": 443,
+     "h1": 606,
+     "x": 41.8434243,
+     "y": 9.7979191
+    },
+    {
+     "n": "Simbilale Health Center",
+     "a2": "Kilbati /Zone2",
+     "h0": 249,
+     "h1": 385,
+     "x": 40.00376,
+     "y": 14.1636267
+    },
+    {
+     "n": "Demale Health Center",
+     "a2": "Kilbati /Zone2",
+     "h0": 164,
+     "h1": 288,
+     "x": 40.0278686,
+     "y": 14.0673748
     },
     {
      "n": "Dulecha Health Center",
      "a2": "Gabi /Zone 3",
      "h0": 120,
-     "h1": 231,
+     "h1": 233,
      "x": 39.958508,
      "y": 9.5473047
     },
@@ -1375,17 +1391,9 @@ const SUMMARY = {
      "n": "Gorgo Health Center",
      "a2": "North Shewa (AM)",
      "h0": 104,
-     "h1": 203,
+     "h1": 205,
      "x": 39.7761351,
      "y": 9.4983367
-    },
-    {
-     "n": "Ayata Health Center",
-     "a2": "South Wello",
-     "h0": 110,
-     "h1": 208,
-     "x": 39.435793,
-     "y": 11.1161486
     },
     {
      "n": "Lelida Health Center",
@@ -1394,14 +1402,6 @@ const SUMMARY = {
      "h1": 445,
      "x": 40.1497059,
      "y": 10.3054357
-    },
-    {
-     "n": "Demale Health Center",
-     "a2": "Kilbati /Zone2",
-     "h0": 164,
-     "h1": 257,
-     "x": 40.0278686,
-     "y": 14.0673748
     }
    ],
    "top_h": [
@@ -1414,12 +1414,12 @@ const SUMMARY = {
      "y": 7.1198403
     },
     {
-     "n": "Setema Primary Hospital",
-     "a2": "Jimma",
-     "cf": 135,
-     "c30": 68,
-     "x": 36.2035673,
-     "y": 7.9820519
+     "n": "Abomsa General Hospital",
+     "a2": "Arsi",
+     "cf": 96,
+     "c30": 76,
+     "x": 39.839612,
+     "y": 8.479883
     },
     {
      "n": "Selam General Hospital",
@@ -1438,6 +1438,14 @@ const SUMMARY = {
      "y": 7.1966211
     },
     {
+     "n": "Setema Primary Hospital",
+     "a2": "Jimma",
+     "cf": 135,
+     "c30": 50,
+     "x": 36.2035673,
+     "y": 7.9820519
+    },
+    {
      "n": "Debre Birhan Comprehensive Specialized Hospital",
      "a2": "North Shewa (AM)",
      "cf": 67,
@@ -1454,46 +1462,38 @@ const SUMMARY = {
      "y": 10.7106512
     },
     {
-     "n": "Woldia Comperhensive Specialized Hospital",
-     "a2": "North Wello",
-     "cf": 79,
-     "c30": 32,
-     "x": 39.5990159,
-     "y": 11.8325277
+     "n": "Shiniile Primary Hospital",
+     "a2": "Siti",
+     "cf": 48,
+     "c30": 37,
+     "x": 41.842493,
+     "y": 9.6729914
     },
     {
-     "n": "Kobo Primary Hospital",
-     "a2": "North Wello",
-     "cf": 70,
-     "c30": 31,
-     "x": 39.6492704,
-     "y": 12.162397
+     "n": "Bati Primary Hospital",
+     "a2": "Oromia",
+     "cf": 71,
+     "c30": 33,
+     "x": 40.0071224,
+     "y": 11.1966194
     },
     {
-     "n": "Abomsa General Hospital",
-     "a2": "Arsi",
-     "cf": 96,
-     "c30": 30,
-     "x": 39.839612,
-     "y": 8.479883
-    },
-    {
-     "n": "Hayik Primary Hospital",
-     "a2": "South Wello",
-     "cf": 52,
-     "c30": 29,
-     "x": 39.6848833,
-     "y": 11.2970847
+     "n": "Bati Primary Hospital",
+     "a2": "East Shewa",
+     "cf": 71,
+     "c30": 33,
+     "x": 39.2781973,
+     "y": 8.553217200000002
     }
    ],
    "hc_median_normal": 40.5,
    "road_hc_median_normal": 39.5,
    "win": [
     {
-     "hc_30": 64,
-     "hc_60": 21,
-     "hp_30": 13,
-     "hp_h30": 345,
+     "hc_30": 60,
+     "hc_60": 15,
+     "hp_30": 5,
+     "hp_h30": 311,
      "top_hc": [
       {
        "n": "Kumba Health Center",
@@ -1502,30 +1502,6 @@ const SUMMARY = {
        "h1": 303,
        "x": 36.2284998,
        "y": 6.769212
-      },
-      {
-       "n": "Kolagerado Health Center",
-       "a2": "South Wello",
-       "h0": 331,
-       "h1": 421,
-       "x": 39.425124,
-       "y": 11.2141937
-      },
-      {
-       "n": "Adisberihan Health Center",
-       "a2": "Kefa",
-       "h0": 133,
-       "h1": 223,
-       "x": 35.6148449,
-       "y": 7.54647
-      },
-      {
-       "n": "Ligot Health Center",
-       "a2": "South Wello",
-       "h0": 171,
-       "h1": 259,
-       "x": 39.3763572,
-       "y": 11.2764295
       },
       {
        "n": "Modiyo health Center",
@@ -1544,20 +1520,12 @@ const SUMMARY = {
        "y": 11.0326504
       },
       {
-       "n": "Chago health center",
-       "a2": "Sheka",
-       "h0": 110,
-       "h1": 188,
-       "x": 35.5409373,
-       "y": 7.7102785
-      },
-      {
-       "n": "Getara Health Center",
-       "a2": "South Wello",
-       "h0": 110,
-       "h1": 187,
-       "x": 39.3465849,
-       "y": 11.1086725
+       "n": "Adisberihan Health Center",
+       "a2": "Kefa",
+       "h0": 133,
+       "h1": 210,
+       "x": 35.6148449,
+       "y": 7.54647
       },
       {
        "n": "Qeja health center",
@@ -1574,6 +1542,38 @@ const SUMMARY = {
        "h1": 180,
        "x": 35.4781858,
        "y": 7.7431169
+      },
+      {
+       "n": "Degele health center",
+       "a2": "Sheka",
+       "h0": 133,
+       "h1": 206,
+       "x": 35.3919973,
+       "y": 7.8068033
+      },
+      {
+       "n": "Shash Health Center",
+       "a2": "Kefa",
+       "h0": 549,
+       "h1": 620,
+       "x": 36.2110018,
+       "y": 6.8982827
+      },
+      {
+       "n": "Chago health center",
+       "a2": "Sheka",
+       "h0": 110,
+       "h1": 179,
+       "x": 35.5409373,
+       "y": 7.7102785
+      },
+      {
+       "n": "Shekibedo health center",
+       "a2": "Sheka",
+       "h0": 96,
+       "h1": 166,
+       "x": 35.2689202,
+       "y": 7.6808947
       }
      ],
      "top_h": [
@@ -1586,14 +1586,6 @@ const SUMMARY = {
        "y": 7.1198403
       },
       {
-       "n": "Setema Primary Hospital",
-       "a2": "Jimma",
-       "cf": 135,
-       "c30": 67,
-       "x": 36.2035673,
-       "y": 7.9820519
-      },
-      {
        "n": "Teppi General Hospital",
        "a2": "Sheka",
        "cf": 115,
@@ -1602,52 +1594,36 @@ const SUMMARY = {
        "y": 7.1966211
       },
       {
-       "n": "Selam General Hospital",
-       "a2": "South Wello",
-       "cf": 87,
-       "c30": 37,
-       "x": 39.6341505,
-       "y": 11.1277854
-      },
-      {
-       "n": "Woldia Comperhensive Specialized Hospital",
-       "a2": "North Wello",
-       "cf": 79,
-       "c30": 15,
-       "x": 39.5990159,
-       "y": 11.8325277
+       "n": "Setema Primary Hospital",
+       "a2": "Jimma",
+       "cf": 135,
+       "c30": 50,
+       "x": 36.2035673,
+       "y": 7.9820519
       },
       {
        "n": "Amhara Sayint Primary Hospital",
        "a2": "South Wello",
        "cf": 58,
-       "c30": 14,
+       "c30": 29,
        "x": 38.775147,
        "y": 11.0311312
       },
       {
-       "n": "Akeseta General Hospital",
+       "n": "Agaro General Hospital",
+       "a2": "Jimma",
+       "cf": 104,
+       "c30": 21,
+       "x": 36.5884213,
+       "y": 7.8526573
+      },
+      {
+       "n": "Tenta Primary Hospital",
        "a2": "South Wello",
-       "cf": 71,
-       "c30": 13,
-       "x": 39.1778069,
-       "y": 10.8627389
-      },
-      {
-       "n": "Kemissie Hospital",
-       "a2": "Oromia",
-       "cf": 91,
-       "c30": 12,
-       "x": 39.8808164,
-       "y": 10.7106512
-      },
-      {
-       "n": "Kobo Primary Hospital",
-       "a2": "North Wello",
-       "cf": 70,
-       "c30": 11,
-       "x": 39.6492704,
-       "y": 12.162397
+       "cf": 69,
+       "c30": 15,
+       "x": 39.2564283,
+       "y": 11.2659248
       },
       {
        "n": "Bibugn Primary Hospital",
@@ -1656,39 +1632,39 @@ const SUMMARY = {
        "c30": 10,
        "x": 37.7418758,
        "y": 10.8594019
+      },
+      {
+       "n": "Debre Markos Comprehensive Specialized Hospital",
+       "a2": "East Gojam",
+       "cf": 57,
+       "c30": 10,
+       "x": 37.7261147,
+       "y": 10.3248667
+      },
+      {
+       "n": "Kaka Primary Hospital",
+       "a2": "Kefa",
+       "cf": 26,
+       "c30": 9,
+       "x": 36.5665901,
+       "y": 7.2888049
+      },
+      {
+       "n": "Mizan Teppi university Teaching Hospital",
+       "a2": "Bench Sheko",
+       "cf": 120,
+       "c30": 7,
+       "x": 35.5486578,
+       "y": 6.9519356
       }
      ]
     },
     {
-     "hc_30": 60,
-     "hc_60": 18,
-     "hp_30": 17,
-     "hp_h30": 305,
+     "hc_30": 45,
+     "hc_60": 10,
+     "hp_30": 3,
+     "hp_h30": 243,
      "top_hc": [
-      {
-       "n": "Kumba Health Center",
-       "a2": "Kefa",
-       "h0": 195,
-       "h1": 290,
-       "x": 36.2284998,
-       "y": 6.769212
-      },
-      {
-       "n": "Kolagerado Health Center",
-       "a2": "South Wello",
-       "h0": 331,
-       "h1": 421,
-       "x": 39.425124,
-       "y": 11.2141937
-      },
-      {
-       "n": "Ligot Health Center",
-       "a2": "South Wello",
-       "h0": 171,
-       "h1": 259,
-       "x": 39.3763572,
-       "y": 11.2764295
-      },
       {
        "n": "Endotie Health Center",
        "a2": "South Wello",
@@ -1696,22 +1672,6 @@ const SUMMARY = {
        "h1": 175,
        "x": 38.9722391,
        "y": 11.0326504
-      },
-      {
-       "n": "Getara Health Center",
-       "a2": "South Wello",
-       "h0": 110,
-       "h1": 187,
-       "x": 39.3465849,
-       "y": 11.1086725
-      },
-      {
-       "n": "Degele health center",
-       "a2": "Sheka",
-       "h0": 133,
-       "h1": 210,
-       "x": 35.3919973,
-       "y": 7.8068033
       },
       {
        "n": "Qeja health center",
@@ -1730,20 +1690,60 @@ const SUMMARY = {
        "y": 7.1938933
       },
       {
-       "n": "Chago health center",
-       "a2": "Sheka",
-       "h0": 110,
-       "h1": 182,
-       "x": 35.5409373,
-       "y": 7.7102785
-      },
-      {
        "n": "Masha Health Center",
        "a2": "Sheka",
        "h0": 108,
        "h1": 179,
        "x": 35.4781858,
        "y": 7.7431169
+      },
+      {
+       "n": "Degele health center",
+       "a2": "Sheka",
+       "h0": 133,
+       "h1": 204,
+       "x": 35.3919973,
+       "y": 7.8068033
+      },
+      {
+       "n": "Chago health center",
+       "a2": "Sheka",
+       "h0": 110,
+       "h1": 177,
+       "x": 35.5409373,
+       "y": 7.7102785
+      },
+      {
+       "n": "Shekibedo health center",
+       "a2": "Sheka",
+       "h0": 96,
+       "h1": 164,
+       "x": 35.2689202,
+       "y": 7.6808947
+      },
+      {
+       "n": "Oba Health Center",
+       "a2": "Jimma",
+       "h0": 124,
+       "h1": 191,
+       "x": 36.1461507,
+       "y": 7.5704749
+      },
+      {
+       "n": "Yina Health Center",
+       "a2": "Sheka",
+       "h0": 89,
+       "h1": 154,
+       "x": 35.5040003,
+       "y": 7.6308363
+      },
+      {
+       "n": "Kotete Health Center",
+       "a2": "South Wello",
+       "h0": 102,
+       "h1": 165,
+       "x": 38.6440329,
+       "y": 10.8775031
       }
      ],
      "top_h": [
@@ -1759,7 +1759,7 @@ const SUMMARY = {
        "n": "Odda Primary Hospital",
        "a2": "Kefa",
        "cf": 156,
-       "c30": 54,
+       "c30": 52,
        "x": 36.4718748,
        "y": 7.1198403
       },
@@ -1767,95 +1767,111 @@ const SUMMARY = {
        "n": "Setema Primary Hospital",
        "a2": "Jimma",
        "cf": 135,
-       "c30": 45,
+       "c30": 50,
        "x": 36.2035673,
        "y": 7.9820519
-      },
-      {
-       "n": "Selam General Hospital",
-       "a2": "South Wello",
-       "cf": 87,
-       "c30": 37,
-       "x": 39.6341505,
-       "y": 11.1277854
       },
       {
        "n": "Amhara Sayint Primary Hospital",
        "a2": "South Wello",
        "cf": 58,
-       "c30": 26,
+       "c30": 29,
        "x": 38.775147,
        "y": 11.0311312
       },
       {
-       "n": "Debre Birhan Comprehensive Specialized Hospital",
-       "a2": "North Shewa (AM)",
-       "cf": 67,
-       "c30": 17,
-       "x": 39.5351612,
-       "y": 9.6790154
+       "n": "Agaro General Hospital",
+       "a2": "Jimma",
+       "cf": 104,
+       "c30": 19,
+       "x": 36.5884213,
+       "y": 7.8526573
       },
       {
-       "n": "Abomsa General Hospital",
-       "a2": "Arsi",
-       "cf": 96,
-       "c30": 17,
-       "x": 39.839612,
-       "y": 8.479883
-      },
-      {
-       "n": "Woldia Comperhensive Specialized Hospital",
-       "a2": "North Wello",
-       "cf": 79,
-       "c30": 15,
-       "x": 39.5990159,
-       "y": 11.8325277
-      },
-      {
-       "n": "Akeseta General Hospital",
+       "n": "Tenta Primary Hospital",
        "a2": "South Wello",
-       "cf": 71,
-       "c30": 13,
-       "x": 39.1778069,
-       "y": 10.8627389
+       "cf": 69,
+       "c30": 15,
+       "x": 39.2564283,
+       "y": 11.2659248
       },
       {
-       "n": "Kemissie Hospital",
-       "a2": "Oromia",
-       "cf": 91,
-       "c30": 12,
-       "x": 39.8808164,
-       "y": 10.7106512
+       "n": "Kobo Primary Hospital",
+       "a2": "North Wello",
+       "cf": 70,
+       "c30": 11,
+       "x": 39.6492704,
+       "y": 12.162397
+      },
+      {
+       "n": "Bibugn Primary Hospital",
+       "a2": "East Gojam",
+       "cf": 23,
+       "c30": 10,
+       "x": 37.7418758,
+       "y": 10.8594019
+      },
+      {
+       "n": "Gerese primary Hospital",
+       "a2": "Gamo",
+       "cf": 47,
+       "c30": 7,
+       "x": 37.3018483,
+       "y": 5.9170739
+      },
+      {
+       "n": "Selam General Hospital",
+       "a2": "South Wello",
+       "cf": 87,
+       "c30": 6,
+       "x": 39.6341505,
+       "y": 11.1277854
       }
      ]
     },
     {
-     "hc_30": 145,
-     "hc_60": 40,
-     "hp_30": 39,
-     "hp_h30": 588,
+     "hc_30": 217,
+     "hc_60": 58,
+     "hp_30": 74,
+     "hp_h30": 963,
      "top_hc": [
       {
-       "n": "Kolagerado Health Center",
-       "a2": "South Wello",
-       "h0": 331,
-       "h1": 456,
-       "x": 39.425124,
-       "y": 11.2141937
+       "n": "Asbuli Health Center",
+       "a2": "Siti",
+       "h0": 197,
+       "h1": 380,
+       "x": 41.1621749,
+       "y": 9.9839313
       },
       {
-       "n": "Ligot Health Center",
-       "a2": "South Wello",
-       "h0": 171,
-       "h1": 294,
-       "x": 39.3763572,
-       "y": 11.2764295
+       "n": "Mete Health Center",
+       "a2": "Siti",
+       "h0": 443,
+       "h1": 606,
+       "x": 41.8434243,
+       "y": 9.7979191
+      },
+      {
+       "n": "Simbilale Health Center",
+       "a2": "Kilbati /Zone2",
+       "h0": 249,
+       "h1": 385,
+       "x": 40.00376,
+       "y": 14.1636267
+      },
+      {
+       "n": "Demale Health Center",
+       "a2": "Kilbati /Zone2",
+       "h0": 164,
+       "h1": 288,
+       "x": 40.0278686,
+       "y": 14.0673748
       },
       {
        "n": "Dulecha Health Center",
        "a2": "Gabi /Zone 3",
        "h0": 120,
-       "h1": 231,
+       "h1": 233,
        "x": 39.958508,
        "y": 9.5473047
       },
@@ -1879,17 +1895,9 @@ const SUMMARY = {
        "n": "Gorgo Health Center",
        "a2": "North Shewa (AM)",
        "h0": 104,
-       "h1": 203,
+       "h1": 205,
        "x": 39.7761351,
        "y": 9.4983367
-      },
-      {
-       "n": "Ayata Health Center",
-       "a2": "South Wello",
-       "h0": 110,
-       "h1": 208,
-       "x": 39.435793,
-       "y": 11.1161486
       },
       {
        "n": "Lelida Health Center",
@@ -1903,20 +1911,20 @@ const SUMMARY = {
        "n": "Metekleya Health Center",
        "a2": "Gabi /Zone 3",
        "h0": 555,
-       "h1": 648,
+       "h1": 650,
        "x": 39.8875452,
        "y": 9.4601623
-      },
-      {
-       "n": "Demale Health Center",
-       "a2": "Kilbati /Zone2",
-       "h0": 164,
-       "h1": 257,
-       "x": 40.0278686,
-       "y": 14.0673748
       }
      ],
      "top_h": [
+      {
+       "n": "Abomsa General Hospital",
+       "a2": "Arsi",
+       "cf": 96,
+       "c30": 76,
+       "x": 39.839612,
+       "y": 8.479883
+      },
       {
        "n": "Selam General Hospital",
        "a2": "South Wello",
@@ -1942,12 +1950,36 @@ const SUMMARY = {
        "y": 10.7106512
       },
       {
-       "n": "Teppi General Hospital",
-       "a2": "Sheka",
-       "cf": 115,
-       "c30": 36,
-       "x": 35.426415,
-       "y": 7.1966211
+       "n": "Shiniile Primary Hospital",
+       "a2": "Siti",
+       "cf": 48,
+       "c30": 37,
+       "x": 41.842493,
+       "y": 9.6729914
+      },
+      {
+       "n": "Bati Primary Hospital",
+       "a2": "Oromia",
+       "cf": 71,
+       "c30": 33,
+       "x": 40.0071224,
+       "y": 11.1966194
+      },
+      {
+       "n": "Bati Primary Hospital",
+       "a2": "East Shewa",
+       "cf": 71,
+       "c30": 33,
+       "x": 39.2781973,
+       "y": 8.553217200000002
+      },
+      {
+       "n": "Kobo Primary Hospital",
+       "a2": "North Wello",
+       "cf": 70,
+       "c30": 33,
+       "x": 39.6492704,
+       "y": 12.162397
       },
       {
        "n": "Woldia Comperhensive Specialized Hospital",
@@ -1958,44 +1990,12 @@ const SUMMARY = {
        "y": 11.8325277
       },
       {
-       "n": "Kobo Primary Hospital",
-       "a2": "North Wello",
-       "cf": 70,
-       "c30": 31,
-       "x": 39.6492704,
-       "y": 12.162397
-      },
-      {
-       "n": "Abomsa General Hospital",
-       "a2": "Arsi",
-       "cf": 96,
+       "n": "Hirna Primary Hospital",
+       "a2": "West Hararge",
+       "cf": 105,
        "c30": 30,
-       "x": 39.839612,
-       "y": 8.479883
-      },
-      {
-       "n": "Hayik Primary Hospital",
-       "a2": "South Wello",
-       "cf": 52,
-       "c30": 29,
-       "x": 39.6848833,
-       "y": 11.2970847
-      },
-      {
-       "n": "Bati Primary Hospital",
-       "a2": "Oromia",
-       "cf": 71,
-       "c30": 28,
-       "x": 40.0071224,
-       "y": 11.1966194
-      },
-      {
-       "n": "Bati Primary Hospital",
-       "a2": "East Shewa",
-       "cf": 71,
-       "c30": 28,
-       "x": 39.2781973,
-       "y": 8.553217200000002
+       "x": 41.0921625,
+       "y": 9.2107183
       }
      ]
     }
@@ -2011,47 +2011,47 @@ const SUMMARY = {
  "windows": [
   {
    "label": "Days 1\u20133",
-   "dates": "31 Dec \u2013 02 Jan",
-   "Minor": 15478,
-   "Elevated": 22745,
-   "Severe": 4503,
-   "slip": 734,
-   "flood_km": 62,
+   "dates": "02 Jan \u2013 04 Jan",
+   "Minor": 13959,
+   "Elevated": 23544,
+   "Severe": 5597,
+   "slip": 523,
+   "flood_km": 114,
    "flood_x": 0,
-   "intense_share": 0.017
+   "intense_share": 0.028
   },
   {
    "label": "Days 4\u20137",
-   "dates": "03 Jan \u2013 06 Jan",
-   "Minor": 15563,
-   "Elevated": 22987,
-   "Severe": 4346,
-   "slip": 5,
-   "flood_km": 57,
+   "dates": "05 Jan \u2013 08 Jan",
+   "Minor": 13619,
+   "Elevated": 22274,
+   "Severe": 2671,
+   "slip": 0,
+   "flood_km": 32,
    "flood_x": 0,
    "intense_share": 0.0
   },
   {
    "label": "Days 8\u201315",
-   "dates": "07 Jan \u2013 14 Jan",
-   "Minor": 25296,
-   "Elevated": 24855,
-   "Severe": 13526,
-   "slip": 1082,
-   "flood_km": 458,
+   "dates": "09 Jan \u2013 16 Jan",
+   "Minor": 47374,
+   "Elevated": 50689,
+   "Severe": 27175,
+   "slip": 1824,
+   "flood_km": 2119,
    "flood_x": 0,
-   "intense_share": 0.001
+   "intense_share": 0.017
   }
  ],
  "normal": {
   "ratio_window": "04 Nov - 19 Dec",
-  "obs": 54,
-  "w1": 935,
+  "obs": 136,
+  "w1": 565,
   "w2": 25,
-  "w3": 190,
-  "all": 294,
-  "above": 72,
-  "below": 20
+  "w3": 453,
+  "all": 387,
+  "above": 83,
+  "below": 7
  },
  "int_th": {
   "days_1_3": {
@@ -2287,7 +2287,7 @@ function decode(d) {
   return feats;
 }
 // data files keep fixed names, so tag each request with this build's version: browsers then never mix a new page with old data
-const DATA_VERSION = "202612310921-e1a91b";
+const DATA_VERSION = "202701021449-aaed61";
 const dv = u => `${u}?v=${DATA_VERSION}`;
 const getJSON = u => fetch(dv(u), { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
